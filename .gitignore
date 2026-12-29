@@ -1,0 +1,19 @@
+# Local Lean build products and editor state
+/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.log
+/.vscode/
+
+# Keep manuscript sources and typeset copies out of this repository.
+*.[tT][eE][xX]
+*.[pP][dD][fF]
+*.bib
+*.bbl
+*.aux
+*.synctex*
+*.zip
+/work/
+/outputs/
