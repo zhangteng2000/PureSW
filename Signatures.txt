@@ -1,0 +1,1302 @@
+def PureSW.states.{u} : (A : Type u) → [inst : NonUnitalCStarAlgebra A] → Set (A →L[ℂ] ℂ) :=
+fun A [NonUnitalCStarAlgebra A] => {φ | ‖φ‖ = 1 ∧ ∀ (a : A), 0 ≤ φ (star a * a)}
+def PureSW.pureStates.{u} : (A : Type u) → [inst : NonUnitalCStarAlgebra A] → Set (A →L[ℂ] ℂ) :=
+fun A [NonUnitalCStarAlgebra A] => Set.extremePoints ℝ (PureSW.states A)
+def PureSW.SeparatesOn.{u} : {A : Type u} → [inst : NonUnitalCStarAlgebra A] → Set A → Set (A →L[ℂ] ℂ) → Prop :=
+fun {A} [NonUnitalCStarAlgebra A] S F => ∀ ⦃φ ψ : A →L[ℂ] ℂ⦄, φ ∈ F → ψ ∈ F → (∀ x ∈ S, φ x = ψ x) → φ = ψ
+def PureSW.rightOrbit.{u} : {A : Type u} →
+  [inst : CStarAlgebra A] → (B : StarSubalgebra ℂ A) → A → Set (A ⧸ Subalgebra.toSubmodule B.toSubalgebra) :=
+fun {A} [CStarAlgebra A] B a => Set.range fun u => (Subalgebra.toSubmodule B.toSubalgebra).mkQ (a * ↑↑u)
+def PureSW.LocalStatement.{u} : Prop :=
+∀ (A : Type u) [inst : CStarAlgebra A] (B : StarSubalgebra ℂ A),
+  IsClosed ↑B →
+    PureSW.SeparatesOn (↑B) (PureSW.pureStates A) →
+      ∀ (a : A), IsSelfAdjoint a → (a ∈ B ↔ TopologicalSpace.IsSeparable (PureSW.rightOrbit B a))
+PureSW.stable_abelian.{u} : PureSW.StableAbelian
+PureSW.no_trace_step.{u} : PureSW.NoTraceStep
+PureSW.proposition_4_2.{u} : PureSW.SeparableCase
+PureSW.theorem_1_2.{u} : PureSW.MainStatement
+PureSW.corollary_1_3.{u} : PureSW.LocalStatement
+'PureSW.stable_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureSW.no_trace_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureSW.proposition_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureSW.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureSW.corollary_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PureSW.BetaPhase.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        {x : H} →
+          {S : Set (H →L[ℂ] H)} →
+            {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x} →
+              {e : H →L[ℂ] H} → PureSW.BetaSource d e → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x} {S} {d} {e} h =>
+  ∀ (s t : ℝ), PureSW.FreqJointPoint d h.band e s t → PureSW.FreqLattice s t
+def PureSW.FreqJointPoint.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        {S : Set (H →L[ℂ] H)} →
+          {x : H} →
+            PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x →
+              (ℝ → ℝ → (H →L[ℂ] H) → Prop) → (H →L[ℂ] H) → ℝ → ℝ → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {S} {x} d Q z s t =>
+  ∀ (δ : ℝ),
+    0 < δ → ∃ a ∈ PureSW.freqB S x, z * a = a ∧ a ≠ 0 ∧ PureSW.AzBand d.m (Metric.closedBall s δ) (a x) ∧ Q t δ a
+PureSW.stable_of_beta_exclusion.{w}
+  (h :
+    ∀ (K : Type w) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+      [TopologicalSpace.SeparableSpace K] (T : Set (K →L[ℂ] K)) (y : K)
+      (d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ T) y) (e : K →L[ℂ] K),
+      PureSW.BetaSource d e → PureSW.FreqNonabelian (PureSW.freqB T y) e → e = 0) :
+  PureSW.StableAbelian
+PureSW.BetaSource.phase.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {S : Set (H →L[ℂ] H)} {x : H} {e : H →L[ℂ] H} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x}
+  (h : PureSW.BetaSource d e) : PureSW.BetaPhase h
+PureSW.BetaSource.eliminate.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {S : Set (H →L[ℂ] H)} {x : H} {e : H →L[ℂ] H} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x}
+  (h : PureSW.BetaSource d e) (hn : PureSW.FreqNonabelian (PureSW.freqB S x) e) : e = 0
+PureSW.BetaSource.exclude.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x : H}
+  {S : Set (H →L[ℂ] H)} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x} {e : H →L[ℂ] H}
+  (h : PureSW.BetaSource d e) (hp : PureSW.AzPacketLower d)
+  (hn : PureSW.FreqNonabelian (PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x) e)
+  (ht : ∀ (t : ℝ), ∀ a ∈ PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x, h.act t a = a) : e = 0
+PureSW.BetaSource.fixed_of_phase.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {x : H} {S : Set (H →L[ℂ] H)} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x} {e : H →L[ℂ] H}
+  (h : PureSW.BetaSource d e) (hs : PureSW.BetaPhase h) (s : ℝ) (a : H →L[ℂ] H)
+  (ha : a ∈ PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x) : h.act s a = a
+PureSW.BetaSource.phase_estimate.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {S : Set (H →L[ℂ] H)} {x : H} {a e : H →L[ℂ] H} {r p q : ℝ}
+  {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x} {α M : ℝ} {c : ℂ} (h : PureSW.BetaSource d e)
+  (ha : a ∈ PureSW.freqB S x) (hea : e * a = a) (ha' : PureSW.AzBand d.m (Metric.closedBall r q) (a x))
+  (hb : h.band p q a) (hq : 0 < q) (hq' : q ≤ 1) (hM : |r| + 2 ≤ M) (hα : ∫ (t : ℝ), PureSW.azEnvelopeErr M q t ≤ α)
+  (hc : ∀ (t : ℝ), |t - r| ≤ 2 * q → ‖PureSW.azChar p (-t) - c‖ ≤ α) :
+  PureSW.FreqPhaseEstimate h a c (PureSW.azEnvelopeErr M q) α
+PureSW.BetaSource.packet_estimate.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {S : Set (H →L[ℂ] H)} {x : H} {a e : H →L[ℂ] H} {p q : ℝ}
+  {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x} {k : PureSW.AzTransfer} {α ε M : ℝ} {c : ℂ}
+  (h : PureSW.BetaSource d e) (ha : a ∈ PureSW.freqB S x) (hb : h.band p q a) (hk : PureSW.AzWindowRegular k)
+  (hV : 0 < PureSW.azWindowVol k) (g : ℝ) (hM : 0 ≤ M) (hq : 0 < q) (hq' : q ≤ 1)
+  (hzero : ∀ (t : ℝ), M < |t| → PureSW.betaPacket d a k g t = 0) (hα : ∫ (t : ℝ), PureSW.azEnvelopeErr M q t ≤ α)
+  (hc : ∀ (t : ℝ), ‖PureSW.azChar p (-t) - c‖ ≤ α ∨ PureSW.betaPacket d a k g t = 0)
+  (hsmall :
+    ∀ (s : ℝ),
+      0 < s →
+        (∫ (t : ℝ),
+              PureSW.azFejer s t *
+                ‖(PureSW.betaPacket d a k g t * a - h.act (-t) a * PureSW.betaPacket d a k g t) x‖ ^ 2) /
+            PureSW.azWindowVol k ≤
+          ε) :
+  ∫ (t : ℝ), ‖k.w t‖ ^ 2 * PureSW.freqBetaError d a c (t + g) ≤
+    ((2 * ε * ∫ (t : ℝ), ‖k.w t‖ ^ 2) +
+        4 * α * ∫ (v : ℝ), PureSW.azEnvelopeErr M q v * ∫ (t : ℝ), ‖k.w t‖ ^ 2 * PureSW.freqBetaProduct h a (t + g) v) +
+      4 * α ^ 2 * ∫ (t : ℝ), ‖k.w t‖ ^ 2 * PureSW.freqBetaProduct h a (t + g) 0
+PureSW.BetaSource.rad_fejer_spin.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {S : Set (H →L[ℂ] H)} {x : H} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x} {e a b : H →L[ℂ] H}
+  {ε : ℝ} (h : PureSW.BetaSource d e) (ha : a ∈ PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x)
+  (hb : b ∈ PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x) (hs : e * b = b) (C : ℝ) (hε : 0 < ε) :
+  ∃ ρ,
+    0 < ρ ∧
+      ∀ (δ : ℝ) (hδ : 0 < δ),
+        δ ≤ ρ →
+          ∀ (t : ℝ),
+            have g := PureSW.azNarrow δ hδ;
+            have Y := fun s => PureSW.azFilter ⋯ (PureSW.azTranslate g s) (d.spin t b);
+            PureSW.BetaMovingRow h Y (‖b‖ ^ 2 + 1) C →
+              ∀ (r : ℝ),
+                0 < r →
+                  (∫ (s : ℝ), PureSW.azFejer r s * ‖(Y s * a - h.act (-s) a * Y s) x‖ ^ 2) / PureSW.azWindowVol g ≤ ε
+PureSW.azPacketLower.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {x : H} (d : PureSW.StandardModular R x) : PureSW.AzPacketLower d
+PureSW.StandardModular.rad_packet_commute.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {S : Set (H →L[ℂ] H)} {x : H} {e : H →L[ℂ] H}
+  (d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x) (hx : ‖x‖ = 1) (hp : PureSW.AzPacketLower d)
+  (he : PureSW.RadCentralProj (PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x) e)
+  (hflow : ∀ (t : ℝ), Commute (d.m.U t) e) :
+  have R := StarSubalgebra.centralizer ℂ S;
+  have B := PureSW.stableAlgebra R x;
+  ∀ (E : (H →L[ℂ] H) → H →L[ℂ] H),
+    (∀ T ∈ R, PureSW.RadMixLimit R x T (E T)) →
+      (∀ (M : Type) [inst : Fintype M] (c : M → ℝ) (T : M → H →L[ℂ] H),
+          (∀ (i : M), T i ∈ R) → E (∑ i, c i • T i) = ∑ i, c i • E (T i)) →
+        (∀ T ∈ R, E T ∈ B) →
+          (∀ f ∈ B, ∀ T ∈ R, E (f * T * star f) = f * E T * star f) →
+            (∀ T ∈ R, ‖E T‖ ≤ ‖T‖) →
+              (∀ (t : ℝ), ∀ b ∈ B, PureSW.FreqLink B d.j x e (Real.exp t) b b) →
+                (∀ (t : ℝ), ∃ K f, PureSW.RadNormal B d.j x e (Real.exp t) K f) →
+                  ∀ a ∈ B, e * a = a → ∀ b ∈ B, Commute a b
+PureSW.BetaSource.freq_symmetric.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {S : Set (H →L[ℂ] H)} {x : H} {a e : H →L[ℂ] H} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x}
+  (h : PureSW.BetaSource d e) (ha : a ∈ PureSW.freqB S x) (hn : a ≠ 0) :
+  ∃ C,
+    0 < C ∧
+      ∃ I x_1 w g,
+        PureSW.FreqSymmetric w g ∧
+          (∀ (t : ℝ),
+              C / 2 ≤ ∑ i, w i * ‖(d.spin (t + g i) a) (a x)‖ ^ 2 ∧
+                ∑ i, w i * ‖(d.spin (t + g i) a) (a x)‖ ^ 2 ≤ 3 * C / 2) ∧
+            ∀ (t v : ℝ),
+              C / 2 ≤ ∑ i, w i * ‖(h.act v a) ((d.spin (t + g i) a) x)‖ ^ 2 ∧
+                ∑ i, w i * ‖(h.act v a) ((d.spin (t + g i) a) x)‖ ^ 2 ≤ 3 * C / 2
+PureSW.BetaSource.second.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x : H}
+  {S : Set (H →L[ℂ] H)} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x} {e : H →L[ℂ] H}
+  (h : PureSW.BetaSource d e) : PureSW.FreqSecond d e h.band
+PureSW.FreqSecond.center.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {S : Set (H →L[ℂ] H)} {x : H} {a e : H →L[ℂ] H} {d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x}
+  {t u : ℝ} {Q : ℝ → ℝ → (H →L[ℂ] H) → Prop} (h : PureSW.FreqSecond d e Q) (hx : ‖x‖ = 1)
+  (he : PureSW.FreqCenterProj (PureSW.freqB S x) e)
+  (hphase : ∀ (s t : ℝ), PureSW.FreqJointPoint d Q e s t → PureSW.FreqLattice s t) (ha : a ∈ PureSW.freqB S x)
+  (hea : e * a = a) (hu : 0 ≤ u) (ht : u < |t|) (hq : Q t u a) : a ∈ PureSW.commutantAlgebra (PureSW.freqB S x)
+PureSW.StandardModular.full_beta.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {x : H} {S : Set (H →L[ℂ] H)} {e : H →L[ℂ] H} [TopologicalSpace.SeparableSpace H]
+  (d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x) (hx : ‖x‖ = 1)
+  (he : PureSW.FreqCenterProj (PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x) e)
+  (hn : PureSW.FreqNonabelian (PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x) e) : PureSW.BetaSource d e
+PureSW.StandardModular.expect_mix_control.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {x : H} {a : H →L[ℂ] H} {S : Set (H →L[ℂ] H)}
+  (d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x) (ha : a ∈ StarSubalgebra.centralizer ℂ S) :
+  PureSW.RadMixLimit (StarSubalgebra.centralizer ℂ S) x a (d.expect a) ∧ ‖d.expect a‖ ≤ ‖a‖
+def PureSW.MainStatement.{u} : Prop :=
+∀ (A : Type u) [inst : NonUnitalCStarAlgebra A] (B : NonUnitalStarSubalgebra ℂ A),
+  IsClosed ↑B →
+    PureSW.SeparatesOn (↑B) (insert 0 (PureSW.pureStates A)) →
+      TopologicalSpace.SeparableSpace ↥B ∨ TopologicalSpace.SeparableSpace (A ⧸ B.toSubmodule) → B = ⊤
+def PureSW.SeparableCase.{u} : Prop :=
+∀ (A : Type u) [inst : CStarAlgebra A] (B : StarSubalgebra ℂ A),
+  IsClosed ↑B → TopologicalSpace.SeparableSpace A → PureSW.SeparatesOn (↑B) (PureSW.pureStates A) → B = ⊤
+def PureSW.FactorInputs.{u, v} : {A : Type u} →
+  [inst : CStarAlgebra A] →
+    {K : Type v} →
+      [inst_1 : NormedAddCommGroup K] →
+        [inst_2 : InnerProductSpace ℂ K] → [inst_3 : CompleteSpace K] → StarSubalgebra ℂ A → PureSW.Rep A K → Prop :=
+fun {A} [CStarAlgebra A] {K} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] B σ =>
+  IsClosed ↑B ∧
+    TopologicalSpace.SeparableSpace A ∧
+      PureSW.SeparatesOn (↑B) (PureSW.pureStates A) ∧
+        TopologicalSpace.SeparableSpace K ∧
+          (∃ x, ‖x‖ = 1) ∧
+            PureSW.ProperRestriction B σ ∧
+              PureSW.FactorImage (StarSubalgebra.map σ B) ∧
+                PureSW.DiffuseImage (StarSubalgebra.map σ B) ∧ Nontrivial ↑(PureSW.Xset B σ)
+def PureSW.SmallFiber.{u, v} : {A : Type u} →
+  [inst : CStarAlgebra A] →
+    {K : Type v} →
+      [inst_1 : NormedAddCommGroup K] →
+        [inst_2 : InnerProductSpace ℂ K] → [inst_3 : CompleteSpace K] → StarSubalgebra ℂ A → PureSW.Rep A K → Prop :=
+fun {A} [CStarAlgebra A] {K} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] B σ =>
+  TopologicalSpace.IsSeparable (PureSW.vectorSet B (PureSW.copiesRep σ))
+def PureSW.HasTraceVector.{u, v} : {A : Type u} →
+  {H : Type v} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] → [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B σ =>
+  ∃ x, ‖x‖ = 1 ∧ ∀ (a b : ↥B), (PureSW.vectorFunctional σ x) (↑a * ↑b) = (PureSW.vectorFunctional σ x) (↑b * ↑a)
+def PureSW.NoTraceStep.{u} : Prop :=
+∀ (A : Type u) [inst : CStarAlgebra A] (B : StarSubalgebra ℂ A) (K : Type u) [inst_1 : NormedAddCommGroup K]
+  [inst_2 : InnerProductSpace ℂ K] [inst_3 : CompleteSpace K] (σ : PureSW.Rep A K),
+  PureSW.FactorInputs B σ →
+    PureSW.SmallFiber B σ →
+      PureSW.NormPoint B (PureSW.copiesRep σ) →
+        PureSW.AllFactors B σ →
+          PureSW.AllLinked B σ → ¬PureSW.HasTraceVector B (PureSW.copiesRep σ) → PureSW.HasRetraction B σ
+def PureSW.HasRetraction.{u, v} : {A : Type u} →
+  [inst : CStarAlgebra A] →
+    {K : Type v} →
+      [inst_1 : NormedAddCommGroup K] →
+        [inst_2 : InnerProductSpace ℂ K] → [inst_3 : CompleteSpace K] → StarSubalgebra ℂ A → PureSW.Rep A K → Prop :=
+fun {A} [CStarAlgebra A] {K} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] B σ =>
+  ∃ F, ‖F‖ ≤ 1 ∧ (∀ b ∈ B, F b = σ b) ∧ ∀ (a : A), PureSW.DoubleCommutes (StarSubalgebra.map σ B) (F a)
+def PureSW.LargeFlatStep.{u} : Prop :=
+∀ (A : Type u) [inst : CStarAlgebra A] (B : StarSubalgebra ℂ A) (K : Type u) [inst_1 : NormedAddCommGroup K]
+  [inst_2 : InnerProductSpace ℂ K] [inst_3 : CompleteSpace K] (σ : PureSW.Rep A K),
+  PureSW.FactorInputs B σ →
+    ¬PureSW.SmallFiber B σ →
+      PureSW.DisjointSupply B (PureSW.copiesRep (PureSW.copiesRep σ)) →
+        ∃ ρ, PureSW.ExtendsOn B (PureSW.copiesRep σ) ρ ∧ PureSW.AbelianFlat (PureSW.copiesRep ρ)
+def PureSW.AbelianFlat.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] → [inst_3 : CompleteSpace H] → PureSW.Rep A H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] τ =>
+  ∀ (S : Set (H →L[ℂ] H)),
+    (∀ T ∈ S, star T ∈ S) →
+      (∀ T ∈ S, ∀ (a : A), Commute T (τ a)) →
+        (∀ T ∈ S, ∀ Z ∈ S, Commute T Z) →
+          ∀ (e x y : H),
+            ‖e‖ = 1 →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ w ∈ unitary (H →L[ℂ] H),
+                    (∀ (a : A), Commute w (τ a)) ∧
+                      ∀ T ∈ S, ‖T‖ ≤ 1 → ‖PureSW.matrixTest ((star w) e) ((star w) x) ((star w) y) T‖ < ε
+def PureSW.RightTrace.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] →
+          [inst_3 : CompleteSpace H] → (B : StarSubalgebra ℂ A) → [IsClosed ↑B] → PureSW.Rep A H → H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B [IsClosed ↑B] σ x =>
+  ∀ T ∈ PureSW.commutantAlgebra (StarSubalgebra.map σ B),
+    (∀ (v : H), T v ∈ PureSW.orbitSpace (StarAlgHom.comp σ B.subtype) x) →
+      (∀ (v : H), (star T) v ∈ PureSW.orbitSpace (StarAlgHom.comp σ B.subtype) x) →
+        ∀ S ∈ PureSW.commutantAlgebra (StarSubalgebra.map σ B), inner ℂ x (T (S x)) = inner ℂ x (S (T x))
+def PureSW.TracialCorner.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] →
+          [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B σ x =>
+  ∃ p ∈ PureSW.commutantAlgebra (PureSW.commutantAlgebra (StarSubalgebra.map σ B)),
+    star p = p ∧
+      p * p = p ∧
+        p x = x ∧
+          ∀ a ∈ PureSW.commutantAlgebra (PureSW.commutantAlgebra (StarSubalgebra.map σ B)),
+            ∀ b ∈ PureSW.commutantAlgebra (PureSW.commutantAlgebra (StarSubalgebra.map σ B)),
+              inner ℂ x (a (p (b x))) = inner ℂ x (b (p (a x)))
+def PureSW.CentralizingDiagonal.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] →
+          [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → PureSW.Rep A H → H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B τ π x =>
+  ∃ D,
+    Monotone D ∧
+      (∀ (n : ℕ), ∀ d ∈ D n, ∀ (a : A), Commute d (π a)) ∧
+        PureSW.Determining π D ∧
+          ∃ m P, PureSW.Levels D P ∧ ∀ (n : ℕ) (i : Fin (m n)), PureSW.CentralizesAt B τ x (P n i)
+def PureSW.UniformReach.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] → [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B τ =>
+  ∀ (x : H) (ε : ℝ),
+    0 < ε →
+      ∃ M,
+        0 < M ∧
+          ∀ (y : H),
+            ‖y‖ = 1 →
+              ∃ U ∈ unitary (H →L[ℂ] H),
+                U ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B) ∧ ∃ b ∈ B, ‖b‖ ≤ M ∧ dist ((τ b) (U y)) x < ε
+def PureSW.DenseUnitaryProducts.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] → [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B τ =>
+  ∀ (x y : H),
+    ‖x‖ = 1 →
+      ‖y‖ = 1 →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ U ∈ unitary (H →L[ℂ] H),
+              U ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B) ∧
+                ∃ V ∈ unitary (H →L[ℂ] H), PureSW.DoubleCommutes (StarSubalgebra.map τ B) V ∧ dist (V (U y)) x < ε
+def PureSW.HomogeneousStates.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] → [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B τ =>
+  have P := PureSW.commutantAlgebra (PureSW.commutantAlgebra (StarSubalgebra.map τ B));
+  ∀ (x y : H),
+    ‖x‖ = 1 →
+      ‖y‖ = 1 →
+        ∀ (ε : ℝ),
+          0 < ε → ∃ V ∈ unitary (H →L[ℂ] H), V ∈ P ∧ ∀ a ∈ P, ‖inner ℂ x (a x) - inner ℂ (V y) (a (V y))‖ ≤ ε * ‖a‖
+def PureSW.CentralizingFamily.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] →
+          [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → PureSW.Rep A H → H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B τ π x =>
+  ∃ F,
+    PureSW.ReducingFamily π F ∧
+      (∀ (p : H →L[ℂ] H), star p = p → p * p = p → (∀ (a : A), Commute p (π a)) → (∀ q ∈ F, Commute p q) → p ∈ F) ∧
+        ∀ p ∈ F, PureSW.CentralizesAt B τ x p
+PureSW.quantitative_join.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {D : StarSubalgebra ℂ (H →L[ℂ] H)} {G : H → Prop} (hD : IsClosed ↑D) (hw : PureSW.Wide D) (h : PureSW.JoinClosed D G)
+  {x : H} {d : ℝ} (hd₀ : 0 < d) (hfar : ∀ (z : H), G z → d ≤ ‖x - z‖) :
+  ∃ U ∈ PureSW.commutantAlgebra D,
+    ‖U‖ ≤ 2 ∧ (∀ (z : H), G z → ‖U z‖ ^ 2 ≤ ‖z‖ ^ 2) ∧ ‖x‖ ^ 2 + 3 * d ^ 2 / 4 ≤ ‖U x‖ ^ 2
+PureSW.iso_from_states.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {D : StarSubalgebra ℂ (H →L[ℂ] H)} (hD : IsClosed ↑D) (hw : PureSW.Wide D) {x y : H} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
+  {d : ℝ} (hd : 0 < d) (h : ∀ T ∈ PureSW.commutantAlgebra D, ‖T‖ ≤ 2 → ‖T x‖ ^ 2 - ‖T y‖ ^ 2 < 3 * d ^ 2 / 4) :
+  ∃ U ∈ D, star U * U = 1 ∧ dist (U y) x < 2 * d
+PureSW.products_of_states.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) (hs : PureSW.ShiftModel τ)
+  (h : PureSW.HomogeneousStates B τ) : PureSW.DenseUnitaryProducts B τ
+PureSW.diagonal_of_family.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace H] {π : PureSW.Rep A H} {x : H} (h : PureSW.CentralizingFamily B τ π x) :
+  PureSW.CentralizingDiagonal B τ π x
+PureSW.no_centralizing_family.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H) [IsClosed ↑B]
+  (hin : PureSW.FactorInputs B σ) (hu : PureSW.HomogeneousStates B (PureSW.copiesRep σ))
+  {z : ↑(PureSW.Xset B (PureSW.copiesRep σ))} {x : PureSW.Copies H} (hx : ‖x‖ = 1)
+  (hc : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B (PureSW.copiesRep σ) w) x) z) :
+  ¬PureSW.CentralizingFamily B (PureSW.copiesRep σ) (PureSW.extRep B (PureSW.copiesRep σ) z) x
+PureSW.retraction_of_homogeneity.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B σ) (hu : PureSW.HomogeneousStates B (PureSW.copiesRep σ))
+  (hf :
+    ∀ (z : ↑(PureSW.Xset B (PureSW.copiesRep σ))),
+      (∀ (x : PureSW.Copies H),
+          ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B (PureSW.copiesRep σ) w) x) z) →
+        ∃ x, ‖x‖ = 1 ∧ PureSW.CentralizingFamily B (PureSW.copiesRep σ) (PureSW.extRep B (PureSW.copiesRep σ) z) x) :
+  PureSW.HasRetraction B σ
+def PureSW.ShiftGeneration.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] →
+          [inst_3 : CompleteSpace H] → StarSubalgebra ℂ A → PureSW.Rep A H → Set (H →L[ℂ] H) → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B τ S =>
+  ∃ w ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B),
+    star w * w = 1 ∧
+      w * star w ∈ S ∧
+        (∀ T ∈ S, w * T * star w ∈ S) ∧
+          ∀ (X : H →L[ℂ] H),
+            (∀ T ∈ S, Commute T X) → Commute w X → Commute (star w) X → PureSW.DoubleCommutes (StarSubalgebra.map τ B) X
+def PureSW.CyclicShift.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] →
+          [inst_3 : CompleteSpace H] → (B : StarSubalgebra ℂ A) → PureSW.Rep A H → [IsClosed ↑B] → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B σ [IsClosed ↑B] =>
+  ∃ x,
+    ‖x‖ = 1 ∧
+      (∀ (y : H), y ∈ PureSW.orbitSpace (StarAlgHom.comp σ B.subtype) x) ∧
+        ∃ S,
+          PureSW.ShiftGeneration B σ S ∧
+            ∀ p ∈ S,
+              star p = p ∧
+                p * p = p ∧ p ∈ PureSW.commutantAlgebra (StarSubalgebra.map σ B) ∧ PureSW.CentralizesAt B σ x p
+PureSW.weak_limit_maps.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (F : ℕ → A → H →L[ℂ] H) (hn : ∀ (n : ℕ) (a : A), ‖F n a‖ ≤ ‖a‖)
+  (ha : ∀ (n : ℕ) (a b : A), F n (a + b) = F n a + F n b) (hs : ∀ (n : ℕ) (c : ℂ) (a : A), F n (c • a) = c • F n a) :
+  ∃ f,
+    ‖f‖ ≤ 1 ∧
+      ∀ (a : A) (x y : H), Filter.Tendsto (fun n => inner ℂ x ((F n a) y)) PureSW.alongNat (nhds (inner ℂ x ((f a) y)))
+PureSW.shifted_mean.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) {S : Set (H →L[ℂ] H)}
+  (hs : PureSW.ShiftGeneration B τ S) (F : A →L[ℂ] H →L[ℂ] H) (hn : ∀ (a : A), ‖F a‖ ≤ ‖a‖) (he : ∀ b ∈ B, F b = τ b)
+  (hc : ∀ (a : A), ∀ T ∈ S, Commute T (F a)) : PureSW.HasRetraction B τ
+PureSW.invariant_compression.{u_1, u_2, u_3} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H) {K : Type u_3}
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {φ : ↥B →L[ℂ] ℂ} (hφ : φ ∈ PureSW.states ↥B)
+  {f : ↑(PureSW.weakFibre B φ)} (hf : PureSW.FibreCentre B f) {x : H} (hx : ‖x‖ = 1)
+  (he : ∀ (c : ↥B), (PureSW.vectorFunctional τ x) ↑c = φ c) (π : PureSW.Rep A K) (v : H →L[ℂ] K)
+  (hv : ∀ b ∈ B, ∀ (z : H), v ((τ b) z) = (π b) (v z))
+  (hfx : PureSW.vectorFunctional π (v x) = WeakDual.toStrongDual ↑f) {U : H →L[ℂ] H} (hu : U ∈ unitary (H →L[ℂ] H))
+  (hi : U * U = 1) (hc : ∀ b ∈ B, Commute U (τ b)) (hU : PureSW.CentralizesAt B τ x U) :
+  PureSW.vectorFunctional π (v (U x)) = PureSW.vectorFunctional π (v x)
+PureSW.cyclic_commute.{u_1, u_2, u_3} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H) {K : Type u_3}
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {x : H}
+  (hcy : ∀ (y : H), y ∈ PureSW.orbitSpace (StarAlgHom.comp τ B.subtype) x) (π : PureSW.Rep A K) (v : H →L[ℂ] K)
+  (hv : ∀ b ∈ B, ∀ (z : H), v ((τ b) z) = (π b) (v z)) {U : H →L[ℂ] H} (hu : U ∈ unitary (H →L[ℂ] H))
+  (hc : ∀ b ∈ B, Commute U (τ b)) (hfix : PureSW.vectorFunctional π (v (U x)) = PureSW.vectorFunctional π (v x))
+  (a : A) : Commute U (ContinuousLinearMap.adjoint v ∘SL π a ∘SL v)
+PureSW.retract_from_shift.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace H] [TopologicalSpace.SeparableSpace A] {x : H} (hx : ‖x‖ = 1)
+  (hcy : ∀ (y : H), y ∈ PureSW.orbitSpace (StarAlgHom.comp τ B.subtype) x) (hsmall : PureSW.SmallFiber B τ)
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hfactor : PureSW.FactorImage (StarSubalgebra.map τ B))
+  {S : Set (H →L[ℂ] H)} (hs : PureSW.ShiftGeneration B τ S)
+  (hS :
+    ∀ p ∈ S,
+      star p = p ∧ p * p = p ∧ p ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B) ∧ PureSW.CentralizesAt B τ x p) :
+  PureSW.HasRetraction B τ
+PureSW.exclude_cyclic_shift.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H) [IsClosed ↑B]
+  (hin : PureSW.FactorInputs B σ) : ¬PureSW.CyclicShift B (PureSW.copiesRep σ)
+PureSW.remaining_obstruction.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H) [IsClosed ↑B]
+  (hin : PureSW.FactorInputs B σ) :
+  (∀ (x : PureSW.Copies H), ‖x‖ = 1 → ¬PureSW.TracialCorner B (PureSW.copiesRep σ) x) ∧
+    ¬PureSW.CyclicShift B (PureSW.copiesRep σ) ∧
+      ∃ z,
+        (∀ (x : PureSW.Copies H),
+            ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B (PureSW.copiesRep σ) w) x) z) ∧
+          (PureSW.HomogeneousStates B (PureSW.copiesRep σ) →
+            ∀ (x : PureSW.Copies H),
+              ‖x‖ = 1 → ¬PureSW.CentralizingFamily B (PureSW.copiesRep σ) (PureSW.extRep B (PureSW.copiesRep σ) z) x)
+def PureSW.RestrictionFamily.{u_1, u_2} : {A : Type u_1} →
+  {H : Type u_2} →
+    [inst : CStarAlgebra A] →
+      [inst_1 : NormedAddCommGroup H] →
+        [inst_2 : InnerProductSpace ℂ H] →
+          [inst_3 : CompleteSpace H] → (B : StarSubalgebra ℂ A) → [IsClosed ↑B] → PureSW.Rep A H → H → Prop :=
+fun {A} {H} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] B [IsClosed ↑B] τ x =>
+  ∃ F,
+    PureSW.ReducingFamily (StarAlgHom.comp τ B.subtype) F ∧
+      (∀ (p : H →L[ℂ] H), star p = p → p * p = p → (∀ b ∈ B, Commute p (τ b)) → (∀ q ∈ F, Commute p q) → p ∈ F) ∧
+        ∀ p ∈ F, PureSW.CentralizesAt B τ x p
+def PureSW.HasCentralizedMASA.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  ∃ x,
+    ‖x‖ = 1 ∧
+      ∃ D ≤ R,
+        (∀ d ∈ D, ∀ e ∈ D, Commute d e) ∧
+          (∀ p ∈ R, (∀ d ∈ D, Commute p d) → p ∈ D) ∧ ∀ d ∈ D, ∀ T ∈ R, inner ℂ x (d (T x)) = inner ℂ x (T (d x))
+def PureSW.SeparatingUnit.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R => ∃ x, ‖x‖ = 1 ∧ ∀ T ∈ R, T x = 0 → T = 0
+def PureSW.SeparatingFactorMASA.{u} : Prop :=
+∀ (K : Type u) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+  [TopologicalSpace.SeparableSpace K] (C : StarSubalgebra ℂ (K →L[ℂ] K)),
+  PureSW.FactorImage (PureSW.commutantAlgebra C) →
+    PureSW.SeparatingUnit (PureSW.commutantAlgebra C) → PureSW.HasCentralizedMASA (PureSW.commutantAlgebra C)
+PureSW.reflection_distance.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H) {x : H}
+  {π ρ : PureSW.Rep A H} (hπ : PureSW.ExtendsOn B τ π) (hρ : PureSW.ExtendsOn B τ ρ) {U : H →L[ℂ] H}
+  (hu : U ∈ unitary (H →L[ℂ] H)) (hi : U * U = 1) (hc : ∀ b ∈ B, Commute U (τ b)) (hU : PureSW.CentralizesAt B τ x U) :
+  dist (PureSW.vectorFunctional ρ x) (PureSW.vectorFunctional π x) ≤
+    dist (PureSW.vectorFunctional ρ (U x)) (PureSW.vectorFunctional π (U x))
+PureSW.blend_limit.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) {Y : PureSW.Rep A H → Prop}
+  (he : ∀ (ρ : PureSW.Rep A H), Y ρ → PureSW.ExtendsOn B τ ρ) (h₀ : ∃ ρ, Y ρ) {π : PureSW.Rep A H}
+  (hπ : PureSW.ExtendsOn B τ π) {D : ℕ → Set (H →L[ℂ] H)} (hm : Monotone D) {m : ℕ → ℕ}
+  {p : (n : ℕ) → Fin (m n) → H →L[ℂ] H} (hp : PureSW.Levels D p) (hc : ∀ (n : ℕ), ∀ d ∈ D n, ∀ (a : A), Commute d (π a))
+  (hmax : PureSW.Determining π D)
+  (hY :
+    ∀ (n : ℕ) (i : Fin (m n)) (hu : 1 - p n i - p n i ∈ unitary (H →L[ℂ] H)) (ρ : PureSW.Rep A H),
+      Y ρ → Y (PureSW.conjugateRep ρ (1 - p n i - p n i) hu)) :
+  ∃ G,
+    (∀ (n : ℕ), PureSW.Blends Y (G n)) ∧
+      ∀ (a : A) (x y : H), Filter.Tendsto (fun n => inner ℂ x ((G n a) y)) PureSW.alongNat (nhds (inner ℂ x ((π a) y)))
+PureSW.blend_closure.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (ρ : PureSW.Rep A H) {Y : PureSW.Rep A H → Prop}
+  (he : ∀ (π : PureSW.Rep A H), Y π → PureSW.ExtendsOn B ρ π) {z : ↑(PureSW.Xset B ρ)} {G : ℕ → A → H →L[ℂ] H}
+  (hG : ∀ (n : ℕ), PureSW.Blends Y (G n))
+  (ht :
+    ∀ (a : A) (x y : H),
+      Filter.Tendsto (fun n => inner ℂ x ((G n a) y)) PureSW.alongNat
+        (nhds (inner ℂ x (((PureSW.extRep B ρ z) a) y)))) :
+  z ∈ closure {w | Y (PureSW.extRep B ρ w)}
+PureSW.centralizing_diagonal_unique.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) {z : ↑(PureSW.Xset B τ)}
+  {x : H} (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B τ w) x) z)
+  (hd : PureSW.CentralizingDiagonal B τ (PureSW.extRep B τ z) x) (σ : PureSW.Rep A H) (hσ : PureSW.ExtendsOn B τ σ) :
+  PureSW.vectorFunctional σ x = PureSW.vectorFunctional (PureSW.extRep B τ z) x
+PureSW.varying_extensions.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace H]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hf : PureSW.FactorImage (StarSubalgebra.map τ B))
+  (hp : PureSW.ProperRestriction B τ) {y : H} (hy : ‖y‖ = 1) :
+  ∃ σ, PureSW.ExtendsOn B τ σ ∧ PureSW.vectorFunctional σ y ≠ PureSW.vectorFunctional τ y
+PureSW.exclude_centralizing_diagonal.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace H]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hf : PureSW.FactorImage (StarSubalgebra.map τ B))
+  (hp : PureSW.ProperRestriction B τ) {y : H} (hy : ‖y‖ = 1) {z : ↑(PureSW.Xset B τ)}
+  (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B τ w) y) z) :
+  ¬PureSW.CentralizingDiagonal B τ (PureSW.extRep B τ z) y
+PureSW.exclude_centralizing_family.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B τ) {y : PureSW.Copies H} (hy : ‖y‖ = 1) {z : ↑(PureSW.Xset B (PureSW.copiesRep τ))}
+  (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B (PureSW.copiesRep τ) w) y) z) :
+  ¬PureSW.CentralizingFamily B (PureSW.copiesRep τ) (PureSW.extRep B (PureSW.copiesRep τ) z) y
+PureSW.transfer_column.{u_1, u_2, u_3} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) (hs : PureSW.ShiftModel τ)
+  {z : ↑(PureSW.Xset B τ)} {x : H} (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B τ w) x) z)
+  {V : H →L[ℂ] H} (hi : star V * V = 1) (hv : V ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B)) {ι : Type u_3}
+  {l : Filter ι} (W : ι → PureSW.Rep A H) (he : ∀ (i : ι), PureSW.ExtendsOn B τ (W i))
+  (ht : ∀ (a : A) (y : H), Filter.Tendsto (fun i => ((W i) a) (V y)) l (nhds (V (((PureSW.extRep B τ z) a) y)))) :
+  Filter.Tendsto (fun i => PureSW.vectorFunctional (W i) (V x)) l
+    (nhds (PureSW.vectorFunctional (PureSW.extRep B τ z) x))
+PureSW.transfer_contraction.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) (hs : PureSW.ShiftModel τ)
+  {z w : ↑(PureSW.Xset B τ)} {x : H} (hcont : ContinuousAt (fun r => PureSW.vectorFunctional (PureSW.extRep B τ r) x) z)
+  {T : H →L[ℂ] H} (hi : ∀ (a : A), (PureSW.extRep B τ w) a * T = T * (PureSW.extRep B τ z) a) (hn : ‖T‖ ≤ 1) :
+  ContinuousAt (fun r => PureSW.vectorFunctional (PureSW.extRep B τ r) (T x)) w
+PureSW.transfer_intertwiner.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) (hs : PureSW.ShiftModel τ)
+  {z w : ↑(PureSW.Xset B τ)}
+  (hcont : ∀ (x : H), ContinuousAt (fun r => PureSW.vectorFunctional (PureSW.extRep B τ r) x) z) {T : H →L[ℂ] H}
+  (hi : ∀ (a : A), (PureSW.extRep B τ w) a * T = T * (PureSW.extRep B τ z) a) (x : H) :
+  ContinuousAt (fun r => PureSW.vectorFunctional (PureSW.extRep B τ r) (T x)) w
+PureSW.dense_links.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {π ρ : PureSW.Rep A H} (hf : PureSW.FactorImage (StarSubalgebra.map ρ ⊤))
+  (h : ¬PureSW.NoIntertwiner ρ π) : Dense ↑(Submodule.span ℂ (PureSW.linkVectors π ρ))
+PureSW.norm_continuous_of_links.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) (hs : PureSW.ShiftModel τ)
+  (hp : PureSW.NormPoint B τ) (hf : PureSW.AllFactors B τ) (hl : PureSW.AllLinked B τ) (v : H) :
+  Continuous fun z => PureSW.vectorFunctional (PureSW.extRep B τ z) v
+PureSW.every_extension_continuous.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B τ) (v : PureSW.Copies H) :
+  Continuous fun z => PureSW.vectorFunctional (PureSW.extRep B (PureSW.copiesRep τ) z) v
+PureSW.exclude_any_family.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B τ) (π : PureSW.Rep A (PureSW.Copies H)) (he : PureSW.ExtendsOn B (PureSW.copiesRep τ) π)
+  {x : PureSW.Copies H} (hx : ‖x‖ = 1) : ¬PureSW.CentralizingFamily B (PureSW.copiesRep τ) π x
+PureSW.approximate_pure_action.{u_1} {A : Type u_1} [CStarAlgebra A] (B : StarSubalgebra ℂ A) [IsClosed ↑B]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) {f : A →L[ℂ] ℂ}
+  (hf : PureSW.restrictState B f ∈ PureSW.pureStates ↥B) (he : f ∈ PureSW.states A) (a : A) {ε : ℝ} (hε : 0 < ε) :
+  ∃ b, (f (star (a - ↑b) * (a - ↑b))).re < ε
+PureSW.resolved_slack.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H) {m : ℕ → ℕ}
+  {P : (n : ℕ) → Fin (m n) → H →L[ℂ] H} [TopologicalSpace.SeparableSpace A]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hp : ∀ (n : ℕ), PureSW.Partition (P n))
+  (hr : PureSW.Resolves (StarAlgHom.comp τ B.subtype) P) (p : PureSW.Envelope B τ)
+  (hc : ∀ (n : ℕ) (i : Fin (m n)) (a : A), Commute (P n i) (PureSW.observe B τ p a)) (a : A) (x : H) :
+  PureSW.slack B τ p a x = 0
+PureSW.extension_on_levels.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) {m : ℕ → ℕ}
+  {P : (n : ℕ) → Fin (m n) → H →L[ℂ] H} {D : ℕ → Set (H →L[ℂ] H)} [IsClosed ↑B] [TopologicalSpace.SeparableSpace A]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hshift : PureSW.ShiftModel τ) (hm : Monotone D)
+  (hp : PureSW.Levels D P) (hc : ∀ (n : ℕ), ∀ d ∈ D n, ∀ b ∈ B, Commute d (τ b))
+  (hmax : PureSW.Determining (StarAlgHom.comp τ B.subtype) D) :
+  ∃ π, PureSW.ExtendsOn B τ π ∧ ∀ (n : ℕ), ∀ d ∈ D n, ∀ (a : A), Commute d (π a)
+PureSW.extension_of_family.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace H]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hshift : PureSW.ShiftModel τ) {x : H}
+  (h : PureSW.RestrictionFamily B τ x) : ∃ π, PureSW.ExtendsOn B τ π ∧ PureSW.CentralizingDiagonal B τ π x
+PureSW.exclude_restriction_family.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B τ) {x : PureSW.Copies H} (hx : ‖x‖ = 1) :
+  ¬PureSW.RestrictionFamily B (PureSW.copiesRep τ) x
+PureSW.masa_projection_test.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {C D : StarSubalgebra ℂ (H →L[ℂ] H)} (hd : D ≤ PureSW.commutantAlgebra C) (ha : ∀ d ∈ D, ∀ e ∈ D, Commute d e)
+  (hm : ∀ p ∈ PureSW.commutantAlgebra C, (∀ d ∈ D, Commute p d) → p ∈ D) {p : H →L[ℂ] H}
+  (hp : p ∈ PureSW.commutantAlgebra C) (hc : ∀ d ∈ D, star d = d → d * d = d → Commute p d) : p ∈ D
+PureSW.pull_masa.{u_1, u_2, u_3} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {K : Type u_3} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+  [CompleteSpace K] {σ : PureSW.Rep A H} {π : PureSW.Rep A K} {w : H →L[ℂ] K} {B : StarSubalgebra ℂ A} [IsClosed ↑B]
+  {x : H} {y : K} (h : PureSW.Matched B σ π x y w) (hw : ∀ (v : K), w ((ContinuousLinearMap.adjoint w) v) = v)
+  (hd : PureSW.HasCentralizedMASA (PureSW.commutantAlgebra (StarSubalgebra.map π B))) :
+  ∃ u, ‖u‖ = 1 ∧ PureSW.RestrictionFamily B σ u
+PureSW.diagonal_from_cyclic_factor.{u, u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {E : Type u} [CStarAlgebra E] [TopologicalSpace.SeparableSpace E] (σ : PureSW.Rep E H) [IsClosed ↑⊤]
+  (h : PureSW.SeparatingFactorMASA) (hf : PureSW.FactorImage (StarSubalgebra.map σ ⊤)) {x : H} (hx : ‖x‖ = 1) :
+  ∃ u, ‖u‖ = 1 ∧ PureSW.RestrictionFamily ⊤ σ u
+PureSW.restriction_from_masa.{u, u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {E : Type u} [CStarAlgebra E] [TopologicalSpace.SeparableSpace E] (B : StarSubalgebra ℂ E) [IsClosed ↑B]
+  (τ : PureSW.Rep E H) (h : PureSW.SeparatingFactorMASA) (hf : PureSW.FactorImage (StarSubalgebra.map τ B)) {x : H}
+  (hx : ‖x‖ = 1) : ∃ y, ‖y‖ = 1 ∧ PureSW.RestrictionFamily B τ y
+PureSW.no_trace_of_masa.{u} (h : PureSW.SeparatingFactorMASA) : PureSW.NoTraceStep
+PureSW.core_of_masa.{u} (h : PureSW.SeparatingFactorMASA) : PureSW.SeparableCase
+PureSW.main_of_masa.{u} (h : PureSW.SeparatingFactorMASA) : PureSW.MainStatement
+def PureSW.NormalDiagonal.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  ∃ D ≤ R,
+    (∀ d ∈ D, ∀ e ∈ D, Commute d e) ∧
+      (∀ p ∈ R, (∀ d ∈ D, Commute p d) → p ∈ D) ∧
+        ∃ y,
+          ‖y‖ = 1 ∧ ∀ d ∈ D, ∀ T ∈ R, inner ℂ y ((PureSW.repeatOp (d * T)) y) = inner ℂ y ((PureSW.repeatOp (T * d)) y)
+def PureSW.NormalDiagonalStep.{u} : Prop :=
+∀ (K : Type u) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+  [TopologicalSpace.SeparableSpace K] (C : StarSubalgebra ℂ (K →L[ℂ] K)),
+  PureSW.FactorImage (PureSW.commutantAlgebra C) →
+    PureSW.SeparatingUnit (PureSW.commutantAlgebra C) → PureSW.NormalDiagonal (PureSW.commutantAlgebra C)
+PureSW.peak_isometric.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (π : PureSW.Rep A H) (y z : H)
+  (hz : ∀ (v : H), v ≠ 0 → ∃ U, ‖U‖ ≤ 1 ∧ (∀ (a : A), Commute U (π a)) ∧ 0 < (inner ℂ (U v) z).re) {T : H →L[ℂ] H}
+  (hn : ‖T‖ ≤ 1) (hc : ∀ (a : A), Commute T (π a))
+  (hmax : ∀ (W : H →L[ℂ] H), ‖W‖ ≤ 1 → (∀ (a : A), Commute W (π a)) → (inner ℂ (W y) z).re ≤ (inner ℂ (T y) z).re) :
+  (star T) (T y) = y
+PureSW.realize_amplified.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {C : StarSubalgebra ℂ (H →L[ℂ] H)} (h : PureSW.SeparatingUnit (PureSW.commutantAlgebra C)) (y : PureSW.Copies H) :
+  ∃ u, ‖u‖ = ‖y‖ ∧ ∀ a ∈ PureSW.commutantAlgebra C, inner ℂ u (a u) = inner ℂ y ((PureSW.repeatOp a) y)
+PureSW.realize_diagonal.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {C : StarSubalgebra ℂ (H →L[ℂ] H)} (h : PureSW.SeparatingUnit (PureSW.commutantAlgebra C))
+  (hd : PureSW.NormalDiagonal (PureSW.commutantAlgebra C)) : PureSW.HasCentralizedMASA (PureSW.commutantAlgebra C)
+PureSW.diagonal_of_expectation.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (R : StarSubalgebra ℂ (H →L[ℂ] H)) {D : StarSubalgebra ℂ (H →L[ℂ] H)} (hd : D ≤ R)
+  (ha : ∀ d ∈ D, ∀ e ∈ D, Commute d e) (hm : ∀ p ∈ R, (∀ d ∈ D, Commute p d) → p ∈ D) (E : (H →L[ℂ] H) → H →L[ℂ] H)
+  (he : ∀ T ∈ R, E T ∈ D) (hl : ∀ d ∈ D, ∀ T ∈ R, E (d * T) = d * E T) (hr : ∀ d ∈ D, ∀ T ∈ R, E (T * d) = E T * d)
+  (x : H) {y : PureSW.Copies H} (hy : ‖y‖ = 1) (hφ : ∀ T ∈ R, inner ℂ y ((PureSW.repeatOp T) y) = inner ℂ x ((E T) x)) :
+  PureSW.NormalDiagonal R
+PureSW.separating_of_normal.{u} (h : PureSW.NormalDiagonalStep) : PureSW.SeparatingFactorMASA
+PureSW.no_trace_of_normal.{u} (h : PureSW.NormalDiagonalStep) : PureSW.NoTraceStep
+PureSW.core_of_normal.{u} (h : PureSW.NormalDiagonalStep) : PureSW.SeparableCase
+PureSW.main_of_normal.{u} (h : PureSW.NormalDiagonalStep) : PureSW.MainStatement
+def PureSW.LocalCutProperty.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  ∀ (x : H),
+    ‖x‖ = 1 →
+      ∀ d ∈ R,
+        star d = d →
+          d * d = d →
+            ¬PureSW.PreservesVectorState R x d →
+              ∃ ε,
+                0 < ε ∧
+                  ∀ (F : Set (H →L[ℂ] H)),
+                    F.Finite →
+                      PureSW.JointCuts R x F →
+                        (∀ p ∈ F, Commute d p) →
+                          ∀ (δ : ℝ),
+                            0 < δ →
+                              ∃ v p,
+                                ‖v‖ = 1 ∧
+                                  dist x v < δ ∧ PureSW.JointCuts R v (insert p F) ∧ ε ≤ dist (d (p v)) (p (d v))
+def PureSW.LocalFactorCuts.{u} : Prop :=
+∀ (K : Type u) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+  [TopologicalSpace.SeparableSpace K] (C : StarSubalgebra ℂ (K →L[ℂ] K)),
+  PureSW.FactorImage (PureSW.commutantAlgebra C) →
+    PureSW.SeparatingUnit (PureSW.commutantAlgebra C) → PureSW.LocalCutProperty (PureSW.commutantAlgebra C)
+def PureSW.CutError.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → H → (H →L[ℂ] H) → ℝ → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R x p b =>
+  ∀ a ∈ R, ‖a‖ ≤ 4 → ‖inner ℂ x (a x) - inner ℂ x ((PureSW.pinch p a) x)‖ < b
+def PureSW.ApproximateCuts.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  ∀ (x : H),
+    ‖x‖ = 1 →
+      ∀ d ∈ R,
+        star d = d →
+          d * d = d →
+            ¬PureSW.PreservesVectorState R x d →
+              ∃ ε,
+                0 < ε ∧
+                  ∀ (F : Set (H →L[ℂ] H)),
+                    F.Finite →
+                      PureSW.JointCuts R x F →
+                        (∀ p ∈ F, Commute d p) →
+                          ∀ (b : ℝ),
+                            0 < b →
+                              ∃ p ∈ R,
+                                star p = p ∧
+                                  p * p = p ∧
+                                    (∀ d ∈ F, Commute p d) ∧ PureSW.CutError R x p b ∧ ε ≤ dist (d (p x)) (p (d x))
+def PureSW.DetectCuts.{u_3} : (H : Type u_3) →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℂ H] → [CompleteSpace H] → Prop :=
+fun H [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] =>
+  ∀ (L c : ℝ),
+    0 < c →
+      ∃ ε,
+        0 < ε ∧
+          ∀ (S : Set (H →L[ℂ] H)) (x : H),
+            ‖x‖ = 1 →
+              ∀ d ∈ StarSubalgebra.centralizer ℂ S,
+                star d = d →
+                  d * d = d →
+                    ∀ a ∈ StarSubalgebra.centralizer ℂ S,
+                      ‖a‖ ≤ L →
+                        c ≤ PureSW.CutSignal x d a →
+                          ∀ (b : ℝ),
+                            0 < b →
+                              ∃ p ∈ StarSubalgebra.centralizer ℂ S,
+                                star p = p ∧
+                                  p * p = p ∧
+                                    PureSW.CutError (StarSubalgebra.centralizer ℂ S) x p b ∧
+                                      ε ≤ dist (d (p x)) (p (d x))
+def PureSW.UniformCutDetection.{u} : Prop :=
+∀ (H : Type u) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H], PureSW.DetectCuts H
+def PureSW.PairedActions.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Set (H →L[ℂ] H) :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  {w | ∃ u ∈ R, u ∈ unitary (H →L[ℂ] H) ∧ ∃ v ∈ PureSW.commutantAlgebra R, v ∈ unitary (H →L[ℂ] H) ∧ w = u * v}
+def PureSW.RealImage.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → H → H → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R x z =>
+  ∀ (t : ℝ), 0 < t → ∃ a ∈ R, star a = a ∧ ‖a‖ ≤ 1 ∧ dist z (a x) < t
+def PureSW.StableVec.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℂ H] → Set (H →L[ℂ] H) → H → H → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] G x z =>
+  ∀ (ε : ℝ), 0 < ε → ∃ t, 0 < t ∧ ∀ u ∈ G, dist (u x) x < t → dist (u z) z < ε
+def PureSW.BalancedPairs.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  ∀ (x : H),
+    ‖x‖ = 1 →
+      ∀ (z : H),
+        PureSW.RealImage R x z →
+          PureSW.StableVec (PureSW.PairedActions R) x z → ∀ a ∈ R, inner ℂ z (a x) = inner ℂ x (a z)
+def PureSW.PairSymmetry.{u} : Prop :=
+∀ (K : Type u) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+  [TopologicalSpace.SeparableSpace K] (S : Set (K →L[ℂ] K)), PureSW.BalancedPairs (StarSubalgebra.centralizer ℂ S)
+def PureSW.CornerTraceVector.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  ∃ p ∈ R,
+    star p = p ∧
+      p * p = p ∧
+        ∃ z,
+          ‖z‖ = 1 ∧
+            p z = z ∧
+              ∀ a ∈ R, ∀ b ∈ R, inner ℂ z ((p * a * p) ((p * b * p) z)) = inner ℂ z ((p * b * p) ((p * a * p) z))
+PureSW.cut_sequence.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} [TopologicalSpace.SeparableSpace H] (a : PureSW.CentralStage R) :
+  ∃ f,
+    (∀ (i j : ℕ), i ≤ j → PureSW.RefinesCuts (f i) (f j)) ∧
+      (∀ (i : ℕ), dist (f i).vec (f (i + 1)).vec + (f (i + 1)).rad ≤ (f i).rad / 2) ∧
+        ∀ (i k : ℕ), ∃ n, PureSW.cutDecision (f n) (TopologicalSpace.denseSeq H i) (PureSW.stageTol k)
+PureSW.stage_converges.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {f : ℕ → PureSW.CentralStage R}
+  (hm : ∀ (i j : ℕ), i ≤ j → PureSW.RefinesCuts (f i) (f j))
+  (hs : ∀ (i : ℕ), dist (f i).vec (f (i + 1)).vec + (f (i + 1)).rad ≤ (f i).rad / 2) :
+  ∃ x, Filter.Tendsto (fun i => (f i).vec) Filter.atTop (nhds x) ∧ ‖x‖ = 1 ∧ ∀ (i : ℕ), dist (f i).vec x ≤ (f i).rad / 2
+PureSW.stable_projection.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} [TopologicalSpace.SeparableSpace H] (h : PureSW.LocalCutProperty R) {x : H}
+  (hx : ‖x‖ = 1) {f : ℕ → PureSW.CentralStage R} (hc : PureSW.JointCuts R x (⋃ i, (f i).family))
+  (hl : ∀ (i : ℕ), dist (f i).vec x ≤ (f i).rad / 2)
+  (ha : ∀ (i k : ℕ), ∃ n, PureSW.cutDecision (f n) (TopologicalSpace.denseSeq H i) (PureSW.stageTol k)) {d : H →L[ℂ] H}
+  (hd : d ∈ R) (hs : star d = d) (hi : d * d = d) (he : ∀ p ∈ ⋃ i, (f i).family, Commute d p) :
+  PureSW.PreservesVectorState R x d
+PureSW.vanish_of_projections.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (S : Set (H →L[ℂ] H)) (hs : ∀ a ∈ S, star a ∈ S) (g : (H →L[ℂ] H) →L[ℂ] ℂ) (h1 : g 1 = 0)
+  (hz : ∀ (p : H →L[ℂ] H), star p = p → p * p = p → (∀ a ∈ S, Commute p a) → g p = 0) (T : H →L[ℂ] H)
+  (ht : ∀ a ∈ S, Commute T a) : g T = 0
+PureSW.maximal_cuts.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {z : H} {G : Set (H →L[ℂ] H)} (hg : PureSW.JointCuts R z G)
+  (ht : ∀ d ∈ R, star d = d → d * d = d → (∀ p ∈ G, Commute d p) → PureSW.PreservesVectorState R z d) :
+  ∃ F, PureSW.JointCuts R z F ∧ ∀ d ∈ R, star d = d → d * d = d → (∀ q ∈ F, Commute d q) → d ∈ F
+PureSW.masa_of_local.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H] {C : StarSubalgebra ℂ (H →L[ℂ] H)}
+  (h : PureSW.LocalCutProperty (PureSW.commutantAlgebra C)) {x : H} (hx : ‖x‖ = 1) :
+  PureSW.HasCentralizedMASA (PureSW.commutantAlgebra C)
+PureSW.main_of_local.{u} (h : PureSW.LocalFactorCuts) : PureSW.MainStatement
+PureSW.pinch_perturb.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {p : H →L[ℂ] H} {x : H} {C : StarSubalgebra ℂ (H →L[ℂ] H)}
+  (hw : PureSW.Wide (PureSW.commutantAlgebra (PureSW.commutantAlgebra C))) (hx : ‖x‖ = 1) (hs : star p = p)
+  (hi : p * p = p) {r : ℝ} (hr : 0 < r) (he : PureSW.CutError (PureSW.commutantAlgebra C) x p (3 * r ^ 2 / 4)) :
+  ∃ v, ‖v‖ = 1 ∧ dist x v < 2 * r ∧ ∀ a ∈ PureSW.commutantAlgebra C, inner ℂ v (a v) = inner ℂ x ((PureSW.pinch p a) x)
+PureSW.finite_pinch.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {x : H} {F : Set (H →L[ℂ] H)} (hF : F.Finite) (hj : PureSW.JointCuts R x F) :
+  ∃ E,
+    (∀ a ∈ R, E a ∈ R ∧ ‖E a‖ ≤ ‖a‖ ∧ inner ℂ x ((E a) x) = inner ℂ x (a x) ∧ ∀ q ∈ F, Commute q (E a)) ∧
+      ∀ (d : H →L[ℂ] H), (∀ q ∈ F, Commute d q) → ∀ (a : H →L[ℂ] H), E (d * a) = d * E a ∧ E (a * d) = E a * d
+PureSW.approx_of_detect.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {C : StarSubalgebra ℂ (H →L[ℂ] H)} (h : PureSW.DetectCuts H) : PureSW.ApproximateCuts (PureSW.commutantAlgebra C)
+PureSW.normal_of_detect.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [TopologicalSpace.SeparableSpace H] {C : StarSubalgebra ℂ (H →L[ℂ] H)} (h : PureSW.DetectCuts (PureSW.Copies H))
+  (hs : PureSW.SeparatingUnit (PureSW.commutantAlgebra C)) : PureSW.NormalDiagonal (PureSW.commutantAlgebra C)
+PureSW.core_of_detect.{u} (h : PureSW.UniformCutDetection) : PureSW.SeparableCase
+PureSW.main_of_detect.{u} (h : PureSW.UniformCutDetection) : PureSW.MainStatement
+PureSW.stable_mean.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {G : Set (H →L[ℂ] H)} (h1 : 1 ∈ G) (hm : ∀ a ∈ G, ∀ b ∈ G, a * b ∈ G) (hi : ∀ a ∈ G, ∀ (v : H), ‖a v‖ = ‖v‖)
+  (x y : H) : ∃ z, PureSW.StableVec G x z ∧ ∀ (ε : ℝ), 0 < ε → ∃ v, PureSW.NearMeans G x y ε v ∧ dist v z < ε
+PureSW.signal_bound.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {d : H →L[ℂ] H} {x : H} (hx : ‖x‖ = 1) (hs : star d = d) {z : H} {a : H →L[ℂ] H}
+  (he : inner ℂ z (a x) = inner ℂ x (a z)) : PureSW.CutSignal x d a ≤ 2 * ‖a‖ * dist z (d x)
+PureSW.pair_gap.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {d : H →L[ℂ] H} {x : H} (h : PureSW.BalancedPairs R) (hx : ‖x‖ = 1) (hd : d ∈ R)
+  (hs : star d = d) (hn : ‖d‖ ≤ 1) {a : H →L[ℂ] H} (ha : a ∈ R) {r : ℝ} (hr : 0 < r)
+  (hg : 2 * ‖a‖ * r < PureSW.CutSignal x d a) {t : ℝ} (ht : 0 < t) :
+  ∃ w ∈ PureSW.PairedActions R, dist (w x) x < t ∧ r < dist (w (d x)) (d x)
+PureSW.selfadj_pair.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {x : H} {w t' : ℝ} {z : H}
+  (ha : ∃ U ∈ PureSW.PairedActions R, dist (U x) x < t' ∧ w < dist (U z) z) :
+  ∃ X ∈ R,
+    star X = X ∧
+      ‖X‖ ≤ 1 ∧ ∃ Y ∈ PureSW.commutantAlgebra R, star Y = Y ∧ ‖Y‖ ≤ 1 ∧ dist (X x) (Y x) < t' ∧ w / 2 < dist (X z) (Y z)
+PureSW.close_slices.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {X Y : H →L[ℂ] H} {x : H} (hx : star X = X) (hy : star Y = Y) (hn : ‖X‖ ≤ 1) (hm : ‖Y‖ ≤ 1) (hc : Commute X Y)
+  (hx' : ‖x‖ = 1) {h δ : ℝ} (hh : 0 < h) (hδ : 0 < δ) {n : ℕ} (h₁ : ↑n * h ≤ 1 / 8) (h₂ : 1 < ↑n * (δ ^ 2 / 2))
+  (he : dist (X x) (Y x) < h * (δ / 2)) : ∃ s t p q, PureSW.SliceAt X s p ∧ PureSW.SliceAt Y t q ∧ dist (p x) (q x) < δ
+PureSW.proj_of_pair.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x z : H}
+  {ε : ℝ} {S : Set (H →L[ℂ] H)} (hx : ‖x‖ = 1) (hε : 0 < ε)
+  (h : PureSW.PairDisplacement (StarSubalgebra.centralizer ℂ S) x z (8 * ε)) :
+  PureSW.ProjDisplacement (StarSubalgebra.centralizer ℂ S) x z ε
+PureSW.detect_of_balanced.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (h : ∀ (S : Set (H →L[ℂ] H)), PureSW.BalancedPairs (StarSubalgebra.centralizer ℂ S)) : PureSW.DetectCuts H
+PureSW.no_trace_of_pairs.{u} (h : PureSW.PairSymmetry) : PureSW.NoTraceStep
+PureSW.core_of_pairs.{u} (h : PureSW.PairSymmetry) : PureSW.SeparableCase
+PureSW.main_of_pairs.{u} (h : PureSW.PairSymmetry) : PureSW.MainStatement
+PureSW.exclude_commutant_trace_corner.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B τ) :
+  ¬PureSW.CornerTraceVector (PureSW.commutantAlgebra (StarSubalgebra.map (PureSW.copiesRep τ) B))
+PureSW.realImage_exact.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x z : H}
+  {S : Set (H →L[ℂ] H)} (h : PureSW.RealImage (StarSubalgebra.centralizer ℂ S) x z) :
+  ∃ a ∈ StarSubalgebra.centralizer ℂ S, star a = a ∧ ‖a‖ ≤ 1 ∧ z = a x
+def PureSW.MvNInfiniteSupply.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → StarSubalgebra ℂ (H →L[ℂ] H) → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] R =>
+  ∀ p ∈ R,
+    star p = p →
+      p * p = p →
+        p ≠ 0 →
+          ∃ U,
+            (∀ (i : ℕ), U i ∈ R) ∧
+              (∀ (i : ℕ), star (U i) * U i = 1) ∧ (∀ (i : ℕ), p * U i = U i) ∧ ∀ (i j : ℕ), i ≠ j → star (U i) * U j = 0
+def PureSW.StandardPairSymmetry.{u} : Prop :=
+∀ (K : Type u) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+  [TopologicalSpace.SeparableSpace K] (S : Set (K →L[ℂ] K)),
+  have R := StarSubalgebra.centralizer ℂ S;
+  ∀ (x : K),
+    ‖x‖ = 1 →
+      (DenseRange fun a => ↑a x) →
+        (DenseRange fun a => ↑a x) →
+          ∀ (z : K),
+            PureSW.RealImage R x z →
+              PureSW.StableVec (PureSW.PairedActions R) x z → ∀ a ∈ R, inner ℂ z (a x) = inner ℂ x (a z)
+def PureSW.AzRecovery.{u_3} : (H : Type u_3) →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℂ H] → [CompleteSpace H] → Prop :=
+fun H [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] =>
+  ∀ (D F C : H →L[ℂ] H) (S : Set (H →L[ℂ] H)),
+    PureSW.AzPair D F →
+      Function.Injective ⇑(1 - D * D) →
+        PureSW.AzInput D F C S →
+          ∀ (m : PureSW.AzCalculus D F) (s : ℝ), m.U s * C * star (m.U s) ∈ StarSubalgebra.centralizer ℂ S
+structure PureSW.StandardModular.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (R : StarSubalgebra ℂ (H →L[ℂ] H)) (x : H) : Type u_2
+number of parameters: 6
+parents:
+  PureSW.StandardModular.toPlaneData : PureSW.PlaneData R x
+fields:
+  PureSW.PlaneData.F : H →L[ℂ] H
+  PureSW.PlaneData.j : PureSW.ModConj H
+  PureSW.PlaneData.pair : PureSW.AzPair (PureSW.saDefect R x) self.F
+  PureSW.PlaneData.root : let x_1 := CStarAlgebra.spectralOrder (H →L[ℂ] H);
+    let x_2 := ⋯;
+    self.F = CFC.sqrt (1 - PureSW.saDefect R x * PureSW.saDefect R x)
+  PureSW.PlaneData.fixed : self.j.J x = x
+  PureSW.PlaneData.jf : ∀ (v : H), self.j.J (self.F v) = (PureSW.planeDiff (PureSW.saProject R x)) v
+  PureSW.PlaneData.fj : ∀ (v : H), self.F (self.j.J v) = (PureSW.planeDiff (PureSW.saProject R x)) v
+  PureSW.PlaneData.jd : ∀ (v : H), self.j.J ((PureSW.saDefect R x) v) = -(PureSW.saDefect R x) (self.j.J v)
+  PureSW.StandardModular.m : PureSW.AzCalculus (PureSW.saDefect R x) self.F
+  PureSW.StandardModular.dense : PureSW.OrbitDense R x
+  PureSW.StandardModular.codense : PureSW.OrbitDense (PureSW.commutantAlgebra R) x
+  PureSW.StandardModular.mirror_left : ∀ a ∈ R, self.j.mirror a ∈ PureSW.commutantAlgebra R
+  PureSW.StandardModular.mirror_right : ∀ b ∈ PureSW.commutantAlgebra R, self.j.mirror b ∈ R
+  PureSW.StandardModular.stable : ∀ (s : ℝ), ∀ a ∈ R, self.m.U s * a * star (self.m.U s) ∈ R
+constructor:
+  PureSW.StandardModular.mk.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {R : StarSubalgebra ℂ (H →L[ℂ] H)} {x : H} (toPlaneData : PureSW.PlaneData R x)
+    (m : PureSW.AzCalculus (PureSW.saDefect R x) toPlaneData.F) (dense : PureSW.OrbitDense R x)
+    (codense : PureSW.OrbitDense (PureSW.commutantAlgebra R) x)
+    (mirror_left : ∀ a ∈ R, toPlaneData.j.mirror a ∈ PureSW.commutantAlgebra R)
+    (mirror_right : ∀ b ∈ PureSW.commutantAlgebra R, toPlaneData.j.mirror b ∈ R)
+    (stable : ∀ (s : ℝ), ∀ a ∈ R, m.U s * a * star (m.U s) ∈ R) : PureSW.StandardModular R x
+field notation resolution order:
+  PureSW.StandardModular, PureSW.PlaneData
+def PureSW.StableAbelian.{u} : Prop :=
+∀ (K : Type u) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+  [TopologicalSpace.SeparableSpace K] (S : Set (K →L[ℂ] K)) (x : K),
+  ‖x‖ = 1 →
+    have R := StarSubalgebra.centralizer ℂ S;
+    ∀ (x_1 : PureSW.StandardModular R x),
+      ∀ a ∈ PureSW.stableAlgebra R x, star a = a → ∀ b ∈ PureSW.stableAlgebra R x, Commute a b
+PureSW.mvn_finite_right_trace.{u_1, u_2} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {r : H →L[ℂ] H} {A : Type u_2} [CStarAlgebra A] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace H] [IsClosed ↑B] (hf : PureSW.FactorImage (StarSubalgebra.map σ B))
+  (hr : PureSW.MvNProj (PureSW.commutantAlgebra (StarSubalgebra.map σ B)) r)
+  (hfin : PureSW.MvNFinite (PureSW.commutantAlgebra (StarSubalgebra.map σ B)) r) (hne : r ≠ 0) :
+  ∃ y, ‖y‖ = 1 ∧ PureSW.RightTrace B (PureSW.copiesRep σ) y
+PureSW.mvn_tracial_corner.{u_1, u_2} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {r : H →L[ℂ] H} {A : Type u_2} [CStarAlgebra A] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace H] (hf : PureSW.FactorImage (StarSubalgebra.map σ B))
+  (hr : PureSW.MvNProj (PureSW.commutantAlgebra (StarSubalgebra.map σ B)) r)
+  (hfin : PureSW.MvNFinite (PureSW.commutantAlgebra (StarSubalgebra.map σ B)) r) (hne : r ≠ 0) :
+  ∃ y, ‖y‖ = 1 ∧ PureSW.TracialCorner B (PureSW.copiesRep σ) y
+PureSW.mvn_inputs_infinite.{u_1, u_2} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : Type u_2} [CStarAlgebra A] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H) (hin : PureSW.FactorInputs B σ) :
+  PureSW.MvNInfiniteSupply (PureSW.commutantAlgebra (StarSubalgebra.map σ B))
+PureSW.mvn_inputs_double_infinite.{u_1, u_2} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {A : Type u_2} [CStarAlgebra A] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B σ) :
+  PureSW.MvNInfiniteSupply (PureSW.commutantAlgebra (PureSW.commutantAlgebra (StarSubalgebra.map σ B)))
+PureSW.mvn_no_trace_of_infinite.{u}
+  (h :
+    ∀ (K : Type u) [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] [inst_2 : CompleteSpace K]
+      [TopologicalSpace.SeparableSpace K] (D : StarSubalgebra ℂ (K →L[ℂ] K)),
+      PureSW.FactorImage (PureSW.commutantAlgebra D) →
+        PureSW.SeparatingUnit (PureSW.commutantAlgebra D) →
+          PureSW.MvNInfiniteSupply (PureSW.commutantAlgebra D) →
+            PureSW.MvNInfiniteSupply (PureSW.commutantAlgebra (PureSW.commutantAlgebra D)) →
+              PureSW.NormalDiagonal (PureSW.commutantAlgebra D)) :
+  PureSW.NoTraceStep
+PureSW.StableVec.paired_columns.{u_1, u_3} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {x z : H} {S : Set (H →L[ℂ] H)}
+  (hz : PureSW.StableVec (PureSW.PairedActions (StarSubalgebra.centralizer ℂ S)) x z) (hx : ‖x‖ = 1) (C : ℝ) {ε : ℝ}
+  (hε : 0 < ε) :
+  have R := StarSubalgebra.centralizer ℂ S;
+  ∃ δ,
+    0 < δ ∧
+      ∀ (J : Type u_3) [inst : Fintype J] [DecidableEq J] (a b : J → H →L[ℂ] H),
+        (∀ (i : J), a i ∈ R) →
+          (∀ (i : J), b i ∈ PureSW.commutantAlgebra R) →
+            ‖∑ i, star (a i) * a i‖ ≤ C →
+              ‖∑ i, a i * star (a i)‖ ≤ C →
+                ‖∑ i, star (b i) * b i‖ ≤ C →
+                  ‖∑ i, b i * star (b i)‖ ≤ C →
+                    ∑ i, ‖(a i - b i) x‖ ^ 2 + ∑ i, ‖(star (a i) - star (b i)) x‖ ^ 2 ≤ δ →
+                      ∑ i, ‖(a i - b i) z‖ ^ 2 + ∑ i, ‖(star (a i) - star (b i)) z‖ ^ 2 < ε
+PureSW.pair_symmetry_of_standard.{u} (hs : PureSW.StandardPairSymmetry) : PureSW.PairSymmetry
+PureSW.solve_planeEquation.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x : H}
+  {b : H →L[ℂ] H} {S : Set (H →L[ℂ] H)}
+  (hd : PureSW.OrbitDense (PureSW.commutantAlgebra (StarSubalgebra.centralizer ℂ S)) x)
+  (hb : b ∈ PureSW.commutantAlgebra (StarSubalgebra.centralizer ℂ S)) (ht : star b = b) (hn : ‖b‖ ≤ 1) (t : ℝ) :
+  have R := StarSubalgebra.centralizer ℂ S;
+  have L := PureSW.planeDiff (PureSW.saProject R x);
+  ∃ a ∈ R, star a = a ∧ ‖a‖ ≤ 1 ∧ ∀ (v : H), L (b (L v)) = (PureSW.planeEquation (PureSW.saDefect R x) a t) v
+PureSW.azCalculus_exists.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {D F : H →L[ℂ] H} (hD : star D = D) (hd : ‖D‖ ≤ 1) (hi : Function.Injective ⇑(1 - D * D)) :
+  let x := CStarAlgebra.spectralOrder (H →L[ℂ] H);
+  have x_1 := ⋯;
+  F = CFC.sqrt (1 - D * D) → Nonempty (PureSW.AzCalculus D F)
+PureSW.azConjugate.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (D F C : H →L[ℂ] H) (S : Set (H →L[ℂ] H)) (p : PureSW.AzPair D F) (hi : Function.Injective ⇑(1 - D * D))
+  (h : PureSW.AzInput D F C S) (c : PureSW.AzCalculus D F) (s : ℝ) :
+  c.U s * C * star (c.U s) ∈ StarSubalgebra.centralizer ℂ S
+PureSW.PlaneData.mirror_mem.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {x : H} {b : H →L[ℂ] H} (d : PureSW.PlaneData R x) (hd : PureSW.OrbitDense R x)
+  (hc : PureSW.OrbitDense (PureSW.commutantAlgebra R) x) (hm : ∀ w ∈ PureSW.commutantAlgebra R, d.j.mirror w ∈ R)
+  (hb : b ∈ R) : d.j.mirror b ∈ PureSW.commutantAlgebra R
+PureSW.standard_modular.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x : H}
+  {S : Set (H →L[ℂ] H)} (hd : PureSW.OrbitDense (StarSubalgebra.centralizer ℂ S) x)
+  (hc : PureSW.OrbitDense (PureSW.commutantAlgebra (StarSubalgebra.centralizer ℂ S)) x) :
+  Nonempty (PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x)
+PureSW.stable_expectation.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {x : H}
+  {a : H →L[ℂ] H} {S : Set (H →L[ℂ] H)}
+  (hc : PureSW.OrbitDense (PureSW.commutantAlgebra (StarSubalgebra.centralizer ℂ S)) x)
+  (ha : a ∈ StarSubalgebra.centralizer ℂ S) :
+  have R := StarSubalgebra.centralizer ℂ S;
+  ∃ b ∈ PureSW.stableAlgebra R x,
+    (PureSW.stableProjection R x) (a x) = b x ∧ (PureSW.stableProjection R x) ((star a) x) = (star b) x
+PureSW.StandardModular.center_sa_iff.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {x : H} {a : H →L[ℂ] H} {S : Set (H →L[ℂ] H)}
+  (d : PureSW.StandardModular (StarSubalgebra.centralizer ℂ S) x) (hx : ‖x‖ = 1)
+  (ha : a ∈ PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x) (hs : star a = a) :
+  (PureSW.saDefect (StarSubalgebra.centralizer ℂ S) x) (a x) = 0 ↔
+    ∀ b ∈ PureSW.stableAlgebra (StarSubalgebra.centralizer ℂ S) x, Commute a b
+PureSW.no_trace_of_stable_abelian.{u} (h : PureSW.StableAbelian) : PureSW.NoTraceStep
+PureSW.core_of_stable_abelian.{u} (h : PureSW.StableAbelian) : PureSW.SeparableCase
+PureSW.main_of_stable_abelian.{u} (h : PureSW.StableAbelian) : PureSW.MainStatement
+PureSW.partition_distance.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {m : ℕ} (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) [IsClosed ↑B]
+  {v : Fin m → H →L[ℂ] H} (hv : PureSW.IsoPartition v) (x : H)
+  (hs : PureSW.SeparatedSupports B τ fun i => (star (v i)) x) {π ρ : Fin m → PureSW.Rep A H}
+  (hp : ∀ (i : Fin m), PureSW.ExtendsOn B τ (π i)) (hr : ∀ (i : Fin m), PureSW.ExtendsOn B τ (ρ i)) :
+  dist (PureSW.vectorFunctional (PureSW.sumRep hv π) x) (PureSW.vectorFunctional (PureSW.sumRep hv ρ) x) =
+    ∑ i, dist (PureSW.vectorFunctional (π i) ((star (v i)) x)) (PureSW.vectorFunctional (ρ i) ((star (v i)) x))
+PureSW.orthogonal_norm.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {m : ℕ} (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) [IsClosed ↑B]
+  {x : Fin m → H} (hs : PureSW.SeparatedSupports B τ x) {π ρ : Fin m → PureSW.Rep A H}
+  (hp : ∀ (i : Fin m), PureSW.ExtendsOn B τ (π i)) (hr : ∀ (i : Fin m), PureSW.ExtendsOn B τ (ρ i)) :
+  ‖∑ i, (PureSW.vectorFunctional (π i) (x i) - PureSW.vectorFunctional (ρ i) (x i))‖ =
+    ∑ i, ‖PureSW.vectorFunctional (π i) (x i) - PureSW.vectorFunctional (ρ i) (x i)‖
+PureSW.supports_of_centralizer.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {m : ℕ} (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  {v : Fin m → H →L[ℂ] H} (hv : PureSW.IsoPartition v)
+  (hr : ∀ (i : Fin m), v i ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B)) (x : H)
+  (hc : ∀ (i : Fin m), PureSW.CentralizesAt B τ x (v i * star (v i))) :
+  PureSW.SeparatedSupports B τ fun i => (star (v i)) x
+PureSW.lock_centralizer.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [IsClosed ↑B] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A))
+  (hshift : PureSW.ShiftModel τ) {z : ↑(PureSW.Xset B τ)} {x : H} (hx : ‖x‖ = 1)
+  (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B τ w) x) z)
+  (hdiag : PureSW.CentralizingDiagonal B τ (PureSW.extRep B τ z) x) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ m v,
+    ∃ (hv : PureSW.IsoPartition v),
+      ∃ y,
+        ‖y‖ = 1 ∧
+          (PureSW.SeparatedSupports B τ fun i => (star (v i)) y) ∧
+            ∀ (ρ : Fin m → PureSW.Rep A H),
+              (∀ (i : Fin m), PureSW.ExtendsOn B τ (ρ i)) →
+                dist (PureSW.vectorFunctional (PureSW.sumRep hv ρ) y)
+                    (PureSW.vectorFunctional (PureSW.extRep B τ z) x) <
+                  δ
+PureSW.narrow_vectors.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [IsClosed ↑B] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A))
+  (hshift : PureSW.ShiftModel τ) {z : ↑(PureSW.Xset B τ)} {x : H} (hx : ‖x‖ = 1)
+  (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B τ w) x) z)
+  (hdiag : PureSW.CentralizingDiagonal B τ (PureSW.extRep B τ z) x) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ y,
+    ‖y‖ = 1 ∧
+      ∀ (π ρ : PureSW.Rep A H),
+        PureSW.ExtendsOn B τ π →
+          PureSW.ExtendsOn B τ ρ → dist (PureSW.vectorFunctional π y) (PureSW.vectorFunctional ρ y) < δ
+PureSW.reach_rigidity.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) (hu : PureSW.UniformReach B τ)
+  (hn :
+    ∀ (δ : ℝ),
+      0 < δ →
+        ∃ y,
+          ‖y‖ = 1 ∧
+            ∀ (π ρ : PureSW.Rep A H),
+              PureSW.ExtendsOn B τ π →
+                PureSW.ExtendsOn B τ ρ → dist (PureSW.vectorFunctional π y) (PureSW.vectorFunctional ρ y) < δ)
+  {π ρ : PureSW.Rep A H} (hp : PureSW.ExtendsOn B τ π) (hr : PureSW.ExtendsOn B τ ρ) : π = ρ
+PureSW.reach_of_products.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) [IsClosed ↑B]
+  (hd : PureSW.DenseUnitaryProducts B τ) : PureSW.UniformReach B τ
+PureSW.exclude_uniform_diagonal.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [IsClosed ↑B] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A))
+  (hshift : PureSW.ShiftModel τ) (hprop : PureSW.ProperRestriction B τ) (hu : PureSW.UniformReach B τ)
+  {z : ↑(PureSW.Xset B τ)} {x : H} (hx : ‖x‖ = 1)
+  (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B τ w) x) z) :
+  ¬PureSW.CentralizingDiagonal B τ (PureSW.extRep B τ z) x
+PureSW.exclude_homogeneous.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) [IsClosed ↑B]
+  (hin : PureSW.FactorInputs B τ) (hu : PureSW.DenseUnitaryProducts B (PureSW.copiesRep τ)) :
+  ∃ z,
+    (∀ (x : PureSW.Copies H),
+        ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B (PureSW.copiesRep τ) w) x) z) ∧
+      ∀ (x : PureSW.Copies H),
+        ‖x‖ = 1 → ¬PureSW.CentralizingDiagonal B (PureSW.copiesRep τ) (PureSW.extRep B (PureSW.copiesRep τ) z) x
+PureSW.no_trace_iff_main.{u} : PureSW.NoTraceStep ↔ PureSW.MainStatement
+PureSW.core_after_large.{u} (hr : PureSW.NoTraceStep) : PureSW.SeparableCase
+PureSW.local_after_large.{u} (hr : PureSW.NoTraceStep) : PureSW.LocalStatement
+PureSW.exclude_trace_corner.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B σ) (x : PureSW.Copies H) (hx : ‖x‖ = 1) : ¬PureSW.TracialCorner B (PureSW.copiesRep σ) x
+PureSW.right_of_left.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H) [IsClosed ↑B] {x : H}
+  (h : PureSW.TracialCorner B σ x) : PureSW.RightTrace B σ x
+PureSW.small_right_rigidity.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace H] [TopologicalSpace.SeparableSpace A]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hf : PureSW.FactorImage (StarSubalgebra.map τ B))
+  (hs : PureSW.SmallFiber B τ) {x : H} (hx : ‖x‖ = 1) (hr : PureSW.RightTrace B τ x) : ¬PureSW.ProperRestriction B τ
+PureSW.obstruction_conditions.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H) [IsClosed ↑B]
+  (hin : PureSW.FactorInputs B σ) :
+  PureSW.SmallFiber B σ ∧
+    PureSW.AllFactors B σ ∧
+      PureSW.AllLinked B σ ∧
+        ¬PureSW.HasTraceVector B (PureSW.copiesRep σ) ∧
+          (∀ (x : PureSW.Copies H),
+              ‖x‖ = 1 → ¬PureSW.TracialCorner B (PureSW.copiesRep σ) x ∧ ¬PureSW.RightTrace B (PureSW.copiesRep σ) x) ∧
+            ∃ z,
+              (∀ (x : PureSW.Copies H),
+                  ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B (PureSW.copiesRep σ) w) x) z) ∧
+                ∀ (x : PureSW.Copies H),
+                  ‖x‖ = 1 →
+                    ∀ (ε : ℝ),
+                      0 < ε →
+                        ∃ y,
+                          ‖y‖ = 1 ∧
+                            ∃ δ,
+                              0 < δ ∧
+                                ∀ (ρ : PureSW.Rep A (PureSW.Copies H)),
+                                  PureSW.ExtendsOn B (PureSW.copiesRep σ) ρ →
+                                    ∀ (a : A),
+                                      ‖a‖ ≤ 1 → ‖((PureSW.extRep B (PureSW.copiesRep σ) z) a) x‖ < δ → ‖(ρ a) y‖ ^ 2 < ε
+PureSW.controlled_vector.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [TopologicalSpace.SeparableSpace A]
+  (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H) (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A))
+  (hshift : PureSW.ShiftModel τ) {z : ↑(PureSW.Xset B τ)} {x : H} (hx : ‖x‖ = 1)
+  (hcont : ContinuousAt (fun w => PureSW.vectorFunctional (PureSW.extRep B τ w) x) z) {ε : ℝ} (hε : 0 < ε) :
+  ∃ y,
+    ‖y‖ = 1 ∧
+      ∃ δ,
+        0 < δ ∧
+          ∀ (ρ : PureSW.Rep A H),
+            PureSW.ExtendsOn B τ ρ → ∀ (a : A), ‖a‖ ≤ 1 → ‖((PureSW.extRep B τ z) a) x‖ < δ → ‖(ρ a) y‖ ^ 2 < ε
+PureSW.main_after_large.{u} (hr : PureSW.NoTraceStep) : PureSW.MainStatement
+PureSW.large_flat_step.{u} : PureSW.LargeFlatStep
+PureSW.forced_small.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H)
+  (hin : PureSW.FactorInputs B σ) : PureSW.SmallFiber B σ
+PureSW.exclude_supply.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace H] [IsClosed ↑B]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hshift : PureSW.ShiftModel τ)
+  (hf : PureSW.FactorImage (StarSubalgebra.map τ B)) (hp : PureSW.ProperRestriction B τ) {e : H} (he : ‖e‖ = 1)
+  (hsup : PureSW.DisjointSupply B τ) : False
+PureSW.dense_balanced.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace H] [IsClosed ↑B]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hshift : PureSW.ShiftModel τ)
+  (hsup : PureSW.DisjointSupply B τ) {Z : H →L[ℂ] H}
+  (hZ : PureSW.BothSigns (PureSW.commutantAlgebra (StarSubalgebra.map τ B)) Z)
+  (hf : PureSW.FactorImage (StarSubalgebra.map τ B)) {x : H} (hx : x ∈ PureSW.balancedVec Z) {ε : ℝ} (hε : 0 < ε) :
+  Dense (PureSW.smallCommutant (PureSW.extRep B τ) (PureSW.evalSign Z x) ε)
+PureSW.adapted_approx.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {B : StarSubalgebra ℂ A} {τ : PureSW.Rep A H} {m : ℕ}
+  {v : Fin m → H →L[ℂ] H} {Z : H →L[ℂ] H} (hv : PureSW.IsoPartition v)
+  (hr : ∀ (i : Fin m), v i ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B))
+  (hz : PureSW.BothSigns (PureSW.commutantAlgebra (StarSubalgebra.map τ B)) Z)
+  (hf : PureSW.FactorImage (StarSubalgebra.map τ B)) (hm : PureSW.ShiftModel τ) {x : H} (hx : x ∈ PureSW.balancedVec Z)
+  {ε : ℝ} (hε : 0 < ε) :
+  ∃ π,
+    PureSW.ExtendsOn B τ π ∧
+      (∀ p ∈ PureSW.cuts v, ∀ (a : A), Commute p (π a)) ∧
+        ∃ F,
+          PureSW.ReducingFamily π F ∧
+            ∀ T ∈ PureSW.commutantAlgebra (StarSubalgebra.map τ B),
+              ‖T‖ ≤ 1 → (∀ q ∈ F, Commute T q) → ‖PureSW.evalSign Z x T‖ < ε
+PureSW.separate_join.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {D : StarSubalgebra ℂ (H →L[ℂ] H)} {G : H → Prop} (hD : IsClosed ↑D) (hw : PureSW.Wide D) (h : PureSW.JoinClosed D G)
+  {x : H} (hx : x ∉ closure {y | G y}) :
+  ∃ Y ∈ PureSW.commutantAlgebra D, star Y = Y ∧ (∀ (y : H), G y → PureSW.qv Y y ≤ 0) ∧ 0 < PureSW.qv Y x
+PureSW.pair_domination.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {R : StarSubalgebra ℂ (H →L[ℂ] H)} {Z : H →L[ℂ] H} {m : ℕ} {Y : Fin m → H →L[ℂ] H} (hz : PureSW.BothSigns R Z)
+  (hf : PureSW.FactorImage (PureSW.commutantAlgebra R)) (hd : PureSW.PairBound R Z Y)
+  (hm : ∀ (i : Fin m), Y i ∈ PureSW.commutantAlgebra R) (hs : ∀ (i : Fin m), star (Y i) = Y i) :
+  ∃ l, ∀ (i : Fin m) (x : H), PureSW.qv (Y i) x ≤ l * PureSW.qv Z x
+PureSW.main_after_trace.{u} (hr : PureSW.NoTraceStep) (hf : PureSW.LargeFlatStep) : PureSW.MainStatement
+PureSW.core_after_trace.{u} (hr : PureSW.NoTraceStep) (hf : PureSW.LargeFlatStep) : PureSW.SeparableCase
+PureSW.small_no_trace.{u, v} {A : Type u} {H : Type v} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (B : StarSubalgebra ℂ A) (σ : PureSW.Rep A H) (hin : PureSW.FactorInputs B σ)
+  (hs : PureSW.SmallFiber B σ) : ¬PureSW.HasTraceVector B (PureSW.copiesRep σ)
+PureSW.small_trace_rigidity.{u, v} {A : Type u} {H : Type v} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B]
+  (τ : PureSW.Rep A H) [TopologicalSpace.SeparableSpace A] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A))
+  (hf : PureSW.FactorImage (StarSubalgebra.map τ B)) (hs : PureSW.SmallFiber B τ) (htr : PureSW.HasTraceVector B τ) :
+  ¬PureSW.ProperRestriction B τ
+PureSW.central_retract.{u, v} {A : Type u} {H : Type v} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (B : StarSubalgebra ℂ A) [IsClosed ↑B] (τ : PureSW.Rep A H)
+  (hf : PureSW.FactorImage (StarSubalgebra.map τ B)) {y : H} (hy : ‖y‖ = 1) (h : PureSW.CentralVector B τ y)
+  {q : H →L[ℂ] H} (hq : PureSW.TraceCorner B τ y q) : PureSW.HasRetraction B (PureSW.copiesRep τ)
+PureSW.trace_lift_small.{u, v} {A : Type u} {H : Type v} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [TopologicalSpace.SeparableSpace A] (B : StarSubalgebra ℂ A)
+  [IsClosed ↑B] (σ : PureSW.Rep A H) {x : H} (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A))
+  (hf : PureSW.FactorImage (StarSubalgebra.map σ B)) (hx : ‖x‖ = 1) (hs : PureSW.SmallFiber B σ)
+  (htr : ∀ (a b : ↥B), (PureSW.vectorFunctional σ x) (↑a * ↑b) = (PureSW.vectorFunctional σ x) (↑b * ↑a)) :
+  ∃ f ∈ PureSW.states A,
+    (∀ (b : ↥B), f ↑b = (PureSW.vectorFunctional σ x) ↑b) ∧ ∀ (a : A) (b : ↥B), f (↑b * a) = f (a * ↑b)
+PureSW.all_vector_extensions.{u, v} {A : Type u} {H : Type v} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] [TopologicalSpace.SeparableSpace A]
+  (B : StarSubalgebra ℂ A) [IsClosed ↑B] (σ : PureSW.Rep A H) {x : H}
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hf : PureSW.FactorImage (StarSubalgebra.map σ B))
+  (hx : ‖x‖ = 1) {f : A →L[ℂ] ℂ} (h : f ∈ PureSW.states A) (he : ∀ (b : ↥B), f ↑b = (PureSW.vectorFunctional σ x) ↑b) :
+  f ∈ PureSW.vectorSet B (PureSW.copiesRep σ)
+PureSW.trace_central_extension.{u_1} {A : Type u_1} [CStarAlgebra A] (B : StarSubalgebra ℂ A) [IsClosed ↑B]
+  {φ : ↥B →L[ℂ] ℂ} (hφ : φ ∈ PureSW.states ↥B) (htr : ∀ (a b : ↥B), φ (a * b) = φ (b * a))
+  (hsep : TopologicalSpace.IsSeparable (⇑WeakDual.toStrongDual '' PureSW.weakFibre B φ)) :
+  ∃ f ∈ PureSW.states A, (∀ (b : ↥B), f ↑b = φ b) ∧ ∀ (a : A) (b : ↥B), f (↑b * a) = f (a * ↑b)
+PureSW.weak_fixed.{u_1, u_2} {A : Type u_1} {I : Type u_2} [NormedAddCommGroup A] [NormedSpace ℂ A]
+  (T : I → WeakDual ℂ A → WeakDual ℂ A) (ht : ∀ (i : I), Continuous (T i)) (hid : ∃ i, ∀ (x : WeakDual ℂ A), T i x = x)
+  (hm : ∀ (i k : I), ∃ l, ∀ (x : WeakDual ℂ A), T l x = T i (T k x))
+  (hv : ∀ (i : I), ∃ k, ∀ (x : WeakDual ℂ A), T k (T i x) = x ∧ T i (T k x) = x)
+  (hd :
+    ∀ (i : I) (x y : WeakDual ℂ A),
+      dist (WeakDual.toStrongDual (T i x)) (WeakDual.toStrongDual (T i y)) =
+        dist (WeakDual.toStrongDual x) (WeakDual.toStrongDual y))
+  (C : Set (WeakDual ℂ A)) (hc : IsCompact C) (hn : C.Nonempty) (hi : PureSW.StableSet T C) (hc' : Convex ℝ C)
+  (hsep : TopologicalSpace.IsSeparable (⇑WeakDual.toStrongDual '' C))
+  (hb : Bornology.IsBounded (⇑WeakDual.toStrongDual '' C)) : ∃ x ∈ C, ∀ (i : I), T i x = x
+PureSW.main_of_two_steps.{u} (hr : PureSW.RetractionStep) (hf : PureSW.LargeFlatStep) : PureSW.MainStatement
+PureSW.core_of_two_steps.{u} (hr : PureSW.RetractionStep) (hf : PureSW.LargeFlatStep) : PureSW.SeparableCase
+PureSW.small_fiber_factors.{u, v} {A : Type u} [CStarAlgebra A] {K : Type v} [NormedAddCommGroup K]
+  [InnerProductSpace ℂ K] [CompleteSpace K] (B : StarSubalgebra ℂ A) {σ : PureSW.Rep A K}
+  (hin : PureSW.FactorInputs B σ) (hsmall : PureSW.SmallFiber B σ) :
+  PureSW.NormPoint B (PureSW.copiesRep σ) ∧ PureSW.AllFactors B σ ∧ PureSW.AllLinked B σ
+PureSW.large_fiber_disjoint.{u, v} {A : Type u} [CStarAlgebra A] {K : Type v} [NormedAddCommGroup K]
+  [InnerProductSpace ℂ K] [CompleteSpace K] (B : StarSubalgebra ℂ A) {σ : PureSW.Rep A K}
+  (hin : PureSW.FactorInputs B σ) (hlarge : ¬PureSW.SmallFiber B σ) :
+  PureSW.DisjointSupply B (PureSW.copiesRep (PureSW.copiesRep σ))
+PureSW.retract_rigidity.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (ρ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [IsClosed ↑B] [TopologicalSpace.SeparableSpace H]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (F : A →L[ℂ] H →L[ℂ] H) (hF : ‖F‖ ≤ 1)
+  (hfix : ∀ b ∈ B, F b = ρ b) (hr : ∀ (a : A), PureSW.DoubleCommutes (StarSubalgebra.map ρ B) (F a)) :
+  ¬PureSW.ProperRestriction B ρ
+PureSW.main_of_rigidity_flat.{u} (hr : PureSW.RigidityStep) (hf : PureSW.FlatStep) : PureSW.MainStatement
+PureSW.core_of_rigidity_flat.{u} (hr : PureSW.RigidityStep) (hf : PureSW.FlatStep) : PureSW.SeparableCase
+PureSW.main_of_center_flat.{u} (hz : PureSW.CenterStep) (hf : PureSW.FlatStep) : PureSW.MainStatement
+PureSW.proper_diffuse_factor.{u} {A : Type u} [CStarAlgebra A] [TopologicalSpace.SeparableSpace A]
+  (B : StarSubalgebra ℂ A) [IsClosed ↑B] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hn : B ≠ ⊤) :
+  ∃ K x x_1,
+    ∃ (x_2 : CompleteSpace K) (_ : TopologicalSpace.SeparableSpace K),
+      ∃ σ e,
+        ‖e‖ = 1 ∧
+          PureSW.ProperRestriction B σ ∧
+            PureSW.FactorImage (StarSubalgebra.map σ B) ∧
+              PureSW.DiffuseImage (StarSubalgebra.map σ B) ∧ Nontrivial ↑(PureSW.Xset B σ)
+PureSW.copies_shift_model.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (σ : PureSW.Rep A H) : PureSW.ShiftModel (PureSW.copiesRep σ)
+PureSW.disjoint_of_central.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (B : StarSubalgebra ℂ A)
+  {σ : PureSW.Rep A H} (hf : PureSW.FactorImage (StarSubalgebra.map σ B)) (hs : PureSW.CentralSupply B σ) :
+  PureSW.DisjointSupply B (PureSW.copiesRep σ)
+PureSW.disjoint_of_nonseparable.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (B : StarSubalgebra ℂ A)
+  {σ : PureSW.Rep A H} (hf : PureSW.FactorImage (StarSubalgebra.map σ B))
+  (h : ¬TopologicalSpace.IsSeparable (PureSW.vectorSet B σ)) : PureSW.DisjointSupply B (PureSW.copiesRep σ)
+PureSW.norm_or_disjoint.{u, v} {A : Type u} [CStarAlgebra A] {K : Type v} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+  [CompleteSpace K] [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace K] (B : StarSubalgebra ℂ A)
+  {σ : PureSW.Rep A K} (hc : PureSW.FactorImage (StarSubalgebra.map σ B)) :
+  TopologicalSpace.IsSeparable (PureSW.vectorSet B σ) ∧ PureSW.NormPoint B σ ∨
+    PureSW.DisjointSupply B (PureSW.copiesRep σ)
+PureSW.norm_branch_of_flat.{u, v} {A : Type u} [CStarAlgebra A] {K : Type v} [NormedAddCommGroup K]
+  [InnerProductSpace ℂ K] [CompleteSpace K] (B : StarSubalgebra ℂ A) {σ : PureSW.Rep A K}
+  (hin : PureSW.FactorInputs B σ) {ρ : PureSW.Rep A (PureSW.Copies K)} (he : PureSW.ExtendsOn B (PureSW.copiesRep σ) ρ)
+  (hf : PureSW.AbelianFlat (PureSW.copiesRep ρ)) :
+  TopologicalSpace.IsSeparable (PureSW.vectorSet B (PureSW.copiesRep σ)) ∧
+    PureSW.NormPoint B (PureSW.copiesRep σ) ∧ ¬PureSW.CentralSupply B (PureSW.copiesRep σ)
+PureSW.main_of_extension_step.{u} (h : PureSW.ExtensionStep) : PureSW.MainStatement
+PureSW.proper_factor.{u} {A : Type u} [CStarAlgebra A] [TopologicalSpace.SeparableSpace A] (B : StarSubalgebra ℂ A)
+  [IsClosed ↑B] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hn : B ≠ ⊤) :
+  ∃ K x x_1,
+    ∃ (x_2 : CompleteSpace K) (_ : TopologicalSpace.SeparableSpace K),
+      ∃ σ e,
+        ‖e‖ = 1 ∧
+          PureSW.ProperRestriction B σ ∧ PureSW.FactorImage (StarSubalgebra.map σ B) ∧ Nontrivial ↑(PureSW.Xset B σ)
+PureSW.spectral_diagonal.{u, v} {A : Type u} [CStarAlgebra A] {H : Type v} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H] (π : PureSW.Rep A H) :
+  PureSW.SpectralDiagonal π
+PureSW.orbit_dense_shift.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H)
+  [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace H] [IsClosed ↑B]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hshift : PureSW.ShiftModel τ) :
+  Dense {z | PureSW.OrbitMember B τ τ (PureSW.extRep B τ z)}
+PureSW.dense_of_shift.{u, v} {A : Type u} [CStarAlgebra A] {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (B : StarSubalgebra ℂ A) (τ : PureSW.Rep A H) [TopologicalSpace.SeparableSpace A]
+  [TopologicalSpace.SeparableSpace H] [IsClosed ↑B] (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A))
+  (hshift : PureSW.ShiftModel τ) (hsup : PureSW.DisjointSupply B τ) (hf : PureSW.AbelianFlat τ) {e : H} (he : ‖e‖ = 1) :
+  PureSW.DenseTests (PureSW.extRep B τ) e
+PureSW.main_of_factor_data.{u} (h : PureSW.FactorData) : PureSW.MainStatement
+PureSW.core_of_factor_data.{u} (h : PureSW.FactorData) : PureSW.SeparableCase
+PureSW.local_of_factor_data.{u} (h : PureSW.FactorData) : PureSW.LocalStatement
+PureSW.diagonal_uniqueness.{u_1, u_2} {A : Type u_1} {H : Type u_2} [CStarAlgebra A] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {m : ℕ → ℕ} {P : (n : ℕ) → Fin (m n) → H →L[ℂ] H} {π : PureSW.Rep A H}
+  {D : ℕ → Set (H →L[ℂ] H)} [TopologicalSpace.SeparableSpace A] (B : StarSubalgebra ℂ A) [IsClosed ↑B]
+  (ρ : PureSW.Rep A H) (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (he : PureSW.ExtendsOn B ρ π)
+  (hm : Monotone D) (hc : ∀ (n : ℕ), ∀ d ∈ D n, ∀ (a : A), Commute d (π a)) (hmax : PureSW.MaximalDiagonal π D)
+  (h : PureSW.Levels D P) : PureSW.UniqueOnDiagonal B ρ π D
+PureSW.Xset_baire.{u, v} {A : Type u} [CStarAlgebra A] {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (B : StarSubalgebra ℂ A) (ρ : PureSW.Rep A H) [TopologicalSpace.SeparableSpace A]
+  [TopologicalSpace.SeparableSpace H] : BaireSpace ↑(PureSW.Xset B ρ)
+PureSW.pure_vs_state.{u} {A : Type u} [CStarAlgebra A] (B : StarSubalgebra ℂ A) [IsClosed ↑B]
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) {f g : A →L[ℂ] ℂ} (hf : f ∈ PureSW.pureStates A)
+  (hg : g ∈ PureSW.states A) (he : ∀ b ∈ B, f b = g b) : f = g
+PureSW.main_of_core.{u} (core : PureSW.SeparableCase) : PureSW.MainStatement
+PureSW.main_iff_core.{u} : PureSW.MainStatement ↔ PureSW.SeparableCase
+PureSW.local_iff_core.{u} : PureSW.LocalStatement ↔ PureSW.SeparableCase
+PureSW.main_iff_local.{u} : PureSW.MainStatement ↔ PureSW.LocalStatement
+PureSW.reflection.{u} {A : Type u} [CStarAlgebra A] (B : StarSubalgebra ℂ A) (hB : IsClosed ↑B)
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hq : TopologicalSpace.SeparableSpace (PureSW.Q B)) (s : Set A)
+  (hs : TopologicalSpace.IsSeparable s) :
+  ∃ C,
+    ∃ (x : IsClosed ↑C),
+      TopologicalSpace.SeparableSpace ↥C ∧
+        s ⊆ ↑C ∧
+          PureSW.PreservesDistance B C ∧
+            Function.Surjective ⇑(PureSW.quotientMap B C) ∧
+              PureSW.SeparatesOn (↑(PureSW.inside B C)) (PureSW.pureStates ↥C)
+PureSW.main_of_separable_B.{u} {A : Type u} [NonUnitalCStarAlgebra A] (core : PureSW.SeparableCase)
+  (B : NonUnitalStarSubalgebra ℂ A) (hB : IsClosed ↑B) (hsep : PureSW.SeparatesOn (↑B) (insert 0 (PureSW.pureStates A)))
+  (hs : TopologicalSpace.SeparableSpace ↥B) : B = ⊤
+PureSW.irreducible_restriction.{u, v} {A : Type u} [CStarAlgebra A] {H : Type v} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (π : A →⋆ₐ[ℂ] H →L[ℂ] H) (B : StarSubalgebra ℂ A)
+  (hsep : PureSW.SeparatesOn (↑B) (PureSW.pureStates A)) (hi : PureSW.ScalarCommutant π Set.univ) :
+  PureSW.ScalarCommutant π ↑B
+PureSW.core_of_blocks.{u} (h : PureSW.BlockConstruction) : PureSW.SeparableCase
+PureSW.main_of_blocks.{u} (h : PureSW.BlockConstruction) : PureSW.MainStatement
+PureSW.local_of_unital.{u} (hu : PureSW.UnitalCase) : PureSW.LocalStatement
