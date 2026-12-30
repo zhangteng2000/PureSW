@@ -1,8 +1,8 @@
 import SWStart.Partition
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
-/-! 双交换子定理所需的二向量情形。用两份 Hilbert 空间上循环子空间的
-    正交投影，把交换关系转为同时逼近。 -/
+/-! The two-vector case of the bicommutant theorem. The orthogonal projection onto a cyclic subspace
+    in the direct sum of two copies of the Hilbert space turns commutation into simultaneous approximation. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

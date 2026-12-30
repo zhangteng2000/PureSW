@@ -1,7 +1,7 @@
 import SWStart.Envelope
 
-/-! 纯态的 GNS 表示不可约。这个方向和 Restriction.lean 的结论结合，
-    可把纯态分离强化为所有纯态在子代数上限制仍纯，且在态空间中有唯一延拓。 -/
+/-! The GNS representation of a pure state is irreducible. Together with Restriction.lean, this direction strengthens pure-state separation
+    to purity of every restricted pure state and uniqueness of its extension among all states. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace ComplexOrder
@@ -44,7 +44,7 @@ theorem cyclic_representation {f : A →L[ℂ] ℂ} (hf : f ∈ states A) :
   rw [star_one,one_mul,mul_one]
 
 
-/-- 纯态上相对有界、在单位元为零的自伴扰动必为零。 -/
+/-- A self-adjoint perturbation relatively bounded by a pure state and vanishing at the identity must be zero. -/
 theorem pure_no_variation {f g : A →L[ℂ] ℂ} (hf : f ∈ pureStates A)
     (h1 : g 1 = 0) (hr : ∀ a : A, (g (star a*a)).im = 0)
     {M : ℝ} (hm : 0 ≤ M)
@@ -204,7 +204,7 @@ theorem pure_restriction (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)]
     exact (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp (by rwa [one_pow])
   exact pure_vector_of_scalar τ ht hv
 
-/-- 纯态在 B 上的值唯一确定它，允许另一个泛函为任意态。 -/
+/-- The values of a pure state on B determine it uniquely among all states. -/
 theorem pure_vs_state (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)]
     (hsep : SeparatesOn (B : Set A) (pureStates A))
     {f g : A →L[ℂ] ℂ} (hf : f ∈ pureStates A) (hg : g ∈ states A)

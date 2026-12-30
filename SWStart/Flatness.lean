@@ -1,8 +1,8 @@
 import SWStart.Transport
 import SWStart.Moving
 
-/-! 将原稿的平坦性输入缩减到一个固定表示、一列固定有限分解上的矩阵系数。
-    先用弱闭包推广估计，再同时搬运对角代数和唯一性。 -/
+/-! Reduce the manuscript's flatness hypothesis to matrix coefficients for one fixed representation and one fixed sequence of finite decompositions.
+    First extend the estimate by weak closure, then transport the diagonal algebra and uniqueness together. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace
@@ -10,13 +10,13 @@ namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 所用的极大交换性，只要求交换收缩算子能由各有限层上的收缩算子弱逼近。 -/
+/-- The maximal abelian condition used here requires only weak approximation of commuting contractions by contractions at finite levels. -/
 def MaximalDiagonal (π : Rep A H) (D : ℕ → Set (H →L[ℂ] H)) : Prop :=
   ∀ T : H →L[ℂ] H, ‖T‖ ≤ 1 → (∀ a, Commute T (π a)) →
     (∀ n, ∀ d ∈ D n, Commute T d) →
     matrixValues T ∈ closure {f | ∃ n, ∃ d ∈ D n, ‖d‖ ≤ 1 ∧ matrixValues d = f}
 
-/-- Popa 型估计。酉元由测试向量和误差决定，控制所有有限层。 -/
+/-- A Popa-type estimate. A unitary chosen from the test vectors and tolerance controls all finite levels. -/
 def FlatDiagonal (π : Rep A H) (D : ℕ → Set (H →L[ℂ] H)) : Prop :=
   ∀ e x y : H, ‖e‖ = 1 → ∀ ε : ℝ, 0 < ε →
     ∃ w ∈ unitary (H →L[ℂ] H), (∀ a, Commute w (π a)) ∧

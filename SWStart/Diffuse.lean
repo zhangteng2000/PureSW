@@ -1,7 +1,7 @@
 import SWStart.AtomicCorner
 import SWStart.FullSupport
 
-/-! 真包含时较小的因子无原子。 -/
+/-! Under proper inclusion the smaller factor is diffuse. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW

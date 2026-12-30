@@ -7,7 +7,7 @@ namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 在一个固定的有限分解中，允许延拓随测试向量而变。 -/
+/-- For a fixed finite decomposition, the extension may depend on the test vector. -/
 def Adapted (B : StarSubalgebra ℂ A) (τ : Rep A H) (E : Set (H →L[ℂ] H))
     (Z : H →L[ℂ] H) (x : H) : Prop :=
   ∃ π : Rep A H, ExtendsOn B τ π ∧ (∀ p ∈ E, ∀ a, Commute p (π a)) ∧

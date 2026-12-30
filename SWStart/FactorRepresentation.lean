@@ -2,8 +2,8 @@ import SWStart.ProjectionCommute
 import SWStart.MaximalFamily
 import SWStart.CutStages
 
-/-! 在可分 Hilbert 空间上构造交换投影分解，并消除公共限制
-    无非平凡中心投影这一结论中的辅助前提。 -/
+/-! Construct a decomposition by commuting projections on a separable Hilbert space and remove the auxiliary hypothesis
+    from the assertion that the common restriction has no nontrivial central projections. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -56,8 +56,8 @@ theorem central_restriction [SeparableSpace A] [SeparableSpace H]
   rintro _ ⟨b,_,rfl⟩
   exact hcom n d hd b
 
-/-- 具体的真包含。较小双交换子中没有非平凡中心投影，
-    表示的延拓空间有至少两个不同的点。 -/
+/-- A concrete proper inclusion. The smaller bicommutant has no nontrivial central projections,
+    and the extension space of the representation contains at least two distinct points. -/
 theorem proper_factor_representation [SeparableSpace A]
     (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)]
     (hsep : SeparatesOn (B : Set A) (pureStates A)) (hn : B ≠ ⊤) :

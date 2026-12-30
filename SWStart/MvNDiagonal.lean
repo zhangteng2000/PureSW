@@ -73,7 +73,7 @@ namespace PureSW
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {C : StarSubalgebra ℂ (H →L[ℂ] H)} {p q r s t v w : H →L[ℂ] H}
 
-/-- 每个非零投影下均有一列两两正交的全等距。 -/
+/-- Every nonzero projection dominates the mutually orthogonal range projections of a sequence of isometries. -/
 def MvNInfiniteSupply (R : StarSubalgebra ℂ (H →L[ℂ] H)) : Prop :=
   ∀ p ∈ R, star p=p → p*p=p → p≠0 →
     ∃ U : ℕ → H →L[ℂ] H, (∀ i, U i ∈ R) ∧

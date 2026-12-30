@@ -3,7 +3,7 @@ import SWStart.CopiesDisjoint
 import SWStart.SlotShift
 import SWStart.Diffuse
 
-/-! 在实际的可数直和上，移位条件已由构造给出。此处列出剩下的两个数学输入。 -/
+/-! The concrete countable direct sum satisfies the shift condition by construction. Here are the two remaining mathematical hypotheses. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -21,8 +21,8 @@ theorem copies_obstruction [SeparableSpace A] [SeparableSpace H]
   exact fun hf => contradiction_of_shift B _ hsep (copies_shift_model ρ)
     (copies_supply B hs he) hf hunit
 
-/-- 需要在固定的放大限制上同时找到不交延拓族及一个放大后平坦的表示。
-    二者不要求来自同一个延拓。 -/
+/-- For a fixed amplified restriction we need both a family of disjoint extensions and a representation that becomes flat after amplification.
+    These need not come from the same extension. -/
 def RemainingStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A),
     IsClosed (B : Set A) → SeparableSpace A → SeparatesOn (B : Set A) (pureStates A) →

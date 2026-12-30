@@ -118,7 +118,7 @@ theorem wide_of_shift (h : ShiftModel τ) : Wide (commutantAlgebra (B.map τ)) :
   have h₂ : star (w^n) ∈ R := star_mem h₁
   exact R.add_mem (R.sub_mem R.one_mem (R.mul_mem h₁ h₂)) (R.mul_mem (R.mul_mem h₁ eum) h₂)
 
-/-- 在具体双交换子上，单位向量态在内自同构作用下近似齐性。 -/
+/-- Unit vector states on the concrete bicommutant are approximately homogeneous under inner automorphisms. -/
 def HomogeneousStates : Prop :=
   let P := commutantAlgebra (commutantAlgebra (B.map τ))
   ∀ x y : H, ‖x‖ = 1 → ‖y‖ = 1 → ∀ ε : ℝ, 0 < ε →
@@ -166,7 +166,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) (σ : Rep A H)
 
-/-- 在态近似齐性下，反例的共同连续点不可能带有中心化极大族。 -/
+/-- Under approximate homogeneity of states, a common point of continuity in a counterexample cannot have a centralizing maximal family. -/
 theorem no_centralizing_family [IsClosed (B : Set A)] (hin : FactorInputs B σ)
     (hu : HomogeneousStates B (copiesRep σ))
     {z : Xset B (copiesRep σ)} {x : Copies H} (hx : ‖x‖ = 1)
@@ -180,7 +180,7 @@ theorem no_centralizing_family [IsClosed (B : Set A)] (hin : FactorInputs B σ)
   exact fun h => exclude_uniform_diagonal B _ hin.2.2.1 hs
     (proper_copies B σ hin.2.2.2.2.2.1) hr hx hc (diagonal_of_family B _ h)
 
-/-- 无迹分支的一条充分判据。两项存在性条件均保留在签名中。 -/
+/-- A sufficient criterion for the case without a trace vector. Both existence hypotheses remain in the statement. -/
 theorem retraction_of_homogeneity (hin : FactorInputs B σ)
     (hu : HomogeneousStates B (copiesRep σ))
     (hf : ∀ z : Xset B (copiesRep σ),

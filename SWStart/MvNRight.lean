@@ -275,7 +275,7 @@ theorem mvn_inputs_copies_infinite (hin : FactorInputs B σ) :
 
 universe u
 
-/-- 角上有正规迹的两种情形均已排除。 -/
+/-- Both cases with a normal trace on a corner have been ruled out. -/
 theorem mvn_no_trace_of_infinite
     (h : ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
       [SeparableSpace K] (D : StarSubalgebra ℂ (K →L[ℂ] K)),

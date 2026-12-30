@@ -1,7 +1,7 @@
 import SWStart.WeakFixed
 import SWStart.WeakFibre
 
-/-! 对具有范数可分延拓纤维的迹态，构造以整个 B 为中心化子的子代数的延拓。 -/
+/-! For a tracial state with a norm-separable extension fiber, construct an extension whose centralizer contains all of B. -/
 noncomputable section
 open Set TopologicalSpace Metric
 namespace PureSW

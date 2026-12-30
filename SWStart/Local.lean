@@ -1,8 +1,8 @@
 import SWStart.Reduction
 import Mathlib.Analysis.CStarAlgebra.Unitary.Span
 
-/-! 推论 1.3 的可分性引理。Small B S 表示 S 在 A/B 中的像可分。
-    一切乘法均在 A 中。 -/
+/-! Separability lemmas for Corollary 1.3. Small B S means that the image of S in A/B is separable.
+    All products are formed in A. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -47,7 +47,7 @@ theorem Small.add (hs : Small B S) (ht : Small B T) : Small B (sumSet S T) := by
   rintro _ ⟨_,⟨⟨x,y⟩,⟨hx,hy⟩,rfl⟩,rfl⟩
   exact ⟨(qmap B x,qmap B y), ⟨⟨x,hx,rfl⟩,⟨y,hy,rfl⟩⟩, (map_add (qmap B) x y).symm⟩
 
-/-- 商中可数稠密的代表元给出原空间中的逼近。这里使用商映射的开性。 -/
+/-- Lift a countable dense subset of the quotient image using openness of the quotient map. -/
 theorem Small.representatives (hs : Small B S) :
     ∃ D : Set A, D.Countable ∧ D ⊆ S ∧ S ⊆ _root_.closure (sumSet D (B : Set A)) := by
   let _ : SeparableSpace (qmap B '' S) := IsSeparable.separableSpace hs
@@ -80,7 +80,7 @@ theorem Small.star_image (hs : Small B S) : Small B (star '' S) := by
     (Submodule.Quotient.mk_eq_zero (subspace B)).mpr hsb
   rw [star_add, map_add, hz, add_zero]
 
-/-- 若 S 对 B 的左右乘法不变，则两个 S 中的元之积模 B 仍只需可分多的元素。 -/
+/-- If S is stable under left and right multiplication by B, products of pairs in S remain small modulo B. -/
 theorem Small.product (hs : Small B S)
     (hl : ∀ b ∈ B, ∀ x ∈ S, b*x ∈ S) (hr : ∀ x ∈ S, ∀ b ∈ B, x*b ∈ S) :
     Small B (mulSet S S) := by
@@ -106,7 +106,7 @@ theorem Small.product (hs : Small B S)
   · change qmap B (d*e) + (qmap B (d*c) + qmap B (b*e)) = qmap B ((d+b)*(e+c))
     rw [add_mul, mul_add, mul_add, map_add, map_add, map_add, hz, add_zero, add_assoc]
 
-/-- 利用酉元的复线性张成。 -/
+/-- Use the complex linear span of the unitaries. -/
 theorem small_right (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] (a : A)
     (h : IsSeparable (rightOrbit B a)) :
     Small B (Set.range fun b : B => a * (b : A)) := by
@@ -124,7 +124,7 @@ theorem small_right (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] (a : A)
 def doubleSet (B : StarSubalgebra ℂ A) (a : A) : Set A :=
   {x | ∃ b c : B, x = (b : A) * a * (c : A)}
 
-/-- 一侧酉轨道可分推出双边 B 轨道模 B 可分。 -/
+/-- Pass from the one-sided unitary orbit to the two-sided B-orbit modulo B. -/
 theorem small_double (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] {a : A}
     (ha : IsSelfAdjoint a) (h : IsSeparable (rightOrbit B a)) :
     Small B (doubleSet B a) := by
@@ -167,7 +167,7 @@ theorem small_double (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] {a : A}
 end PureSW
 end
 
-/-! 推论 1.3。每轮组合两个已构造的表达式，并保持左右 B 作用及取伴随封闭。 -/
+/-! Corollary 1.3. At each stage combine two earlier expressions and retain both B-actions and adjoints. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -262,7 +262,7 @@ theorem small_generated (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] {a : A
     obtain ⟨n,hn⟩ := mem_iUnion.mp hx
     exact hU n ((stable n).adj x hn)
 
-/-- 当 B ≤ C 时，C/(C∩B) 等距嵌入 A/B，故可分性从其像传回。 -/
+/-- For B ≤ C, the isometry from C/(C ∩ B) into A/B transfers separability from its image. -/
 theorem quotient_separable_inside (B C : StarSubalgebra ℂ A) [IsClosed (C : Set A)]
     (hB : IsClosed (B : Set A)) (hBC : B ≤ C) (hs : Small B (C : Set A)) :
     SeparableSpace (Q (inside B C)) := by
@@ -278,7 +278,7 @@ theorem quotient_separable_inside (B C : StarSubalgebra ℂ A) [IsClosed (C : Se
     exact ⟨x,x.property,rfl⟩
   exact isSeparable_univ_iff.mp ((f.isometry.isEmbedding.isInducing.isSeparable_preimage hs).mono hf)
 
-/-- 推论 1.3 的完整归约。唯一输入为主定理的共幺形式。 -/
+/-- Reduce Corollary 1.3 to the common identity case of the main theorem. -/
 theorem local_of_unital (hu : UnitalCase.{u}) : LocalStatement.{u} := by
   intro E _ D hD hsep a ha
   refine ⟨rightOrbit_separable_of_mem D, ?_⟩

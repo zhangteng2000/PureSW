@@ -1,7 +1,7 @@
 import SWStart.Category
 import SWStart.States
 
-/-! 有限个半径严格小于直径的球覆盖时，反复取中点得到统一的较小半径。 -/
+/-! Given a finite cover by balls of radii strictly below the diameter, iterated midpoints yield a uniform smaller radius. -/
 noncomputable section
 open Set Metric
 namespace PureSW

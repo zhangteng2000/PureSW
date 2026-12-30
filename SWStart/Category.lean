@@ -2,7 +2,7 @@ import SWStart.Basic
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Tactic.Linarith
 
-/-! §§2–4 中与具体表示无关的紧性和 Baire 论证。 -/
+/-! Compactness and Baire arguments in §§2–4 that do not depend on a particular representation. -/
 noncomputable section
 open Set Metric TopologicalSpace Filter
 open scoped Topology
@@ -10,7 +10,7 @@ namespace PureSW
 section Compactness
 variable {X : Type*} [TopologicalSpace X]
 
-/-- 引理 2.2 的紧性步骤。递减紧集的交落入开集，则其中某一项已落入开集。 -/
+/-- Lemma 2.2. If an open set contains the intersection of decreasing compact sets, it contains one of them. -/
 theorem nested_inside (K : ℕ → Set X) (hdec : Antitone K) (hc : IsCompact (K 0))
     (hcl : ∀ n, IsClosed (K n)) {U : Set X} (hu : IsOpen U) (hi : (⋂ n, K n) ⊆ U) :
     ∃ n, K n ⊆ U := by
@@ -24,7 +24,7 @@ theorem nested_inside (K : ℕ → Set X) (hdec : Antitone K) (hc : IsCompact (K
     hne (hc.inter_right hu.isClosed_compl) (fun n => (hcl n).inter hu.isClosed_compl)
   exact (mem_iInter.mp hx 0).2 (hi (mem_iInter.mpr (fun n => (mem_iInter.mp hx n).1)))
 
-/-- 引理 2.2 中的一致逼近结论，适用于可用连续映射检测的邻域。 -/
+/-- Uniform approximation in Lemma 2.2 for neighborhoods detected by continuous maps. -/
 theorem compact_lock {Y : Type*} [TopologicalSpace Y] (K : ℕ → Set X)
     (hdec : Antitone K) (hc : IsCompact (K 0)) (hcl : ∀ n, IsClosed (K n))
     (p : X) (huniq : ∀ x, (∀ n, x ∈ K n) → x = p)
@@ -35,7 +35,7 @@ theorem compact_lock {Y : Type*} [TopologicalSpace Y] (K : ℕ → Set X)
   obtain ⟨N,hN⟩ := nested_inside K hdec hc hcl huo hi
   exact ⟨N,fun n hn x hx => hsub (hN (hdec hn hx))⟩
 
-/-- 命题 4.2 步骤 2，限制范数严格不等式的有限层版本。 -/
+/-- Step 2 of Proposition 4.2. The strict bound on the restriction norm at a finite stage. -/
 theorem eventually_small_on_nested (K : ℕ → Set X) (hdec : Antitone K)
     (hc : IsCompact (K 0)) (hcl : ∀ n, IsClosed (K n))
     (g : X → ℂ) (hg : Continuous g) (ε : ℝ)
@@ -51,7 +51,7 @@ variable {X H Y : Type*} [TopologicalSpace X] [BaireSpace X] [Nonempty X]
     [PseudoMetricSpace Y] [SeparableSpace Y] [Nonempty Y]
 
 omit [Nonempty X] in
-/-- 引理 3.1，可数族映射共有稠密的连续点集。 -/
+/-- Lemma 3.1. A countable family of maps has a dense set of common continuity points. -/
 theorem dense_common_continuity {ι : Type*} [Countable ι] (f : ι → X → Y)
     (hf : ∀ i y r, 0 < r → IsClosed (f i ⁻¹' closedBall y r)) :
     Dense {x | ∀ i, ContinuousAt (f i) x} := by
@@ -80,7 +80,7 @@ theorem dense_common_continuity {ι : Type*} [Countable ι] (f : ι → X → Y)
   refine lt_of_le_of_lt (dist_triangle_right _ _ (denseSeq Y n)) ?_
   linarith
 
-/-- 将可数稠密向量的连续性提升为所有向量的连续性。 -/
+/-- Pass from continuity on a countable dense family of vectors to continuity on all vectors. -/
 theorem common_vector_continuity [NormedAddCommGroup H] [SeparableSpace H]
     (f : H → X → Y) (hf : ∀ v y r, 0 < r → IsClosed (f v ⁻¹' closedBall y r))
     (hbound : ∀ v w x, dist (f v x) (f w x) ≤ (‖v‖ + ‖w‖) * ‖v-w‖) :
@@ -105,7 +105,7 @@ theorem common_vector_continuity [NormedAddCommGroup H] [SeparableSpace H]
   linarith [hbound v (denseSeq H i) z, hbound v (denseSeq H i) x]
 
 omit [BaireSpace X] [Nonempty X] [SeparableSpace Y] [Nonempty Y] in
-/-- 引理 3.4 最后一步。两列同时趋向同一连续点，像之间不能一致分离。 -/
+/-- Lemma 3.4. Two sequences approaching the same continuity point cannot have uniformly separated images. -/
 theorem no_separated_limits {x : X} {f : X → Y} (hc : ContinuousAt f x)
     {a b : ℕ → X} (ha : Tendsto a atTop (𝓝 x)) (hb : Tendsto b atTop (𝓝 x))
     (hsep : ∀ n, 1 < dist (f (a n)) (f (b n))) : False := by
@@ -118,8 +118,8 @@ end Continuity
 end PureSW
 end
 
-/-! 命题 4.2 步骤 3。把正规泛函置于连续对偶的子空间中。
-    开性、稠密性和交换子的具体实现是本引理的输入。 -/
+/-! Step 3 of Proposition 4.2. Represent normal functionals in a subspace of the continuous dual.
+    This lemma takes openness, density and a concrete realization of the commutant as inputs. -/
 noncomputable section
 open TopologicalSpace Set
 namespace PureSW
@@ -128,8 +128,8 @@ variable {R X : Type*} [CStarAlgebra R] [TopologicalSpace X] [BaireSpace X] [Non
 def testNorm (C : X → Submodule ℂ R) (g : R →L[ℂ] ℂ) (x : X) : ℝ :=
   ‖g.comp (C x).subtypeL‖
 
-/-- 由可数稠密的零均值检测泛函得到纯标量交换子。
-    P 对应 R 的前对偶，C x 对应表示 x 的交换子。 -/
+/-- A countable dense family of test functionals vanishing at the identity detects a scalar commutant.
+    Here P models the predual of R and C x models the commutant of representation x. -/
 theorem exists_scalar_commutant (P : Submodule ℂ (R →L[ℂ] ℂ)) [SeparableSpace P]
     (hsep : ∀ y z : R, (∀ g ∈ P, g y = g z) → y = z)
     (φ : R →L[ℂ] ℂ) (hφ : φ ∈ P) (hu : φ 1 = 1)
@@ -171,7 +171,7 @@ theorem exists_scalar_commutant (P : Submodule ℂ (R →L[ℂ] ℂ)) [Separable
   exact sub_eq_zero.mp he
 
 omit [BaireSpace X] [Nonempty X] in
-/-- 引理 3.1 的因子性矛盾。两个稠密轨道的像若始终隔开，就没有连续点。 -/
+/-- Lemma 3.1. Uniformly separated images of two dense orbits rule out any continuity point. -/
 theorem no_gap_at_continuity {Y : Type*} [PseudoMetricSpace Y]
     {f : X → Y} {p : X} (hp : ContinuousAt f p) {S T : Set X}
     (hs : Dense S) (ht : Dense T)

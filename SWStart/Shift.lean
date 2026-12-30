@@ -1,6 +1,6 @@
 import SWStart.Amplification
 
-/-! 由两个等距元产生任意长度的有限分解和可数放大的坐标系。 -/
+/-! Two isometries generate finite decompositions of any length and a coordinate system for countable amplification. -/
 noncomputable section
 open Set Filter
 open scoped Topology InnerProductSpace

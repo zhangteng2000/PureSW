@@ -75,7 +75,7 @@ namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 有限次取中点产生的映射。保留端点的表示性质，以便随后从平均返回表示。 -/
+/-- Maps obtained by iterated midpoints. Retain the representations at the endpoints to recover a representation from the average. -/
 inductive Blends (Y : Rep A H → Prop) : (A → H →L[ℂ] H) → Prop where
   | atom (ρ : Rep A H) : Y ρ → Blends Y ρ
   | mid {f g} : Blends Y f → Blends Y g → Blends Y (fun a => (1/2 : ℂ) • (f a+g a))

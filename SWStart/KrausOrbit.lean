@@ -79,7 +79,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   {R : StarSubalgebra ℂ (H →L[ℂ] H)} {M : StarSubalgebra ℂ (K →L[ℂ] K)}
   {x y : H} {X : K} {a b : H →L[ℂ] H}
-/-- 中心轨道的闭包。 -/
+/-- The closure of the orbit under the center. -/
 def krCenterSpace (R : StarSubalgebra ℂ (H →L[ℂ] H)) (x : H) : Submodule ℂ H :=
   (krRange (R ⊓ commutantAlgebra R) x).topologicalClosure
 

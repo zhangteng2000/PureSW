@@ -1,6 +1,6 @@
 import SWStart.ProbeCover
 
-/-! 有限覆盖的齐次版本。可直接用于未归一化的向量泛函。 -/
+/-! A homogeneous version of the finite cover argument applies directly to unnormalized vector functionals. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

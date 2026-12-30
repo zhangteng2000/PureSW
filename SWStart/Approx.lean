@@ -1,7 +1,7 @@
 import SWStart.Dilate
 
-/-! 固定在交换子内的纯移位足以强逼近有限分解，同时保持
-    所有新投影与单位等价。 -/
+/-! A fixed pure shift in the commutant gives strong approximations to finite decompositions
+    in which every new projection is equivalent to the identity. -/
 noncomputable section
 open Set Filter
 open scoped Topology InnerProductSpace

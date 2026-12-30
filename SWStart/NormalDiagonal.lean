@@ -10,7 +10,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 universe u
 variable (R : StarSubalgebra ℂ (H →L[ℂ] H))
 
-/-- 正规态以可数 Hilbert 直和中的向量表示。无需预先选取原空间中的实现。 -/
+/-- Represent a normal state by a vector in a countable Hilbert direct sum without choosing a realization in the original space. -/
 def NormalDiagonal : Prop :=
   ∃ D : StarSubalgebra ℂ (H →L[ℂ] H), D ≤ R ∧ (∀ d ∈ D, ∀ e ∈ D, Commute d e) ∧
     (∀ p ∈ R, (∀ d ∈ D, Commute p d) → p ∈ D) ∧
@@ -28,7 +28,7 @@ theorem realize_diagonal {C : StarSubalgebra ℂ (H →L[ℂ] H)}
     he _ ((commutantAlgebra C).mul_mem ht (hD hd) )]
   exact hc d hd T ht
 
-/-- 从条件期望需要的仅是双模性质、值域与一个复合态的正规性。 -/
+/-- We use only the bimodule property and range of the conditional expectation and normality of one composite state. -/
 theorem diagonal_of_expectation {D : StarSubalgebra ℂ (H →L[ℂ] H)}
     (hd : D ≤ R) (ha : ∀ d ∈ D, ∀ e ∈ D, Commute d e)
     (hm : ∀ p ∈ R, (∀ d ∈ D, Commute p d) → p ∈ D)
@@ -42,7 +42,7 @@ theorem diagonal_of_expectation {D : StarSubalgebra ℂ (H →L[ℂ] H)}
   rw [hφ _ (R.mul_mem (hd h) ht),hφ _ (R.mul_mem ht (hd h)),
     hl d h T ht,hr d h T ht,(ha d h _ (he T ht)).eq]
 
-/-- 本路线所需的因子结构命题。它只量化一个具体因子和一个正规态。 -/
+/-- The structural statement about factors needed for this argument involves only a concrete factor and a normal state. -/
 def NormalDiagonalStep : Prop :=
   ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
     [SeparableSpace K] (C : StarSubalgebra ℂ (K →L[ℂ] K)),

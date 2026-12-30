@@ -1,7 +1,7 @@
 import SWStart.Envelope
 
-/-! 引理 4.1 的分块构造。用算子代数中的有限个等距元表示
-    相互正交、各与单位等价的投影。 -/
+/-! The block construction of Lemma 4.1. Finitely many isometries in the operator algebra represent
+    mutually orthogonal projections, each equivalent to the identity. -/
 noncomputable section
 open Set
 namespace PureSW
@@ -141,8 +141,8 @@ theorem commute_span {s : Set R} {T : R} (hc : ∀ x ∈ s, Commute T x) :
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 与引理 4.1 对应的拼接结论，输入改为放大并传送后的不交表示。
-    可控制各范围投影的整个复线性张成。 -/
+/-- The assembly step of Lemma 4.1 takes disjoint representations after amplification and transport as input.
+    It controls the entire complex linear span of the range projections. -/
 theorem assemble_central (B : StarSubalgebra ℂ A) (ρ : Rep A H)
     {w : ι → (H →L[ℂ] H)} (h : IsoPartition w) (hw : ∀ i, ∀ b ∈ B, Commute (w i) (ρ b))
     (π : ι → Rep A H) (hf : ∀ i, ExtendsOn B ρ (π i))
@@ -165,7 +165,7 @@ theorem assemble_central (B : StarSubalgebra ℂ A) (ρ : Rep A H)
 open Filter
 open scoped InnerProductSpace Topology
 
-/-- 在两个表示下分别趋于 I 和 0 的同一个网足以保证表示不交。 -/
+/-- A single net tending to I in one representation and to 0 in the other suffices for disjointness. -/
 theorem disjoint_of_weak_limits (π τ : Rep A H) {J : Type*} {l : Filter J} [l.NeBot]
     (a : J → A)
     (hπ : ∀ x y, Tendsto (fun i => ⟪π (a i) x,y⟫_ℂ) l (𝓝 ⟪x,y⟫_ℂ))

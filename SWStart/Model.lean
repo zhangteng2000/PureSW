@@ -2,8 +2,8 @@ import SWStart.Reflection
 import SWStart.Restriction
 import SWStart.Blocks
 
-/-! 将命题 4.2 的剩余工作具体化为表示空间及中心分块构造。
-    此文件给出条件蕴含，没有断言这些数据已经构造。 -/
+/-! Reduce Proposition 4.2 to a representation space and a central block construction.
+    This file proves the implication assuming these data. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -21,8 +21,8 @@ theorem contradiction_of_blocks {A : Type u} [CStarAlgebra A]
   obtain ⟨z,hz⟩ := scalar_point σ e hc (denseTests_of_blocks B σ e hfix hb)
   exact hred z (irreducible_restriction (σ z) B hsep hz)
 
-/-- 第 2–4 节涉及的分块构造。只在假设 B 真包含时要求此构造。
-    H 和 X 取与 A 相同的宇宙层。 -/
+/-- The construction in §§2–4 requires blocks only when B is a proper subalgebra.
+    Both H and X lie in the same universe as A. -/
 def BlockConstruction : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A),
     IsClosed (B : Set A) → SeparableSpace A →

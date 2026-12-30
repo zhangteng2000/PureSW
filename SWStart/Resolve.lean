@@ -1,8 +1,8 @@
 import SWStart.Partition
 import SWStart.Weighted
 
-/-! 对角唯一性的有限检验版本。使用可数个可求和误差预算，
-    从分块向量上的纯性检验推出整个扩张紧化中的唯一性。 -/
+/-! A finite-test version of diagonal uniqueness. With a summable sequence of error bounds,
+    purity tests on block vectors give uniqueness throughout the extension compactification. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped InnerProductSpace Topology

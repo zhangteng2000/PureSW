@@ -2,7 +2,7 @@ import Mathlib.Analysis.CStarAlgebra.Unitary.Span
 import SWStart.States
 import Mathlib.Analysis.CStarAlgebra.Basic
 
-/-! 正规化的延拓纤维和酉共轭作用，弱星拓扑与对偶范数分别处理。 -/
+/-! The normalized extension fiber and the unitary conjugation action. Treat the weak-star topology and the dual norm separately. -/
 noncomputable section
 open Set TopologicalSpace Metric
 namespace PureSW

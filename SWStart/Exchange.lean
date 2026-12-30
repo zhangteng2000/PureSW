@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable {π τ : Rep A H} {u w : H →L[ℂ] H}
 
-/-- 两个正交的等距嵌入之间的差所张成的投影。 -/
+/-- The range projection of the difference of two isometric embeddings with orthogonal ranges. -/
 theorem exchange_cut (hu : star u*u = 1) (hw : star w*w = 1) (ho : star u*w = 0)
     (h₁ : ∀ a, π a*u = u*τ a) (h₂ : ∀ a, π a*w = w*τ a) :
     ∃ F, ReducingFamily π F ∧ ∀ T : H →L[ℂ] H, (∀ q ∈ F, Commute T q) →

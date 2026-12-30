@@ -1,6 +1,6 @@
 import SWStart.StepAlgebra
 
-/-! 有限层的极小投影与细分关系。 -/
+/-! Minimal projections at finite levels and their refinement relations. -/
 noncomputable section
 open Set
 namespace PureSW

@@ -1,6 +1,6 @@
 import SWStart.FactorReduction
 
-/-! 强收敛的自伴分解下，紧集上的有限交换条件稳定。 -/
+/-! Finite commutation conditions on compact sets are stable under strong convergence of self-adjoint decompositions. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped InnerProductSpace Topology

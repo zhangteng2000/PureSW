@@ -1,7 +1,7 @@
 import SWStart.FactorReduction
 
-/-! 若一个投影的像包含一个等距元的像，则它等价于单位。
-    构造同时保留给定集合的交换关系。 -/
+/-! A projection whose range contains the range of an isometry is equivalent to the identity.
+    The construction preserves commutation with a prescribed set. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

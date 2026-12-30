@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable {G : Set (H →L[ℂ] H)} {x y z w : H} {s t : ℝ}
 
-/-- 有限次对半平均。所有叶子都使 x 移动小于 t。 -/
+/-- Finitely many midpoint averages. Every leaf moves x by less than t. -/
 inductive NearMeans (G : Set (H →L[ℂ] H)) (x y : H) (t : ℝ) : H → Prop
   | act (u : H →L[ℂ] H) (hu : u ∈ G) (hx : dist (u x) x < t) : NearMeans G x y t (u y)
   | half {a b} (ha : NearMeans G x y t a) (hb : NearMeans G x y t b) :

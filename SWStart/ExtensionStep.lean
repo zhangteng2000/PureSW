@@ -1,12 +1,12 @@
 import SWStart.ShiftDensity
 
-/-! 真因子限制的后续存在性命题及其推论。 -/
+/-! An existence statement for proper factor restrictions and its consequences. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
 universe u
 
-/-- 剩余输入。不要求乘积型对角分解。 -/
+/-- The remaining hypothesis does not require a product-type diagonal decomposition. -/
 def ExtensionStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A),
     IsClosed (B : Set A) → SeparableSpace A → SeparatesOn (B : Set A) (pureStates A) →

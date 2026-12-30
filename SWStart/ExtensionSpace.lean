@@ -1,7 +1,7 @@
 import SWStart.Envelope
 
-/-! 表示空间是弱算子紧化内的 Gδ 集。
-    用二次型测试识别极限算子何时仍满足乘法关系。 -/
+/-! The representation space is a Gδ set in the weak operator compactification.
+    Quadratic form tests detect when the limit operators still satisfy the multiplicative relations. -/
 noncomputable section
 open Set Filter TopologicalSpace Metric
 open scoped InnerProductSpace Topology

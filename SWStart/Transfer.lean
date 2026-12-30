@@ -1,6 +1,6 @@
 import SWStart.Diagonals
 
-/-! §4 由对角唯一性得到交换子的限制，再由小量估计得到 SmallDiagonal。 -/
+/-! In Section 4, diagonal uniqueness constrains the commutant, and a smallness estimate yields SmallDiagonal. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

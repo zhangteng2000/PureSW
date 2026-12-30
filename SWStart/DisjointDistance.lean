@@ -1,7 +1,7 @@
 import SWStart.Separator
 import SWStart.EscapingCut
 
-/-! 利用中心分块和两个向量的混合逼近，给出不交向量态的统一距离下界。 -/
+/-! Central blocks and simultaneous approximation on two vectors give a uniform lower bound on the distance between disjoint vector states. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

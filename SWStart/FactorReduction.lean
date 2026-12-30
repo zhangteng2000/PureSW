@@ -1,6 +1,6 @@
 import SWStart.FactorRepresentation
 
-/-! 从没有非平凡中心投影得到中心恰为标量，并连接后续存在性问题。 -/
+/-! Show that the absence of nontrivial central projections forces the center to consist of scalars, then relate this to the subsequent existence problem. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace
@@ -44,7 +44,7 @@ theorem factor_of_projections {C : StarSubalgebra ℂ (H →L[ℂ] H)}
   rw [hR] at h'
   exact h'.symm
 
-/-- 从真包含得到 B 的具体因子表示和它的真扩张。 -/
+/-- A proper inclusion yields a concrete factor representation of B and a proper extension. -/
 theorem proper_factor [SeparableSpace A]
     (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)]
     (hsep : SeparatesOn (B : Set A) (pureStates A)) (hn : B ≠ ⊤) :
@@ -55,7 +55,7 @@ theorem proper_factor [SeparableSpace A]
   exact ⟨K,inferInstance,inferInstance,inferInstance,inferInstance,σ,e,he,hs,
     factor_of_projections hc he,hnon⟩
 
-/-- 因子表示的放大条件。只对已经得到具体真因子限制的情况提出要求。 -/
+/-- The amplification hypothesis for factor representations is required only for the concrete proper factor restriction already obtained. -/
 def AmplifiedFactorStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A),
     IsClosed (B : Set A) → SeparableSpace A → SeparatesOn (B : Set A) (pureStates A) →

@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) (τ : Rep A H)
 
-/-- 只需对一个极大约化投影族检查中心化向量。 -/
+/-- It suffices to check the centralizer condition for the vector state on a maximal commuting family of reducing projections. -/
 def CentralizingFamily (π : Rep A H) (x : H) : Prop :=
   ∃ F : Set (H →L[ℂ] H), ReducingFamily π F ∧
     (∀ p, star p = p → p*p = p → (∀ a, Commute p (π a)) →
@@ -65,7 +65,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable {D : StarSubalgebra ℂ (H →L[ℂ] H)} {G : H → Prop}
 
-/-- 分离量可按目标到向量集合的距离控制，算子范数界与目标无关。 -/
+/-- The distance from the target to the vector set controls the separation, with an operator norm bound independent of the target. -/
 theorem quantitative_join (hD : IsClosed (D : Set (H →L[ℂ] H))) (hw : Wide D)
     (h : JoinClosed D G) {x : H} {d : ℝ} (hd₀ : 0 < d)
     (hfar : ∀ z, G z → d ≤ ‖x-z‖) :

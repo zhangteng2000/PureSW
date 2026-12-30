@@ -1,8 +1,8 @@
 import SWStart.Category
 import SWStart.MatrixTests
 
-/-! 命题 4.2 第二步的归约。要构造的分块、极限估计与邻域条件在
-    BlockConditions 中显式陈述。此处只证明这些条件足以推出稠密性。 -/
+/-! Step 2 of Proposition 4.2. BlockConditions specifies the blocks, limiting estimates
+    and neighborhood conditions. This file proves that these conditions imply density. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace
@@ -39,9 +39,9 @@ def CentralBlock (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (D : Set (H →L[ℂ] H
   (∀ d ∈ D, ∀ a : A, Commute d (π a)) ∧
   ∀ T : H →L[ℂ] H, (∀ a, Commute T (π a)) → ∀ d ∈ D, Commute T d
 
-/-- 原稿第 2277–2396 行涉及的三个分块条件。
-    第一项是极限交换子上的小量，第二项是引理 2.2 的邻域结论，
-    第三项是引理 4.1 给出的中心分块。 -/
+/-- Three block conditions in lines 2277–2396 of the manuscript.
+    They give a small bound on the limiting commutant, the neighborhood from Lemma 2.2
+    and the central blocks from Lemma 4.1. -/
 def BlockConditions (B : StarSubalgebra ℂ A) (σ : X → A →⋆ₐ[ℂ] (H →L[ℂ] H)) (e : H) : Prop :=
   ∀ x y : H, ∀ ε : ℝ, 0 < ε → ∀ V : Set X, IsOpen V → V.Nonempty →
     ∃ z ∈ V, ∃ D : ℕ → Set (H →L[ℂ] H), Monotone D ∧

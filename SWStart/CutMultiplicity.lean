@@ -1,6 +1,6 @@
 import SWStart.CentralSupply
 
-/-! 压缩到放大中心投影时，表示仍具有无限重数。 -/
+/-! Compression to an amplified central projection preserves infinite multiplicity of the representation. -/
 noncomputable section
 open Set
 namespace PureSW

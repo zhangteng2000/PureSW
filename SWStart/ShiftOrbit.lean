@@ -1,8 +1,8 @@
 import SWStart.Approx
 import SWStart.StableSets
 
-/-! 只假定基表示的交换子内有纯移位，证明其轨道稠密。
-    此处用有限层的强逼近，允许原分解含有不等价的投影。 -/
+/-! Prove density of the orbit of the reference representation assuming only a pure shift in its commutant.
+    Strong approximation at finite levels allows inequivalent projections in the original decomposition. -/
 noncomputable section
 open Set Filter TopologicalSpace
 namespace PureSW

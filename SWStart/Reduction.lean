@@ -1,7 +1,7 @@
 import SWStart.Quotient
 import SWStart.States
 
-/-! §5 共幺情形。B 可分的分支只依赖命题 4.2。 -/
+/-! Section 5 with a common identity. The separable B case requires only Proposition 4.2. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -25,19 +25,19 @@ theorem eq_top_of_separable_B (core : SeparableCase.{u})
   exact ⟨C, hc, fun _ hx => hsub (Or.inl hx), hsub (Or.inr rfl),
     generated_separable s hs, pure_extension C⟩
 
-/-- 若 A 可分，B 自动可分。 -/
+/-- If A is separable, then so is B. -/
 theorem separable_of_ambient (B : StarSubalgebra ℂ A) [SeparableSpace A] :
     SeparableSpace B :=
   (IsSeparable.of_separableSpace (B : Set A)).separableSpace
 
-/-- 引理 5.1 需要保持分离性的部分。这里把它与等距及满射分开。 -/
+/-- The part of Lemma 5.1 concerning separation, isolated from the isometry and surjectivity. -/
 def ReflectsSeparation (B : StarSubalgebra ℂ A) : Prop :=
   ∃ s : Set A, IsSeparable s ∧
     ∀ (C : StarSubalgebra ℂ A) [IsClosed (C : Set A)], SeparableSpace C →
       s ⊆ (C : Set A) → PreservesDistance B C → Function.Surjective (quotientMap B C) →
       SeparatesOn (inside B C : Set C) (pureStates C)
 
-/-- 给出引理 5.1 中的度量构造后，仅通过显式参数使用剩余的分离性结论。 -/
+/-- After the metric construction of Lemma 5.1, an explicit parameter supplies the separation property. -/
 theorem eq_top_of_separable_quotient (core : SeparableCase.{u})
     (B : StarSubalgebra ℂ A) (hB : IsClosed (B : Set A))
     (hq : SeparableSpace (Q B)) (href : ReflectsSeparation B) : B = ⊤ := by

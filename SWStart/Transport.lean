@@ -1,6 +1,6 @@
 import SWStart.Transfer
 
-/-! 酉共轭保持扩张紧化、对角唯一性和等距分块。 -/
+/-! Unitary conjugation preserves the extension compactification, diagonal uniqueness, and decompositions by isometries. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace
@@ -74,7 +74,7 @@ theorem rotate_partition (hu : U ∈ unitary (H →L[ℂ] H))
   | add a b _ _ ha hb => rw [mul_add,add_mul]; exact Submodule.add_mem _ ha hb
   | smul k a _ ha => rw [mul_smul_comm,smul_mul_assoc]; exact Submodule.smul_mem _ _ ha
 
-/-- 连续的系数交织关系是闭关系。再沿紧空间投影，把实际表示上的共轭推广到闭包。 -/
+/-- The continuous coefficient intertwining relations are closed. Projection along a compact factor extends conjugation from representations to their closure. -/
 theorem envelope_pullback (hu : U ∈ unitary (H →L[ℂ] H))
     (hc : ∀ b ∈ B, Commute U (ρ b)) (p : Envelope B ρ) :
     ∃ q : Envelope B ρ, ∀ a, U * observe B ρ q a = observe B ρ p a * U := by

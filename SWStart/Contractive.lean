@@ -1,7 +1,7 @@
 import SWStart.FactorRepresentation
 
-/-! 把对角唯一性从弱算子紧化推广到任意线性收缩映射。
-    特别地，像在较小双交换子中的保幺收缩延拓将排除真包含。 -/
+/-! Extend diagonal uniqueness from the weak operator compactification to arbitrary linear contractions.
+    In particular, a unital contractive extension into the smaller bicommutant rules out proper inclusion. -/
 noncomputable section
 open Set TopologicalSpace Filter
 open scoped InnerProductSpace
@@ -155,7 +155,7 @@ theorem contract_diagonal (hsep : SeparatesOn (B : Set A) (pureStates A))
     simpa only [inner_conj_symm] using congrArg (starRingEnd ℂ) (hh x).symm
   exact ContinuousLinearMap.ext fun x => DFunLike.congr_fun ht x
 
-/-- 引理 2.3 的具体表示版本。条件仅要求线性收缩性和在 B 上一致。 -/
+/-- Lemma 2.3 for concrete representations. We assume only that the map is a linear contraction agreeing on B. -/
 theorem retract_rigidity [SeparableSpace H]
     (hsep : SeparatesOn (B : Set A) (pureStates A))
     (F : A →L[ℂ] (H →L[ℂ] H)) (hF : ‖F‖ ≤ 1) (hfix : ∀ b ∈ B, F b = ρ b)

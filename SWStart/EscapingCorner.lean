@@ -1,6 +1,6 @@
 import SWStart.NormPoint
 
-/-! 一个向量泛函在已给定的系数闭包之外时，取出没有来自旧表示的交织算子的非零角。 -/
+/-! A vector functional outside the given coefficient closure yields a nonzero corner admitting no nonzero intertwiner from the original representation. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace
@@ -38,7 +38,7 @@ def normalPart (ρ : Rep A H) (W : Submodule ℂ (A →L[ℂ] ℂ)) : Submodule 
     rw [he]
     exact W.smul_mem _ (hy x)
 
-/-- 使用旧表示所有交织算子的像所张成的子空间。 -/
+/-- Use the subspace spanned by the ranges of all intertwiners from the original representation. -/
 def interRange {m : ℕ} (π : Fin m → Rep A H) (ρ : Rep A H) : Set H :=
   {y | ∃ i, ∃ T : H →L[ℂ] H, (∀ a, T*π i a = ρ a*T) ∧ ∃ x, T x = y}
 

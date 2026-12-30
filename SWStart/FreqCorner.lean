@@ -8,7 +8,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {B : StarSubalgebra ℂ (H →L[ℂ] H)} {S : Set (H →L[ℂ] H)}
   {x : H} {a b e f g p q z Y : H →L[ℂ] H} {r L δ : ℝ}
 variable {d : StandardModular (StarSubalgebra.centralizer ℂ S) x} {s t u : ℝ}
-/-- 每个非零中心子角都有不交换的元素。 -/
+/-- Every nonzero central subcorner contains noncommuting elements. -/
 def FreqNonabelian (B : StarSubalgebra ℂ (H →L[ℂ] H)) (e : H →L[ℂ] H) : Prop :=
   ∀ z, FreqCenterProj B z → e*z=z → z≠0 →
     ∃ a ∈ B, z*a=a ∧ ∃ b ∈ B, ¬Commute a b

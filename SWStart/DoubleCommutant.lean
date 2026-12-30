@@ -1,7 +1,7 @@
 import SWStart.MixedApprox
 import SWStart.StepAlgebra
 
-/-! 极大对角性使分段向量闭包的投影属于分段算子代数的双交换子。 -/
+/-! Maximality of the diagonal puts the projection onto the closure of the step vectors in the bicommutant of the step operator algebra. -/
 noncomputable section
 open Set Filter
 open scoped InnerProductSpace
@@ -45,7 +45,7 @@ theorem commute_from_closed_ball (h : MaximalDiagonal π D)
   rw [smul_mul_assoc,mul_smul_comm] at he
   exact smul_right_injective _ (inv_ne_zero hc) he
 
-/-- 只要求与所有层和 π(A) 交换的算子在各层并集的双交换子中。 -/
+/-- We require only that operators commuting with every level and with π(A) lie in the bicommutant of the union of the levels. -/
 def Determining (π : Rep A H) (D : ℕ → Set (H →L[ℂ] H)) : Prop :=
   ∀ T Z : H →L[ℂ] H, (∀ a, Commute T (π a)) → (∀ n, ∀ d ∈ D n, Commute T d) →
     (∀ n, ∀ d ∈ D n, Commute Z d) → Commute T Z

@@ -2,7 +2,7 @@ import SWStart.Quotient
 import Mathlib.Analysis.CStarAlgebra.Basic
 import Mathlib.Tactic.Linarith
 
-/-! 引理 5.1 第一步中右酉作用的可数稠密族。 -/
+/-! A countable dense family for the right unitary action in Step 1 of Lemma 5.1. -/
 noncomputable section
 open Set TopologicalSpace Metric Filter
 open scoped Topology
@@ -54,7 +54,7 @@ theorem rightAction_dist (B : StarSubalgebra ℂ A) (u : unitary B) (x y : Q B) 
     dist (rightAction B u x) (rightAction B u y) = dist x y := by
   rw [dist_eq_norm, ← map_sub, rightAction_norm, dist_eq_norm]
 
-/-- 任意等距映射族在逐点收敛拓扑下有可数稠密子族。 -/
+/-- A family of isometries on a separable metric space has a countable pointwise dense subfamily. -/
 theorem countable_family_pointwise {E I : Type*} [MetricSpace E] [SeparableSpace E]
     [Nonempty E] [Nonempty I] (F : I → E → E) (hiso : ∀ i x y, dist (F i x) (F i y) = dist x y) :
     ∃ D : Set I, D.Countable ∧ ∀ i : I, ∃ r : ℕ → I, (∀ n, r n ∈ D) ∧

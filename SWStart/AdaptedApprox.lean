@@ -171,7 +171,7 @@ theorem half_add_norm (x b : H) :
   rw [norm_real_sq,norm_add_sq (𝕜 := ℂ),dot]
   ring
 
-/-- 对封闭于分块直和与缩放的向量集，可用交换子中的自伴二次型分离。 -/
+/-- A quadratic form from a self-adjoint element of the commutant separates vector sets closed under block direct sums and scaling. -/
 theorem separate_join (hD : IsClosed (D : Set (H →L[ℂ] H))) (hw : Wide D)
     (h : JoinClosed D G) {x : H} (hx : x ∉ closure {y | G y}) :
     ∃ Y ∈ commutantAlgebra D, star Y = Y ∧ (∀ y, G y → qv Y y ≤ 0) ∧ 0 < qv Y x := by

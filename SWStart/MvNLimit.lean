@@ -62,7 +62,7 @@ namespace PureSW
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {C : StarSubalgebra ℂ (H →L[ℂ] H)} {p q r s t v w : H →L[ℂ] H}
 
-/-- 有限目标允许按递增序列逐项兼容地延拓嵌入。 -/
+/-- A finite target projection allows compatible extensions of embeddings along an increasing sequence. -/
 theorem mvn_upper_embed (hf : FactorImage (commutantAlgebra C))
     (ht : MvNProj C t) (hfin : MvNFinite C t)
     {P : ℕ → H →L[ℂ] H} (hP : ∀ n, MvNLe C (P n) t)

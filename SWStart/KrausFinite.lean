@@ -10,7 +10,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   {R : StarSubalgebra ℂ (H →L[ℂ] H)} {M : StarSubalgebra ℂ (K →L[ℂ] K)}
   {x y : H} {X : K} {a b : H →L[ℂ] H}
-/-- 模共轭的两条包含关系给出双交换子等式。 -/
+/-- Two inclusions for modular conjugation give the bicommutant equality. -/
 theorem StandardModular.kr_centralizer (d : StandardModular R x) :
     ∃ S, R=StarSubalgebra.centralizer ℂ S := by
   refine ⟨(commutantAlgebra R : Set (H →L[ℂ] H)),?_⟩
@@ -30,7 +30,7 @@ theorem StandardModular.kr_generates (d : StandardModular R x) (a : H →L[ℂ] 
 
 variable {ι : Type*} [Fintype ι]
 
-/-- 同一有限 Kraus 平均同时逼近给定有限组算子的中心投影，列指标用坐标互换配对。 -/
+/-- One finite Kraus average approximates the projections of finitely many vectors Tᵢ x onto the closed orbit of the center. Swapping coordinates pairs the column indices. -/
 theorem StandardModular.kraus_grid (d : StandardModular R x)
     (T : ι → H →L[ℂ] H) (hT : ∀ i, T i ∈ R) {ε : ℝ} (hε : 0<ε) :
     ∃ (n : ℕ) (v : Fin n × Fin n → H →L[ℂ] H), (∀ i, v i ∈ R) ∧

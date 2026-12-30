@@ -1,6 +1,6 @@
 import SWStart.CopiesDisjoint
 
-/-! 中心投影在可数放大下仍为中心投影。等距压缩到两个正交中心投影给出不交表示。 -/
+/-! Countable amplification preserves central projections. Isometric compression to two orthogonal central projections gives disjoint representations. -/
 noncomputable section
 open Set
 namespace PureSW

@@ -1,7 +1,7 @@
 import SWStart.OrbitDensity
 
-/-! 可数放大。用弱算子紧化拼接一列等距元，避免对无穷算子级数换序。
-    第一步给出各列同时满足交织关系的表示，第二步证明放大的稠密性。 -/
+/-! Countable amplification. Weak operator compactification assembles a sequence of isometries without rearranging infinite operator series.
+    First construct a representation satisfying the intertwining relations in all columns, then prove density for the amplification. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped InnerProductSpace Topology
@@ -9,8 +9,8 @@ namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 取乘积模型中一列坐标嵌入。每个有限前缀可补成一个有限等距分解，
-    不同坐标的像正交，且算子被它在全部坐标上的限制唯一确定。 -/
+/-- Choose coordinate embeddings in the product model. Each finite initial segment extends to a finite decomposition by isometries.
+    Distinct coordinates have orthogonal ranges, and the restrictions to all coordinates determine the operator uniquely. -/
 structure Frame (B : StarSubalgebra ℂ A) (ρ : Rep A H) (v : ℕ → H →L[ℂ] H) : Prop where
   complete : ∀ n : ℕ, ∃ (m : ℕ) (u : Fin m → (H →L[ℂ] H)), IsoPartition u ∧
     (∀ i, ∀ b ∈ B, Commute (u i) (ρ b)) ∧ (∀ j ≤ n, ∃ i, u i = v j)
@@ -126,7 +126,7 @@ theorem intertwining_tendsto (π : Rep A H) (σ : ℕ → Rep A H)
   change σ n a (x-u n x) + u n (π a x) = σ n a x
   rw [map_sub,hh,sub_add_cancel]
 
-/-- 取一列坐标系，使第一个等距嵌入逐点强收敛到恒等算子。 -/
+/-- Choose a sequence of coordinate systems whose first isometric embeddings converge strongly to the identity. -/
 def MovingFrames : Prop :=
   ∃ v : ℕ → ℕ → H →L[ℂ] H, (∀ n, Frame B ρ (v n)) ∧
     ∀ x : H, Tendsto (fun n => v n 0 x) atTop (𝓝 x)

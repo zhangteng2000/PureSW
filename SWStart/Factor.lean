@@ -1,7 +1,7 @@
 import SWStart.DiagonalUniqueness
 
-/-! 命题 4.2 与定理 1.2 的共同入口。
-    剩余因子论输入集中在 FactorData 中，结论为带参数的蕴含。 -/
+/-! A common starting point for Proposition 4.2 and Theorem 1.2.
+    FactorData collects the remaining hypotheses on factors, giving a parametrized implication. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -13,12 +13,12 @@ variable (B : StarSubalgebra ℂ A) (τ : Rep A H)
 def HasLevels (D : ℕ → Set (H →L[ℂ] H)) : Prop :=
   ∃ (m : ℕ → ℕ) (P : ∀ n, Fin (m n) → H →L[ℂ] H), Levels D P
 
-/-- 乘积极大交换代数的存在性，只对可数放大后的表示要求。 -/
+/-- We require a product-type maximal abelian subalgebra only for countably amplified representations. -/
 def ProductDiagonals : Prop :=
   ∀ π : Rep A H, ExtendsOn B τ π → Amplified B τ π →
     ∃ D, RegularChain B τ π D ∧ HasLevels D
 
-/-- 只使用矩阵系数，以及一个固定表示的交换子中的酉元。 -/
+/-- Use only matrix coefficients and unitaries in the commutant of a fixed representation. -/
 def BaseFlatness : Prop :=
   ∀ D, RegularChain B τ τ D → HasLevels D → FlatDiagonal τ D
 
@@ -54,7 +54,7 @@ theorem model_diagonals [SeparableSpace A] [IsClosed (B : Set A)]
     dense_from_flat B τ ht hframes hi (locked_amplifications B τ hsep hp) hD
       (diagonal_uniqueness B τ hsep ht hD.inc hD.comm hD.maximal hl) hflat he⟩
 
-/-- 该归约使用的表示论数据。所有输入都涉及同一个 B 上的限制。 -/
+/-- The representation-theoretic data for this reduction all concern the same restriction to B. -/
 def FactorData : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A),
     IsClosed (B : Set A) → SeparableSpace A → SeparatesOn (B : Set A) (pureStates A) → B ≠ ⊤ →

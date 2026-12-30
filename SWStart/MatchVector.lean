@@ -1,7 +1,7 @@
 import SWStart.FactorReduction
 import SWStart.Detection
 
-/-! 两个相同向量态的循环子空间之间的部分等距算子。 -/
+/-! A partial isometry between the cyclic subspaces of two vectors representing the same state. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

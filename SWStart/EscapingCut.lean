@@ -1,6 +1,6 @@
 import SWStart.CentralCompression
 
-/-! 压缩后的表示没有非零交织算子。 -/
+/-! The compressed representation admits no nonzero intertwiner from the original representation. -/
 noncomputable section
 namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H] [InnerProductSpace ℂ H]

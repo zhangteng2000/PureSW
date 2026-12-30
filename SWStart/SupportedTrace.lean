@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable {R : StarSubalgebra ℂ (H →L[ℂ] H)} {p d : H →L[ℂ] H} {z : H}
 
-/-- 存在一个角，其单位元固定 z。向量态只需在角上满足迹等式。 -/
+/-- There is a corner whose identity fixes z. The vector state need only be tracial on that corner. -/
 def CornerTraceVector (R : StarSubalgebra ℂ (H →L[ℂ] H)) : Prop :=
   ∃ p ∈ R, star p = p ∧ p*p = p ∧ ∃ z : H, ‖z‖ = 1 ∧ p z = z ∧
     ∀ a ∈ R, ∀ b ∈ R, ⟪z,(p*a*p) ((p*b*p) z)⟫_ℂ = ⟪z,(p*b*p) ((p*a*p) z)⟫_ℂ

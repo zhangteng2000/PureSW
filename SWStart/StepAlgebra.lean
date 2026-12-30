@@ -1,7 +1,7 @@
 import SWStart.Partition
 
-/-! 递增的有限投影分解。每个有限层上的分段算子在所有细分上仍只用
-    有限多个系数。这个一致的有限性是紧性论证所需的条件。 -/
+/-! Increasing finite decompositions by projections. A step operator at any finite level uses the same finite set of coefficients
+    on all refinements. The compactness argument requires this uniform finiteness. -/
 noncomputable section
 open Set Filter
 open scoped InnerProductSpace
@@ -44,7 +44,7 @@ theorem piecewise_projection (h : Refining P) (π : Rep A H) (n : ℕ) (i : Fin 
   · exact ⟨0,by simp,by rw [e,map_zero,zero_mul],by rw [f,map_zero,zero_mul]⟩
   · exact ⟨1,by simp,by rw [e,map_one,one_mul],by rw [f,map_one,one_mul]⟩
 
-/-- 允许在分块上取 A 中的不同值。 -/
+/-- Allow different values in A on different blocks. -/
 def stepAlgebra (h : Refining P) (hc : ∀ n i a, Commute (P n i) (π a)) :
     StarSubalgebra ℂ (H →L[ℂ] H) where
   carrier := {X | Piecewise P π X}
@@ -86,8 +86,8 @@ def stepAlgebra (h : Refining P) (hc : ∀ n i a, Commute (P n i) (π a)) :
 
 variable (P) (x : H)
 
-/-- 在每个足够细的分块上，向量都是 x 的相应分量的标量倍。
-    对所有这些层，只用同一有限集中的标量。 -/
+/-- On every sufficiently fine block, the vector is a scalar multiple of the corresponding component of x.
+    The scalars at all such levels belong to one finite set. -/
 def stepVectors : Submodule ℂ H where
   carrier := {y | ∃ K : Set ℂ, K.Finite ∧ ∀ᶠ n in atTop, ∀ i, ∃ z ∈ K, P n i y = z • P n i x}
   zero_mem' := by

@@ -1,7 +1,7 @@
 import SWStart.Dichotomy
 import SWStart.DisjointDistance
 
-/-! 在共同连续点附近，两个含有无限重数的延拓不可能不交。 -/
+/-! Near a common point of continuity, two extensions of infinite multiplicity cannot be disjoint. -/
 noncomputable section
 open Set TopologicalSpace Metric Filter
 open scoped Topology InnerProductSpace

@@ -2,7 +2,7 @@ import SWStart.Matching
 import SWStart.CornerLift
 import SWStart.TraceAction
 
-/-! 可分分支中的迹向量情形。该结论不再需要回缩的存在性作为输入。 -/
+/-! The trace vector case of the separable branch. The conclusion no longer requires a retraction as a hypothesis. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW

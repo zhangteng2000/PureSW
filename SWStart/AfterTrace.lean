@@ -1,6 +1,6 @@
 import SWStart.TraceBranch
 
-/-! 在可数放大上，若限制有迹向量，可分分支已排除。 -/
+/-! A trace vector for the countably amplified restriction rules out the separable case. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace
@@ -49,7 +49,7 @@ theorem small_no_trace (hin : FactorInputs B σ) (hs : SmallFiber B σ) :
   exact small_trace_rigidity B _ hsep (copies_factor B hf) (small_copies B σ hf hx hs) h
     (proper_copies B σ hp)
 
-/-- 可分分支中，只余可数放大后仍无迹向量的表示。 -/
+/-- In the separable case it remains to consider representations whose restrictions have no trace vector even after countable amplification. -/
 def NoTraceStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A) (K : Type u)
     [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (σ : Rep A K),

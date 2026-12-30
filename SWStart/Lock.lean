@@ -1,6 +1,6 @@
 import SWStart.ExtensionSpace
 
-/-! §2 对角唯一性在紧化中推出邻域控制。 -/
+/-! Diagonal uniqueness in the compactification gives neighborhood control as in Section 2. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace Topology
@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 variable (B : StarSubalgebra ℂ A) (ρ : Rep A H)
 
-/-- 这里只要求在扩张空间的逐点弱算子闭包内唯一。 -/
+/-- Here we require uniqueness only in the pointwise weak operator closure of the extension space. -/
 def UniqueOnDiagonal (π : Rep A H) (D : ℕ → Set (H →L[ℂ] H)) : Prop :=
   ∀ p : Envelope B ρ, (∀ n, ∀ d ∈ D n, ∀ a, Commute d (observe B ρ p a)) →
     ∀ a, observe B ρ p a = π a
@@ -40,7 +40,7 @@ theorem diagonalSlice_closed (S : Set (H →L[ℂ] H)) : IsClosed (diagonalSlice
     isClosed_iInter fun x => isClosed_iInter fun y =>
       isClosed_eq (observe_cont B ρ a x (d.val.adjoint y)) (observe_cont B ρ a _ y)
 
-/-- 原稿引理 2.2 的邻域结论。只用递增、紧化内对角唯一性以及给定的开邻域。 -/
+/-- The neighborhood conclusion of Lemma 2.2 uses only monotonicity, diagonal uniqueness in the compactification, and the prescribed open neighborhood. -/
 theorem lock_extension {z : Xset B ρ} {D : ℕ → Set (H →L[ℂ] H)}
     (hm : Monotone D) (hu : UniqueOnDiagonal B ρ (extRep B ρ z) D)
     (V : Set (Xset B ρ)) (hv : IsOpen V) (hz : z ∈ V) :
@@ -66,7 +66,7 @@ theorem lock_extension {z : Xset B ρ} {D : ℕ → Set (H →L[ℂ] H)}
   rw [← extRep_eq]
   exact hw d hd a
 
-/-- 如果已由 Sakai 型结论得到线性压缩的唯一性，就自动满足紧化内唯一性。 -/
+/-- A Sakai-type uniqueness result for linear contractions implies uniqueness in the compactification. -/
 theorem diagonal_of_contraction (π : Rep A H) (D : ℕ → Set (H →L[ℂ] H))
     (hu : ∀ T : A →L[ℂ] (H →L[ℂ] H), ‖T‖ ≤ 1 → (∀ b ∈ B, T b = ρ b) →
       (∀ n, ∀ d ∈ D n, ∀ a, Commute d (T a)) → ∀ a, T a = π a) :

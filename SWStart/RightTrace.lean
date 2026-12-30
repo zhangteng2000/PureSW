@@ -110,7 +110,7 @@ variable {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteS
    (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] (σ : Rep A H)
    (τ : Rep A K)
 
-/-- 向量在循环子空间上给交换子提供一个迹。 -/
+/-- On the cyclic subspace the vector defines a trace on the commutant. -/
 def RightTrace (x : H) : Prop :=
   ∀ T ∈ commutantAlgebra (B.map σ),
     (∀ v, T v ∈ orbitSpace (σ.comp B.subtype) x) →

@@ -1,6 +1,6 @@
 import SWStart.Flatness
 
-/-! 有限正交分解的二次型恒等式。 -/
+/-! Quadratic form identities for finite orthogonal decompositions. -/
 noncomputable section
 open Set Filter
 open scoped InnerProductSpace Topology

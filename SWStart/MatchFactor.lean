@@ -1,7 +1,7 @@
 import SWStart.MatchVector
 import SWStart.Diffuse
 
-/-! 同一限制态的循环延拓。较小双交换子为因子的性质可传给另一个循环表示。 -/
+/-! Cyclic extensions of the same restricted state. Factoriality of the smaller bicommutant transfers to another cyclic representation. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

@@ -1,6 +1,6 @@
 import SWStart.Levels
 
-/-! 两个彼此交换的有限投影分解的共同细分。 -/
+/-! A common refinement of two commuting finite decompositions by projections. -/
 noncomputable section
 open Set
 namespace PureSW
@@ -80,7 +80,7 @@ end PureSW
 end
 
 
-/-! 将一个可数交换投影族编成单调的有限维层。 -/
+/-! Organize a countable commuting family of projections into increasing finite-dimensional stages. -/
 noncomputable section
 open Set
 namespace PureSW

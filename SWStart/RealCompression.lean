@@ -86,7 +86,7 @@ variable {S : Set (H →L[ℂ] H)} {x y : H} {a b : H →L[ℂ] H}
 
 open scoped RealSpace
 
-/-- 实正交投影所需的支撑泛函不等式。 -/
+/-- The supporting functional inequality needed for real orthogonal projection. -/
 theorem weighted_support (c : ℂ) (hc' : c.re = 1) (x : H) (ha : a ∈ StarSubalgebra.centralizer ℂ S)
     (hs : IsSelfAdjoint a) (hb : b ∈ commutantAlgebra (StarSubalgebra.centralizer ℂ S))
     (hn : ‖b‖ ≤ 1) :
@@ -162,7 +162,7 @@ variable {S : Set (H →L[ℂ] H)} {x y : H} {a b : H →L[ℂ] H}
 
 open scoped RealSpace
 
-/-- 复标量乘法在闭实子空间上的压缩。 -/
+/-- Compression of complex scalar multiplication to a closed real subspace. -/
 def realCompress (K : Submodule ℝ H) [K.HasOrthogonalProjection] (c : ℂ) : H →ₗ[ℝ] H where
   toFun v := K.starProjection (c • v)
   map_add' _ _ := by rw [smul_add,map_add]
@@ -230,7 +230,7 @@ variable {S : Set (H →L[ℂ] H)} {x y : H} {a b : H →L[ℂ] H}
 
 open scoped RealSpace
 
-/-- 在稠密的实线性方向上有支撑不等式即可。 -/
+/-- It suffices to check the supporting inequality in a dense real linear subspace of directions. -/
 theorem real_hull_contains {K : Submodule ℝ H} [K.HasOrthogonalProjection] {V W : Set H}
     (hK : (K : Set H) ⊆ closure W) (hV : V ⊆ K)
     (he : V.Nonempty) (hc : IsClosed V) (hv : Convex ℝ V)
@@ -280,7 +280,7 @@ variable {S : Set (H →L[ℂ] H)} {x y : H} {a b : H →L[ℂ] H}
 
 open scoped RealSpace
 
-/-- 加权的实正交投影。只要求复数 c 的实部为 1。 -/
+/-- Weighted real orthogonal projection. The complex scalar c need only have real part 1. -/
 theorem solve_real_compression (c : ℂ) (hc : c.re = 1) (x : H)
     (hb : b ∈ commutantAlgebra (StarSubalgebra.centralizer ℂ S)) (hn : ‖b‖ ≤ 1) :
     ∃ a ∈ StarSubalgebra.centralizer ℂ S, star a = a ∧ ‖a‖ ≤ 1 ∧

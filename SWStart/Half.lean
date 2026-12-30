@@ -1,7 +1,7 @@
 import SWStart.Strict
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 
-/-! 用正部的支撑投影把自伴算子作一次误差减半的逼近。 -/
+/-! Use the support projection of the positive part to halve the approximation error for a self-adjoint operator. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

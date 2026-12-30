@@ -1,6 +1,6 @@
 import SWStart.CopiesFull
 
-/-! 两个不同 Hilbert 空间间的算子在可数放大上的作用。 -/
+/-! The action of operators between two Hilbert spaces on their countable amplifications. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace ENNReal

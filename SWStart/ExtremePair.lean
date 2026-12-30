@@ -1,8 +1,8 @@
 import SWStart.ProbeCover
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
-/-! 真子代数上的不同态。用 A × A 的对角商得到取范数的泛函，
-    无须假设纯态分离或双对偶理论。 -/
+/-! Distinct states agreeing on a proper subalgebra. The quotient of A × A by the diagonal copy of B yields a norming functional
+    without assuming pure-state separation or using bidual theory. -/
 noncomputable section
 open Set Metric TopologicalSpace
 open scoped ComplexOrder ComplexStarModule
@@ -51,8 +51,8 @@ end PureSW
 end
 
 
-/-! 在 A × A 上取极端态，使其在 B 的反对角线上消失，
-    在 A 的反对角线上不恒为零。 -/
+/-! Among the states on A × A vanishing on the antidiagonal copy of B, choose an extreme point
+    that does not vanish identically on the antidiagonal copy of A. -/
 noncomputable section
 open Set Metric TopologicalSpace
 open scoped ComplexOrder ComplexStarModule

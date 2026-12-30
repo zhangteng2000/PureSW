@@ -2,8 +2,8 @@ import SWStart.Reduction
 import SWStart.RightAction
 import Mathlib.Tactic.Linarith
 
-/-! 第 5 节的一种替代构造。对 A × A 中 B 的对角嵌入同时逼近两个坐标，
-    用于同时延拓在交上相同的两个态。 -/
+/-! An alternative construction for §5. Approximate two coordinates simultaneously along the diagonal
+    copy of B in A × A to extend two states that agree on the intersection. -/
 noncomputable section
 open Set Metric TopologicalSpace
 open scoped ComplexOrder
@@ -22,7 +22,7 @@ def diagHom (A : Type u) [CStarAlgebra A] : A →⋆ₐ[ℂ] (A × A) where
 
 abbrev diagB (B : StarSubalgebra ℂ A) := B.map (diagHom A)
 
-/-- 同时逼近所需的距离条件。 -/
+/-- The distance condition for simultaneous approximation. -/
 def PairDistance (B C : StarSubalgebra ℂ A) : Prop :=
   ∀ x y : C, ∀ ε : ℝ, 0 < ε →
     ∃ b : C, (b : A) ∈ B ∧
@@ -93,7 +93,7 @@ theorem state_of_positive_unital {f : A →L[ℂ] ℂ}
   rw [h1, ← Complex.ofReal_one] at hn
   exact ⟨Complex.ofReal_injective hn,h⟩
 
-/-- 对两个在交上一致的态，同时选取在 B 上一致的延拓。 -/
+/-- Choose extensions agreeing on B for two states that agree on the intersection. -/
 theorem pair_state_extension (B C : StarSubalgebra ℂ A) [IsClosed (C : Set A)]
     (hp : PairDistance B C) {f g : C →L[ℂ] ℂ} (hf : f ∈ states C) (hg : g ∈ states C)
     (he : ∀ x : C, (x : A) ∈ B → f x = g x) :

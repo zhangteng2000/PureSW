@@ -9,7 +9,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   {R : StarSubalgebra ℂ (H →L[ℂ] H)} {M : StarSubalgebra ℂ (K →L[ℂ] K)}
   {x y : H} {X : K} {a b : H →L[ℂ] H}
-/-- 在两侧保持自伴元向量的嵌入。 -/
+/-- An embedding preserving vectors obtained from self-adjoint elements on both sides. -/
 def KrSaLift (R : StarSubalgebra ℂ (H →L[ℂ] H)) (x : H)
     (M : StarSubalgebra ℂ (K →L[ℂ] K)) (X : K) (E : H →L[ℂ] K) : Prop :=
   ∀ a ∈ R, star a=a → ∃ A ∈ M, star A=A ∧ A X=E (a x)

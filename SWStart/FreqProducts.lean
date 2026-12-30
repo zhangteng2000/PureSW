@@ -64,7 +64,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {B : StarSubalgebra ℂ (H →L[ℂ] H)} {S : Set (H →L[ℂ] H)}
   {x : H} {a b e f g p q z Y : H →L[ℂ] H} {r L δ : ℝ}
 variable {d : StandardModular (StarSubalgebra.centralizer ℂ S) x} {s t u : ℝ}
-/-- 固定首因子，右侧再接一个模平移时，总能选择一个非零乘积。 -/
+/-- Extend a nonzero product on the right by a modular translate of its first factor so that the result remains nonzero. -/
 theorem StandardModular.freq_extend (d : StandardModular (StarSubalgebra.centralizer ℂ S) x)
     (hx : ‖x‖=1) (ha : a ∈ freqB S x) (hb : b ∈ freqB S x) (hn : b≠0)
     (hba : ∃ w ∈ freqB S x, b=a*w) :

@@ -1,6 +1,6 @@
 import SWStart.CenterFlat
 
-/-! 两个不交表示中单位向量态的统一范数下界。 -/
+/-! A uniform lower bound on the norm distance between unit vector states of two disjoint representations. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

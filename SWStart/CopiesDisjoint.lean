@@ -1,6 +1,6 @@
 import SWStart.Copies
 
-/-! 不交性在可数放大下保持。逐个坐标提取交织算子的矩阵元。 -/
+/-! Countable amplification preserves disjointness. Extract the matrix entries of an intertwiner one coordinate at a time. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

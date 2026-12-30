@@ -1,6 +1,6 @@
 import SWStart.FactorReduction
 
-/-! 因子中非零投影的中心支撑为一。用不变子空间给出所需的消去法则。 -/
+/-! A nonzero projection in a factor has central support one. Invariant subspaces give the required cancellation law. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

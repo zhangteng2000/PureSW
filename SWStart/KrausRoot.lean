@@ -135,7 +135,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {x y : H} {X : K} {a b : H →L[ℂ] H}
 universe u
 
-/-- 用二阶矩阵作用为一个可逆元补出共轭不变的右绝对值代表。 -/
+/-- For invertible T, a 2 × 2 matrix action gives r with the same right modulus as T and with r z fixed by modular conjugation. -/
 theorem kraus_modular_root
     (h : ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K],
       AzRecovery K)

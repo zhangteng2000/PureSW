@@ -1,7 +1,7 @@
 import SWStart.Vectors
 
-/-! 第 3 节的向量态估计、延拓纤维扰动和直径论证。
-    标准形与齐性等输入见下列假设。 -/
+/-! Vector state estimates, perturbations of extension fibers and the diameter argument in §3.
+    The hypotheses below specify the inputs from standard form and homogeneity. -/
 noncomputable section
 open Set Metric Filter
 open scoped InnerProductSpace Topology
@@ -73,8 +73,8 @@ theorem diameter_of_orbit_limit (F : P → Set L) (γ δ : P) (u : ℕ → P)
   filter_upwards with n
   exact (hi n).le.trans (diameter_comparison F (u n) δ hn (hp n))
 
-/-- P 可取正规态空间，S 为其中的忠实态。hwide 是忠实纤维直径的上确界，
-    horb 为齐性和直径不变性的合并输入。 -/
+/-- Take P to be the normal state space and S its faithful states. The bound hwide uses the supremum
+    of the faithful fiber diameters. The hypothesis horb combines homogeneity and diameter invariance. -/
 theorem diameter_two (F : P → Set L) (S : Set P)
     (hn : ∀ δ, ∀ y ∈ F δ, ‖y‖ ≤ 1)
     (hpert : ∀ γ ∈ S, ∀ δ, ∀ f ∈ F γ, ∃ g ∈ F δ, dist f g ≤ 2 * Real.sqrt (dist γ δ))

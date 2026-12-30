@@ -240,7 +240,7 @@ theorem initial_cut (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     rw [mul_apply_eq_comp,show q x = slot 0 (x 0) from block_apply 0 x,he]
   exact ⟨hs,projection_contracts hs hh,he⟩
 
-/- 若交换子有分离向量，任意可数放大上的向量泛函可由原空间的一个向量表示。 -/
+/- If the commutant has a separating vector, every vector functional on its countable amplification is represented by a vector in the original space. -/
 set_option maxHeartbeats 500000 in
 theorem realize_amplified {C : StarSubalgebra ℂ (H →L[ℂ] H)}
     (h : SeparatingUnit (commutantAlgebra C)) (y : Copies H) :

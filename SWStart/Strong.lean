@@ -2,7 +2,7 @@ import SWStart.States
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib.Tactic.Linarith
 
-/-! 引理 2.2 中由逐点弱算子收敛推出逐点强星收敛。对任意滤子成立。 -/
+/-! Lemma 2.2. Pointwise weak operator convergence implies pointwise strong-star convergence along any filter. -/
 noncomputable section
 open Filter
 open scoped Topology InnerProductSpace

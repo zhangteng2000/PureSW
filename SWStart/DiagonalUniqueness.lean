@@ -2,8 +2,8 @@ import SWStart.Levels
 import SWStart.DoubleCommutant
 import SWStart.Resolve
 
-/-! 可分情形的对角唯一性。在逐点弱算子紧化内直接证明所需结论。
-    不使用双对偶的标准表示或对一般完全正映射的分解定理。 -/
+/-! Diagonal uniqueness in the separable case. We prove the result directly in the pointwise weak operator compactification.
+    The proof avoids both the standard representation of the bidual and decomposition theorems for general completely positive maps. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped InnerProductSpace
@@ -53,7 +53,7 @@ theorem resolution_of_maximal (h : Refining P)
   simp only [eq,Finset.sum_add_distrib,partition_energy (h.part n)]
   exact hle
 
-/-- 引理 2.1 在本文后续证明实际需要的闭包上的版本。 -/
+/-- Lemma 2.1 for the closure used in the subsequent proofs. -/
 theorem unique_of_determining [SeparableSpace A] (B : StarSubalgebra ℂ A)
     [IsClosed (B : Set A)] (ρ : Rep A H)
     (hsep : SeparatesOn (B : Set A) (pureStates A)) (he : ExtendsOn B ρ π)

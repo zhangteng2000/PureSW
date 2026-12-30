@@ -1,7 +1,7 @@
 import SWStart.MvNRight
 import SWStart.Results
 
-/-! PureSW 公开入口。核对原命题、终端定理和标准公理依赖。 -/
+/-! Check the statements and the axioms used in the proofs of the results in Teng Zhang, On the Stone–Weierstrass problem (https://hexagonmath.org/2611.01252v1). -/
 #print PureSW.states
 #print PureSW.pureStates
 #print PureSW.SeparatesOn

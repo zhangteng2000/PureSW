@@ -1,7 +1,7 @@
 import SWStart.Contractive
 import SWStart.FactorPoint
 
-/-! 由向量泛函的范数可分性分成两个分支。归约定理分别以两个分支的存在性结论为参数。 -/
+/-! Norm separability of the vector functionals distinguishes two cases. The reduction theorems take the corresponding existence statements as parameters. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -22,7 +22,7 @@ def AllFactors (B : StarSubalgebra ℂ A) (σ : Rep A K) : Prop :=
 def AllLinked (B : StarSubalgebra ℂ A) (σ : Rep A K) : Prop :=
   ∀ π ρ : Rep A K, ExtendsOn B σ π → ExtendsOn B σ ρ → ¬ NoIntertwiner π ρ
 
-/-- 范数可分分支中的实际结论，无须平坦性输入。 -/
+/-- The conclusion in the norm-separable case requires no flatness hypothesis. -/
 theorem small_fiber_factors (B : StarSubalgebra ℂ A) {σ : Rep A K}
     (hin : FactorInputs B σ) (hsmall : SmallFiber B σ) :
     NormPoint B (copiesRep σ) ∧ AllFactors B σ ∧ AllLinked B σ := by
@@ -43,7 +43,7 @@ theorem small_fiber_factors (B : StarSubalgebra ℂ A) {σ : Rep A K}
     (model_shifts B _ (copies_shift_model π)).1 (model_shifts B _ (copies_shift_model ρ)).1
     (copies_disjoint h)
 
-/-- 范数不可分分支中已经能得到不交的延拓族。 -/
+/-- The norm-nonseparable case already gives a family of disjoint extensions. -/
 theorem large_fiber_disjoint (B : StarSubalgebra ℂ A) {σ : Rep A K}
     (hin : FactorInputs B σ) (hlarge : ¬ SmallFiber B σ) :
     DisjointSupply B (copiesRep (copiesRep σ)) := by
@@ -52,14 +52,14 @@ theorem large_fiber_disjoint (B : StarSubalgebra ℂ A) {σ : Rep A K}
   let _ : SeparableSpace (Copies K) := copies_separable
   exact disjoint_of_nonseparable B (copies_factor B hc) hlarge
 
-/-- 向量泛函集范数可分的分支。也可以从这些假设直接得出矛盾。 -/
+/-- When the set of vector functionals is norm separable, these hypotheses can also yield a contradiction directly. -/
 def RetractionStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A) (K : Type u)
     [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (σ : Rep A K),
     FactorInputs B σ → SmallFiber B σ → NormPoint B (copiesRep σ) →
     AllFactors B σ → AllLinked B σ → HasRetraction B σ
 
-/-- 向量泛函集范数不可分的分支。只要求在已构造了不交延拓族的情况下选到平坦延拓。 -/
+/-- In the norm-nonseparable case, we need only choose a flat extension once a family of disjoint extensions is available. -/
 def LargeFlatStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A) (K : Type u)
     [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (σ : Rep A K),

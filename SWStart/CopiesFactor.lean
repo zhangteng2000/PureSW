@@ -1,6 +1,6 @@
 import SWStart.CopiesDisjoint
 
-/-! 放大不改变限制是因子的性质。 -/
+/-! Amplification preserves factoriality of the restriction. -/
 noncomputable section
 open Set
 namespace PureSW

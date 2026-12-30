@@ -1,6 +1,6 @@
 import SWStart.WeakBall
 
-/-! 命题 4.2 第一步，限制在交换子单位球上的严格不等式给出开集。 -/
+/-! Step 1 of Proposition 4.2. Strict bounds on the unit ball of the commutant define an open set. -/
 noncomputable section
 open Set TopologicalSpace Filter Metric
 open scoped InnerProductSpace Topology
@@ -96,7 +96,7 @@ def smallCommutant (σ : X → A →⋆ₐ[ℂ] (H →L[ℂ] H)) (g : (H →L[�
     (ε : ℝ) : Set X :=
   {x | ∀ T : H →L[ℂ] H, ‖T‖ ≤ 1 → (∀ a, Commute T (σ x a)) → ‖g T‖ < ε}
 
-/-- 对单位球上弱算子连续的任意检测函数，所有交换收缩算子的严格估计形成开集。 -/
+/-- For a weak operator continuous test on the ball, a strict bound on every commuting contraction is open. -/
 theorem smallCommutant_open (σ : X → A →⋆ₐ[ℂ] (H →L[ℂ] H))
     (hc : ∀ a x, Continuous (fun z => σ z a x))
     (g : (H →L[ℂ] H) → ℂ) (hg : Continuous (fun k : weakBall H => g (ballOp k)))

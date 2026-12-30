@@ -1,7 +1,7 @@
 import SWStart.Category
 import SWStart.States
 
-/-! 紧不变集的极小元。允许额外要求凸性。 -/
+/-! Minimal compact invariant sets, with an optional convexity requirement. -/
 noncomputable section
 open Set TopologicalSpace Metric
 namespace PureSW
@@ -39,7 +39,7 @@ theorem minimal_compact (T : I → X → X) (C : Set X) (P : Set X → Prop)
   obtain ⟨hne,hc',hi',hv'⟩ := hmin.1
   exact ⟨K,hK,hne,hc',hi',hv',fun L hL h1 h2 h3 h4 => hmin.2 (show L ∈ D from ⟨h1,h2,h3,h4⟩) hL⟩
 omit [T2Space X] in
-/-- 弱紧的极小不变集若有一个范数连续点，就能用有限个范数小球覆盖。 -/
+/-- A minimal weakly compact invariant set with a point of norm continuity admits a finite cover by arbitrarily small norm balls. -/
 theorem minimal_cover {Y : Type*} [MetricSpace Y] (j : X → Y)
     (T : I → X → X) (ht : ∀ i, Continuous (T i))
     (hid : ∃ i, ∀ x, T i x = x)

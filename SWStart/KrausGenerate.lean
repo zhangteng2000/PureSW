@@ -124,7 +124,7 @@ universe u
 variable {G : Type u} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
   {B : StarSubalgebra ℂ (G →L[ℂ] G)} {z : G} {ι : Type*} [Fintype ι]
 
-/-- 带配对元素的有限生成集可以加入同一个保态列。 -/
+/-- A finite generating set with paired elements can be included in one state-preserving column. -/
 theorem kraus_generate
     (h : ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K],
       AzRecovery K)

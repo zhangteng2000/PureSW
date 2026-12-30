@@ -1,6 +1,6 @@
 import SWStart.FactorReduction
 
-/-! 只要求控制一个交换族上的矩阵系数，有限分解的各块可以为零。 -/
+/-! Only matrix coefficients on a commuting family need to be controlled. Blocks of the finite decompositions may vanish. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

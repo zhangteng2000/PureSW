@@ -1,6 +1,6 @@
 import SWStart.MatchVector
 
-/-! 中心化迹态的循环表示中，压缩与右作用交换。 -/
+/-! In the cyclic representation of a B-central extension of a trace, compression commutes with the right action. -/
 noncomputable section
 open Set TopologicalSpace Filter
 open scoped InnerProductSpace Topology

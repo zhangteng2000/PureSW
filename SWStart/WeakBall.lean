@@ -2,8 +2,8 @@ import SWStart.States
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib.Tactic.Linarith
 
-/-! 弱算子单位球的紧性。用矩阵系数的乘积空间实现拓扑，
-    再由 Riesz 表示恢复有界算子。 -/
+/-! Weak operator compactness of the unit ball. Use the product of the matrix coefficient spaces
+    to model the topology, then recover bounded operators by the Riesz representation theorem. -/
 noncomputable section
 open Set TopologicalSpace Filter Metric
 open scoped InnerProductSpace Topology

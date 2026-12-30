@@ -1,7 +1,7 @@
 import SWStart.CentralCompression
 import SWStart.CopiesFull
 
-/-! 从中心投影族到一列共享同一限制的不交表示。 -/
+/-! From families of central projections to a sequence of disjoint representations with the same restriction. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW

@@ -1,6 +1,6 @@
 import SWStart.Stable
 
-/-! 对角邻域控制与系数估计都能承受分块投影的逐点强逼近。 -/
+/-! Diagonal neighborhood control and coefficient estimates persist under pointwise strong approximation of the block projections. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped Topology InnerProductSpace

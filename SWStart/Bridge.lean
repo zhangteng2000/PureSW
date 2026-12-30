@@ -2,14 +2,14 @@ import SWStart.Unitization
 import SWStart.Local
 import SWStart.RightAction
 
-/-! 定理 1.2 与推论 1.3 的关系，以及剩余输入的精确陈述。 -/
+/-! The relation between Theorem 1.2 and Corollary 1.3, with the precise inputs to each reduction. -/
 noncomputable section
 open TopologicalSpace Set
 open scoped ComplexStarModule
 namespace PureSW
 universe u
 
-/-- 定理的一般情形蕴含共幺版本。 -/
+/-- The general theorem implies the common identity case. -/
 theorem unital_of_main (hm : MainStatement.{u}) : UnitalCase.{u} := by
   intro A _ B hB hsep hs
   have ht := hm A B.toNonUnitalStarSubalgebra hB ((separates_insert_zero_iff B).mpr hsep) hs
@@ -19,8 +19,8 @@ theorem unital_of_main (hm : MainStatement.{u}) : UnitalCase.{u} := by
 theorem local_of_main (hm : MainStatement.{u}) : LocalStatement.{u} :=
   local_of_unital (unital_of_main hm)
 
-/-- 反向归约。只要 B 或 A/B 可分，每个右轨道都可分。
-    对任意元素的实部和虚部分别应用局部判别。 -/
+/-- Conversely, separability of B or A/B makes each right orbit separable.
+    Apply the local criterion to the real and imaginary parts of each element. -/
 theorem unital_of_local (hl : LocalStatement.{u}) : UnitalCase.{u} := by
   intro A _ B hB hsep hs
   have horb (a : A) : IsSeparable (rightOrbit B a) := by
@@ -48,8 +48,8 @@ theorem main_iff_unital : MainStatement.{u} ↔ UnitalCase.{u} :=
 theorem main_iff_local : MainStatement.{u} ↔ LocalStatement.{u} :=
   ⟨local_of_main, fun h => main_of_unital (unital_of_local h)⟩
 
-/-- 第 5 节中的纯态分离性传递。这里 D 为已经构造出的可数右作用族。
-    C 满足商范数的距离等式，且到商的自然映射满射。 -/
+/-- Reflection of pure-state separation in §5. The set D supplies countably many right actions.
+    The algebra C satisfies the quotient distance identity and maps onto the quotient. -/
 def TransferStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A),
     IsClosed (B : Set A) → SeparatesOn (B : Set A) (pureStates A) →
@@ -68,7 +68,7 @@ theorem reflects_of_transfer (ht : TransferStep.{u})
   intro C _ hc hs hdist hsur
   exact ht A B hB hsep hq D hd hf C hc (fun v hv => hs ⟨v,hv,rfl⟩) hdist hsur
 
-/-- 终点是条件证明。仅在给出命题 4.2 和分离性传递后得到定理 1.2。 -/
+/-- Deduce Theorem 1.2 given Proposition 4.2 and reflection of separation. -/
 theorem main_of_core_and_transfer (core : SeparableCase.{u})
     (ht : TransferStep.{u}) : MainStatement.{u} :=
   main_of_core_and_reflection core (fun _ _ => reflects_of_transfer ht)

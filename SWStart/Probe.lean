@@ -1,6 +1,6 @@
 import SWStart.PureRestriction
 
-/-! 对角唯一性的态空间部分。用一族二次型误差检验态的纯性。 -/
+/-! The state space argument for diagonal uniqueness. A family of quadratic form errors tests purity of a state. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped Topology ComplexOrder

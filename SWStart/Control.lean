@@ -70,7 +70,7 @@ namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 把多个正算子测试合并起来，使范数界与测试个数无关。 -/
+/-- Combine positive operator tests with a norm bound independent of the number of tests. -/
 theorem joint_test {m : ℕ} (a : Fin m → A) :
     ∃ d : A, ‖d‖ ≤ 2 ∧ d = (1-d)*(∑ i,star (a i)*a i) ∧
       d = star d*d + ∑ i, star (a i*(1-d))*(a i*(1-d)) ∧ ‖1-d‖ ≤ 1 := by
@@ -179,7 +179,7 @@ theorem joint_bound {x : H} (hx : ‖x‖ = 1) (y : Fin m → H) (π : Rep A H)
   rw [← Finset.mul_sum] at h'
   linarith only [h,h',joint_upper π a ha he hn hx]
 
-/-- 在共同范数连续点，任意精度下都有一个单位向量，使所有延拓在该向量上受控。 -/
+/-- At a common point of norm continuity, for any tolerance some unit vector gives control of all extensions. -/
 theorem controlled_vector [SeparableSpace H] [SeparableSpace A]
     (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] (τ : Rep A H)
     (hsep : SeparatesOn (B : Set A) (pureStates A)) (hshift : ShiftModel τ)

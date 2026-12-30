@@ -5,7 +5,7 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.Convex.KreinMilman
 
-/-! §§2,5. 态取幺为一、紧的延拓面以及纯延拓。 -/
+/-! Sections 2 and 5. Values of states at the identity, compact faces of extensions and pure extensions. -/
 noncomputable section
 open scoped ComplexOrder
 open Set TopologicalSpace
@@ -76,14 +76,14 @@ theorem restrict_mem_states {Φ : A →L[ℂ] ℂ} (h : Φ ∈ states A) :
   change ‖Φ (x : A)‖ ≤ 1 * ‖(x : A)‖
   simpa only [h.1] using Φ.le_opNorm (x : A)
 
-/-- Hahn–Banach 给出态延拓。 -/
+/-- Hahn–Banach gives an extension of a state. -/
 theorem state_extension {φ : C →L[ℂ] ℂ} (h : φ ∈ states C) :
     ∃ Φ ∈ states A, ∀ x : C, Φ x = φ x := by
   obtain ⟨Φ, he, hn⟩ := exists_extension_norm_eq C.toSubalgebra.toSubmodule φ
   refine ⟨Φ, state_of_contracting_unital (hn.trans h.1).le ?_, he⟩
   exact (he (1 : C)).trans (state_apply_one h)
 
-/-- 以 A → ℂ 的逐点拓扑表示延拓集。 -/
+/-- View the set of extensions inside the space of maps A → ℂ with pointwise convergence. -/
 def extensionSet (φ : C →L[ℂ] ℂ) : Set (A → ℂ) :=
   {f | ∃ Φ ∈ states A, (∀ x : C, Φ x = φ x) ∧ (fun x => Φ x) = f}
 
@@ -160,7 +160,7 @@ theorem extensionSet_convex {φ : C →L[ℂ] ℂ} (h : φ ∈ states C) :
       hΦ.1, hΨ.1, mul_one, mul_one, hab]
   exact ⟨g, state_of_contracting_unital hbnd ((he 1).trans (state_apply_one h)), he, rfl⟩
 
-/-- 原稿 eq:unique-pure-extension。只要求共幺和纯态分离。 -/
+/-- Equation eq:unique-pure-extension requires only a common identity and separation of pure states. -/
 theorem unique_extension (hsep : SeparatesOn (C : Set A) (pureStates A))
     {φ : C →L[ℂ] ℂ} (hφ : φ ∈ pureStates C)
     {Φ Ψ : A →L[ℂ] ℂ} (hΦ : Φ ∈ states A) (hΨ : Ψ ∈ states A)

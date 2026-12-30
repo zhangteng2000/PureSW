@@ -1,7 +1,7 @@
 import SWStart.Between
 import SWStart.TwoSteps
 
-/-! 矩阵元传递双交换子条件；压缩后构造真正的线性收缩映射。 -/
+/-! Matrix entries transfer the bicommutant condition. Compression then yields a linear contraction. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

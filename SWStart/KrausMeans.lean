@@ -80,7 +80,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   {R : StarSubalgebra ℂ (H →L[ℂ] H)} {M : StarSubalgebra ℂ (K →L[ℂ] K)}
   {x y : H} {X : K} {a b : H →L[ℂ] H}
-/-- 有限 Kraus 表示、保单位和保向量态三个条件。 -/
+/-- The three conditions are a finite Kraus representation, unitality, and preservation of the vector state. -/
 structure KrMean (R : StarSubalgebra ℂ (H →L[ℂ] H)) (x : H)
     (Φ : (H →L[ℂ] H) → (H →L[ℂ] H)) : Prop where
   repr : ∃ (ι : Type) (_ : Fintype ι) (v : ι → H →L[ℂ] H),

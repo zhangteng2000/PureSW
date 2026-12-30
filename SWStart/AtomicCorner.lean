@@ -1,6 +1,6 @@
 import SWStart.FactorReduction
 
-/-! 若较小双交换子中有标量角，则各延拓在该角上完全相同。 -/
+/-! If the smaller bicommutant has a scalar corner, all extensions agree on that corner. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

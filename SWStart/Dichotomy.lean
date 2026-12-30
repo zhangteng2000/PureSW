@@ -1,8 +1,8 @@
 import SWStart.CenterFlat
 import SWStart.Nonseparable
 
-/-! 共享限制上的分支。向量泛函若不可分，可直接进入第 4 节的不交拼接。
-    若存在平坦延拓，向量泛函必可分而且有共同范数连续点。 -/
+/-! A dichotomy for a common restriction. Nonseparability of the vector functionals leads directly to the disjoint assembly of Section 4.
+    A flat extension forces norm separability of the vector functionals and the existence of a common point of norm continuity. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -41,8 +41,8 @@ theorem norm_branch_of_flat (B : StarSubalgebra ℂ A) {σ : Rep A K}
     have hy : ‖slot 0 (slot 0 x)‖ = 1 := by rw [LinearIsometry.norm_map,LinearIsometry.norm_map,hx]
     exact contradiction_of_shift B _ hsep (copies_shift_model ρ) hs hf hy
 
-/-- 第 3 节的刚性条件。这里只要求在较小因子为无原子、有限中心分块数有界、
-    向量泛函范数可分、存在共同连续点的情形下排除真包含。 -/
+/-- The rigidity hypothesis of Section 3 rules out proper inclusion when the smaller factor is diffuse, the number of central blocks is bounded,
+    and the vector functionals form a norm-separable set and have a common point of continuity. -/
 def RigidityStep : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A) (K : Type u)
     [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (σ : Rep A K),

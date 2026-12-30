@@ -1,7 +1,7 @@
 import SWStart.States
 import Mathlib.Analysis.CStarAlgebra.Unitization
 
-/-! 对任意无幺 C* 代数，利用递增逼近单位在外单位化上延拓态。 -/
+/-! Use an increasing approximate identity to extend a state to the external unitization. -/
 noncomputable section
 open Set Filter
 open scoped ComplexOrder Topology
@@ -36,7 +36,7 @@ theorem lift_zero_state : liftFunctional (0 : A →L[ℂ] ℂ) ∈ states U := b
   rw [add_zero, one_mul, Unitization.norm_eq_sup]
   exact le_max_left _ _
 
-/-- 若 φ 是态，则 x ↦ x.fst + φ x.snd 是单位化上的态。 -/
+/-- If φ is a state, then x ↦ x.fst + φ x.snd is a state on the unitization. -/
 theorem lift_state {φ : A →L[ℂ] ℂ} (hφ : φ ∈ states A) : liftFunctional φ ∈ states U := by
   let _ : PartialOrder A := CStarAlgebra.spectralOrder A
   let _ : StarOrderedRing A := CStarAlgebra.spectralOrderedRing A

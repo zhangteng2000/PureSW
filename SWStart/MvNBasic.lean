@@ -7,13 +7,13 @@ namespace PureSW
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {C : StarSubalgebra ℂ (H →L[ℂ] H)} {p q r s t v w : H →L[ℂ] H}
 
-/-- 在具体交换子代数中表示一个投影。 -/
+/-- A projection in a concrete commutant algebra. -/
 structure MvNProj (A : StarSubalgebra ℂ (H →L[ℂ] H)) (e : H →L[ℂ] H) : Prop where
   mem : e ∈ commutantAlgebra A
   sa : star e = e
   sq : e*e = e
 
-/-- 两投影间的部分等距。 -/
+/-- A partial isometry between two projections. -/
 structure MvNLink (A : StarSubalgebra ℂ (H →L[ℂ] H))
     (e f U : H →L[ℂ] H) : Prop where
   mem : U ∈ commutantAlgebra A

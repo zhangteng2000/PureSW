@@ -2,7 +2,7 @@ import SWStart.AmplifyMatch
 import SWStart.TraceCentral
 import SWStart.TwoSteps
 
-/-! 把 B 上一个向量态的全部延拓实现为固定限制的放大表示上的向量态。 -/
+/-! Realize every extension of a vector state on B as a vector state on an amplified representation with fixed restriction. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

@@ -7,7 +7,7 @@ namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 以单位向量和有限个中心化投影为数据。每次细化保留已选的投影。 -/
+/-- Start with a unit vector and finitely many centralizing projections. Each refinement retains the projections already chosen. -/
 def PreservesVectorState (R : StarSubalgebra ℂ (H →L[ℂ] H)) (x : H)
     (p : H →L[ℂ] H) : Prop :=
   ∀ a ∈ R, ⟪x,p (a x)⟫_ℂ = ⟪x,a (p x)⟫_ℂ
@@ -219,7 +219,7 @@ theorem cut_defect_estimate {p d T : H →L[ℂ] H} {x : H}
   exact (dist_triangle _ (p (T x)) _).trans (by
     linarith only [h,dist_comm (T x) (d x),clm_dist_contract (projection_contracts hp hi) (T x) (d x)])
 
-/-- 局部扰动只在给定有限个投影的角中进行，允许使用足够小的任意精度。 -/
+/-- Local perturbations take place only in the corners of the prescribed finite family of projections, at any sufficiently small tolerance. -/
 def LocalCutProperty (R : StarSubalgebra ℂ (H →L[ℂ] H)) : Prop :=
   ∀ x : H, ‖x‖ = 1 → ∀ d ∈ R, star d = d → d*d = d →
     ¬ PreservesVectorState R x d →

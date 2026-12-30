@@ -1,9 +1,9 @@
 import SWStart.Assembly
 import SWStart.Lock
 
-/-! 命题 4.2 的具体表示空间归约。
-    只需选一个基准表示，提供不交表示和可调节的递增对角分解。
-    拓扑、邻域控制、直和及 Baire 选点都由工程内的证明给出。 -/
+/-! Reduction of Proposition 4.2 in a concrete representation space.
+    It suffices to choose a reference representation, disjoint representations, and adjustable increasing diagonal decompositions.
+    The project supplies proofs for the topology, neighborhood control, direct sums, and Baire category argument. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -13,12 +13,12 @@ variable {A : Type u} [CStarAlgebra A] {H : Type v} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 variable (B : StarSubalgebra ℂ A) (ρ : Rep A H)
 
-/-- 任意多个两两不交、在 B 上都与基准表示相同的表示。 -/
+/-- Arbitrarily many pairwise disjoint representations agreeing with the reference representation on B. -/
 def DisjointSupply : Prop :=
   ∀ m : ℕ, ∃ π : Fin m → Rep A H, (∀ i, ExtendsOn B ρ (π i)) ∧
     ∀ i j, i ≠ j → NoIntertwiner (π i) (π j)
 
-/-- 第 n 层在投影的线性张成中，投影由 B 的交换子内的等距元给出。 -/
+/-- The nth level lies in the linear span of the range projections of isometries in the commutant of B. -/
 def FullPartition (S : Set (H →L[ℂ] H)) : Prop :=
   ∃ (m : ℕ) (v : Fin m → (H →L[ℂ] H)), IsoPartition v ∧
     (∀ i, ∀ b ∈ B, Commute (v i) (ρ b)) ∧
@@ -33,7 +33,7 @@ theorem centralBlock_of_supply (hs : DisjointSupply B ρ)
   obtain ⟨w,hw⟩ := extRep_surjective B ρ σ hσ
   exact ⟨w,by rwa [hw]⟩
 
-/-- 明确分出原稿中需要对角唯一性和小限制范数的条件。 -/
+/-- Isolate the hypotheses in the manuscript involving diagonal uniqueness and small restriction norms. -/
 def SmallDiagonal (e x y : H) (ε : ℝ) (π : Rep A H) : Prop :=
   ∃ D : ℕ → Set (H →L[ℂ] H), Monotone D ∧ (∀ n, FullPartition B ρ (D n)) ∧
     UniqueOnDiagonal B ρ π D ∧
@@ -70,7 +70,7 @@ theorem contradiction_of_diagonals [SeparableSpace A] [SeparableSpace H]
     (fun z w b hb => (extRep_fix B ρ z b hb).trans (extRep_fix B ρ w b hb).symm)
     (fun z h => hr (scalar_transfer B ρ z h)) (blocks_of_diagonals B ρ hs hd)
 
-/-- 对角分解所用的表示论条件。无需给出任何抽象拓扑空间或 Baire 性的证明。 -/
+/-- Representation-theoretic hypotheses for the diagonal decomposition. No abstract topological space or proof of the Baire property is required. -/
 def DiagonalConstruction : Prop :=
   ∀ (A : Type u) [CStarAlgebra A] (B : StarSubalgebra ℂ A),
     IsClosed (B : Set A) → SeparableSpace A → SeparatesOn (B : Set A) (pureStates A) → B ≠ ⊤ →

@@ -1,6 +1,6 @@
 import SWStart.Hull
 
-/-! §5. 商等距、满射与可分子代数。 -/
+/-! Section 5. Quotient isometries, surjectivity and separable subalgebras. -/
 noncomputable section
 open Set Metric TopologicalSpace
 namespace PureSW
@@ -10,7 +10,7 @@ variable {A : Type u} [CStarAlgebra A]
 abbrev subspace {E : Type*} [NormedRing E] [StarRing E] [NormedAlgebra ℂ E] [StarModule ℂ E] (B : StarSubalgebra ℂ E) := B.toSubalgebra.toSubmodule
 abbrev Q {E : Type*} [NormedRing E] [StarRing E] [NormedAlgebra ℂ E] [StarModule ℂ E] (B : StarSubalgebra ℂ E) := E ⧸ subspace B
 
-/-- 标准包含 C → A 诱导的线性映射。 -/
+/-- The linear map induced by the inclusion of C in A. -/
 def quotientMap (B C : StarSubalgebra ℂ A) :
     Q (inside B C) →ₗ[ℂ] Q B :=
   (subspace (inside B C)).mapQ (subspace B) (subspace C).subtype
@@ -44,7 +44,7 @@ def quotientIsometry (B C : StarSubalgebra ℂ A) [IsClosed (C : Set A)]
   toLinearMap := quotientMap B C
   norm_map' := norm_quotientMap B C h
 
-/-- 诱导映射是等距满射，且 C 包含事先指定的可分集。 -/
+/-- The induced map is a surjective isometry and C contains the prescribed separable set. -/
 theorem quotient_hull (B : StarSubalgebra ℂ A) (hB : IsClosed (B : Set A))
     (hq : SeparableSpace (Q B)) (s : Set A) (hs : IsSeparable s) :
     ∃ C : StarSubalgebra ℂ A, IsClosed (C : Set A) ∧ SeparableSpace C ∧

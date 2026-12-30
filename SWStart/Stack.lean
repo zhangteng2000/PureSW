@@ -1,6 +1,6 @@
 import SWStart.Polar
 
-/-! 将可数个检测算子沿正交等距元列求和，得到值域包含在指定投影中的单射。 -/
+/-! A weighted sum of countably many detecting operators along isometries with orthogonal ranges gives an injection into the range of the prescribed projection. -/
 noncomputable section
 open Set Filter
 open scoped Topology

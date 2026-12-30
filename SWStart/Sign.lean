@@ -1,6 +1,6 @@
 import SWStart.AfterTrace
 
-/-! 用一个非平凡投影比较两个正交子空间上的向量态。 -/
+/-! Use a nontrivial projection to compare vector states on two orthogonal subspaces. -/
 noncomputable section
 open Set TopologicalSpace Filter Metric
 open scoped InnerProductSpace Topology
@@ -98,7 +98,7 @@ end
 
 
 
-/-! 投影两边的向量态比较，充分检测交换子是否只含标量。 -/
+/-! Comparing vector states on the two sides of a projection suffices to detect whether the commutant consists of scalars. -/
 noncomputable section
 open Set TopologicalSpace Filter Metric
 open scoped InnerProductSpace Topology

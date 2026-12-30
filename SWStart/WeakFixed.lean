@@ -2,7 +2,7 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 import SWStart.MinimalSet
 import SWStart.Radius
 
-/-! 引理 3.2 第一步的固定点原理。仅使用弱星紧性、范数可分性和等距性。 -/
+/-! The fixed point principle in the first step of Lemma 3.2 uses only weak-star compactness, norm separability, and an isometric action. -/
 noncomputable section
 open Set TopologicalSpace Metric
 namespace PureSW

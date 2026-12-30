@@ -1,8 +1,8 @@
 import SWStart.Factor
 import SWStart.ExtremePair
 
-/-! 反对角约束下的极点。以两向量逼近和对角唯一性，把公共限制的
-    中心投影问题还原到乘积代数上的一个循环表示。 -/
+/-! Extreme points under an antidiagonal constraint. Two-vector approximation and diagonal uniqueness reduce the question of
+    central projections for the common restriction to a cyclic representation of the product algebra. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace ComplexOrder

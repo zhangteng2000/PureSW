@@ -10,7 +10,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 universe u
 variable {E : Type u} [CStarAlgebra E]
 
-/-- 只涉及具有分离向量的可分表示。结论不含 A 的延拓、回缩或纯态。 -/
+/-- Only separable representations with a separating vector occur. The conclusion involves no extensions to A, retractions, or pure states. -/
 def SeparatingFactorMASA : Prop :=
   ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
     [SeparableSpace K] (C : StarSubalgebra ℂ (K →L[ℂ] K)),

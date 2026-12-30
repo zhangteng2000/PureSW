@@ -1,7 +1,7 @@
 import SWStart.MatchFactor
 import SWStart.Between
 
-/-! 向量态相同的两个因子表示在可数放大后等价。另保留第二个循环角。 -/
+/-! Two factor representations inducing the same vector state become equivalent after countable amplification. We retain the second cyclic corner. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW

@@ -2,8 +2,8 @@ import SWStart.Bridge
 import SWStart.Norming
 import SWStart.Vectors
 
-/-! 引理 5.1 的替代证明。把单点距离保持加强为双点同时逼近。
-    由此消除分离性传递的前提，把定理 1.2 归约到命题 4.2。 -/
+/-! An alternative proof of Lemma 5.1 strengthens the distance identity to simultaneous approximation.
+    This proves reflection of separation and reduces Theorem 1.2 to Proposition 4.2. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -18,7 +18,7 @@ theorem selects_of_distinct (C : StarSubalgebra ℂ A) [IsClosed (C : Set A)]
   obtain ⟨c,h1,h2⟩ := pure_selector hf hg hne ε hε
   exact ⟨c,c.property,h1,h2⟩
 
-/-- 交子代数保持纯态分离。仅需双点距离、覆盖与可数右作用族的逼近条件。 -/
+/-- Two-point distances, the covering property and a countable family of right actions preserve separation. -/
 theorem pair_separates (B C : StarSubalgebra ℂ A) [IsClosed (B : Set A)] [IsClosed (C : Set A)]
     (hsep : SeparatesOn (B : Set A) (pureStates A))
     {D : Set (unitary B)} (hd : DenseRightFamily B D) (hinc : ∀ r ∈ D, r.val.val ∈ C)
@@ -36,7 +36,7 @@ theorem pair_separates (B C : StarSubalgebra ℂ A) [IsClosed (B : Set A)] [IsCl
     (selects_of_distinct C hg hf (Ne.symm hne))
   exact hne (congrArg (restrictState C) (hsep hFp hGp he'))
 
-/-- 引理 5.1，同时得到分离性与等距满射，还可以指定任意可分的种子集。 -/
+/-- Lemma 5.1 gives separation and a surjective isometry for any prescribed separable seed. -/
 theorem reflection (B : StarSubalgebra ℂ A) (hB : IsClosed (B : Set A))
     (hsep : SeparatesOn (B : Set A) (pureStates A)) (hq : SeparableSpace (Q B))
     (s : Set A) (hs : IsSeparable s) :
@@ -82,7 +82,7 @@ theorem core_of_main (hm : MainStatement.{u}) : SeparableCase.{u} := by
   let _ : SeparableSpace A := hA
   exact unital_of_main hm A B hB hsep (Or.inl (separable_of_ambient B))
 
-/-- 全文主定理与可分共幺情形等价。无附加参数。 -/
+/-- The main theorem is equivalent to the separable case with a common identity. -/
 theorem main_iff_core : MainStatement.{u} ↔ SeparableCase.{u} :=
   ⟨core_of_main,main_of_core⟩
 

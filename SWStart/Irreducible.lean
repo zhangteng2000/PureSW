@@ -2,8 +2,8 @@ import SWStart.Vectors
 import SWStart.Norming
 import Mathlib.Analysis.Normed.Operator.Extend
 
-/-! §2 的不可约性限制。采用交换子等于标量的形式。
-通过 GNS 中受支配的向量泛函、交织算子与极化证明。 -/
+/-! Irreducibility under restriction in §2, expressed in terms of a scalar commutant.
+The proof uses dominated GNS vector functionals, intertwiners and polarization. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace ComplexOrder
@@ -60,7 +60,7 @@ theorem cyclic_of_scalar (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (hi : ScalarCom
   apply Submodule.starProjection_eq_self_iff.mp
   rw [hc,one_apply_eq_self]
 
-/-- 将任意共幺态表示为 GNS 向量态。 -/
+/-- Realize a state of a unital algebra as a GNS vector state. -/
 theorem state_representation {f : A →L[ℂ] ℂ} (hf : f ∈ states A) :
     ∃ (K : Type u) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K)
       (_ : CompleteSpace K) (σ : A →⋆ₐ[ℂ] (K →L[ℂ] K)) (w : K),
@@ -91,7 +91,7 @@ theorem cyclic_norm (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (v : H) (x : A) :
 
 variable {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-/-- 支配关系给出交织算子。 -/
+/-- Domination gives an intertwiner. -/
 theorem intertwiner_of_domination
     (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (σ : A →⋆ₐ[ℂ] (K →L[ℂ] K)) (v : H) (w : K)
     (hd : DenseRange (cyclicMap π v)) {a : ℝ} (ha : 0 < a)

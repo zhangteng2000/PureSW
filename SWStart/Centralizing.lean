@@ -65,7 +65,7 @@ theorem supports_of_orthogonal (x : Fin m → H)
   | add a b _ _ ha hb => rw [inner_add_left,ha,hb,zero_add]
   | smul c a _ ha => rw [inner_smul_left,ha,mul_zero]
 
-/-- 对向量态的中心化条件，仅在交换子上测试。 -/
+/-- Test the centralizer condition for a vector state only on the commutant. -/
 def CentralizesAt (x : H) (p : H →L[ℂ] H) : Prop :=
   ∀ T ∈ commutantAlgebra (B.map τ), ⟪x,p (T x)⟫_ℂ = ⟪x,T (p x)⟫_ℂ
 
@@ -104,7 +104,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 variable {m : ℕ} {P : Fin m → H →L[ℂ] H} {u v : H →L[ℂ] H}
 variable (B : StarSubalgebra ℂ A) (ρ : Rep A H)
 
-/-- 保留等距算子的准确指标与像，便于搬运中心化向量。 -/
+/-- Keep track of the indices and ranges of the isometries to transport centralizing vectors. -/
 theorem pad_ranges (h : SplitPair u v) (hp : Partition P)
     (hc : ∀ i, ∀ b ∈ B, Commute (P i) (ρ b))
     (hu : ∀ a, Commute u (ρ a)) (hv : ∀ a, Commute v (ρ a))
@@ -199,7 +199,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) (τ : Rep A H)
 
-/-- 有一组决定延拓的有限分解，所有层的投影都中心化同一个向量态。 -/
+/-- Finite decompositions determine the extension, and all projections at every level centralize the same vector state. -/
 def CentralizingDiagonal (π : Rep A H) (x : H) : Prop :=
   ∃ D : ℕ → Set (H →L[ℂ] H), Monotone D ∧ (∀ n, ∀ d ∈ D n, ∀ a, Commute d (π a)) ∧
     Determining π D ∧ ∃ (m : ℕ → ℕ) (P : ∀ n, Fin (m n) → H →L[ℂ] H),
@@ -284,7 +284,7 @@ theorem scale_vector_dist (π ρ : Rep A H) (x : H) (t : ℂ) :
     rfl
   rw [he,he,dist_smul₀ (star t*t) (vectorFunctional π x) (vectorFunctional ρ x),norm_mul,norm_star,sq]
 
-/-- 在一个中心化对角分解的连续点，延拓向量泛函的直径不能有一致正下界。 -/
+/-- At a point of continuity admitting a centralizing diagonal decomposition, the diameter of the extension vector functionals has no uniform positive lower bound. -/
 theorem narrow_vectors [SeparableSpace A] [IsClosed (B : Set A)]
     (hsep : SeparatesOn (B : Set A) (pureStates A)) (hshift : ShiftModel τ)
     {z : Xset B τ} {x : H} (hx : ‖x‖ = 1)

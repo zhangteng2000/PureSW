@@ -1,7 +1,7 @@
 import SWStart.Absorb
 
-/-! 把任意有限投影分解放大成各块都等价于单位的分解。
-    第一个等距元把原分解交织到新分解上。 -/
+/-! Dilate any finite decomposition by projections to one in which every block is equivalent to the identity.
+    The first isometry intertwines the original decomposition with the new one. -/
 noncomputable section
 open Set Filter
 open scoped Topology InnerProductSpace

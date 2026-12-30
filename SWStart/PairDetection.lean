@@ -56,7 +56,7 @@ namespace PureSW
 variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- 任意测试算子的交换子期望有正下界时，可以检测到一致的投影位移。 -/
+/-- A positive lower bound on the magnitude of a commutator expectation gives a uniform lower bound on projection displacement. -/
 theorem detect_of_balanced
     (h : ∀ S : Set (H →L[ℂ] H), BalancedPairs (StarSubalgebra.centralizer ℂ S)) :
     DetectCuts H := by

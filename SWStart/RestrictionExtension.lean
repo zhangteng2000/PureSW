@@ -289,7 +289,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) [IsClosed (B : Set A)] (τ : Rep A H)
 
-/-- 只测试限制表示的交换子，不预先选取 A 的延拓或连续点。 -/
+/-- Test only the commutant of the restricted representation, without choosing an extension to A or a point of continuity in advance. -/
 def RestrictionFamily (x : H) : Prop :=
   ∃ F : Set (H →L[ℂ] H), ReducingFamily (τ.comp B.subtype) F ∧
     (∀ p, star p = p → p*p = p → (∀ b ∈ B, Commute p (τ b)) →

@@ -9,8 +9,8 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) (τ : Rep A H)
 
-/-- 给定目标与误差，允许使用的 B 元素范数界不依赖源单位向量。
-    允许先作用一个来自交换子的酉元。 -/
+/-- For a given target and tolerance, the norm bound on elements of B is independent of the initial unit vector.
+    A unitary from the commutant may act first. -/
 def UniformReach : Prop :=
   ∀ x : H, ∀ ε : ℝ, 0 < ε → ∃ M : ℝ, 0 < M ∧ ∀ y : H, ‖y‖ = 1 →
     ∃ U ∈ unitary (H →L[ℂ] H), U ∈ commutantAlgebra (B.map τ) ∧
@@ -107,7 +107,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) (τ : Rep A H)
 
-/-- 两个互为交换子的代数的酉群乘积在单位球面上有稠密轨道。 -/
+/-- The product of the unitary groups of two mutual commutants has dense orbits on the unit sphere. -/
 def DenseUnitaryProducts : Prop :=
   ∀ x y : H, ‖x‖ = 1 → ‖y‖ = 1 → ∀ ε : ℝ, 0 < ε →
     ∃ U ∈ unitary (H →L[ℂ] H), U ∈ commutantAlgebra (B.map τ) ∧

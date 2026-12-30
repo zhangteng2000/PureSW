@@ -2,7 +2,7 @@ import SWStart.EscapingCorner
 import SWStart.EscapingCut
 import SWStart.CopiesFull
 
-/-! 若向量泛函总集在范数下不可分，则可数放大后可构造任意有限个不交延拓。 -/
+/-! If the set of all vector functionals is norm nonseparable, countable amplification yields arbitrarily many pairwise disjoint extensions. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW

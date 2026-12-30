@@ -1,7 +1,7 @@
 import SWStart.FactorReduction
 import Mathlib.Analysis.InnerProductSpace.l2Space
 
-/-! 在可数 Hilbert 直和上逐坐标构造表示，证明可分性。 -/
+/-! Construct a representation coordinatewise on a countable Hilbert direct sum and prove separability. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped Topology InnerProductSpace ENNReal

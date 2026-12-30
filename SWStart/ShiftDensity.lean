@@ -1,7 +1,7 @@
 import SWStart.ShiftOrbit
 import SWStart.SmallChain
 
-/-! 在同一有限层同时保持开邻域和矩阵系数估计，再用两两不交的表示拼接。 -/
+/-! Preserve the open neighborhood and the matrix coefficient estimates at the same finite level, then assemble pairwise disjoint representations. -/
 noncomputable section
 open Set Filter TopologicalSpace
 namespace PureSW

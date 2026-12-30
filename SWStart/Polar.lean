@@ -1,7 +1,7 @@
 import SWStart.FullSupport
 import SWStart.Absorb
 
-/-! 只对单射构造极分解的等距部分，并保留交换关系及值域条件。 -/
+/-! Construct the isometric part of the polar decomposition only for injective operators, preserving commutation relations and range conditions. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

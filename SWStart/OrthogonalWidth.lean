@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable {m : ℕ}
 
-/-- 双交换子投影在指定的有限组向量上可用同一列半和逼近。 -/
+/-- For any finite family of vectors, a single sequence of half-sums (1 + bₙ)/2 approximates the bicommutant projection on all of them. -/
 theorem approach_projection (π : Rep A H) {p : H →L[ℂ] H}
     (hp : DoubleCommutes ((⊤ : StarSubalgebra ℂ A).map π) p)
     (hs : star p = p) (hi : p*p = p) (y : Fin m → H) :
@@ -238,7 +238,7 @@ theorem real_test (f : A →L[ℂ] ℂ) {ε : ℝ} (he : 0 < ε) :
 
 variable {m : ℕ} (B : StarSubalgebra ℂ A) (τ : Rep A H)
 
-/-- 原稿第 3 节在支撑正交时所需的范数可加性。 -/
+/-- Norm additivity for orthogonal supports as needed in Section 3 of the manuscript. -/
 theorem orthogonal_norm [IsClosed (B : Set A)] {x : Fin m → H}
     (hs : SeparatedSupports B τ x) {π ρ : Fin m → Rep A H}
     (hp : ∀ i, ExtendsOn B τ (π i)) (hr : ∀ i, ExtendsOn B τ (ρ i)) :

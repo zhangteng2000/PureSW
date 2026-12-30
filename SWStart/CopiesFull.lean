@@ -2,7 +2,7 @@ import SWStart.Detection
 import SWStart.Stack
 import SWStart.SlotShift
 
-/-! 因子交换子中的任一非零投影，可数放大以后在放大限制的交换子中等价于单位。 -/
+/-! Every nonzero projection in the commutant of a factor becomes equivalent to the identity in the commutant of the countably amplified restriction. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW

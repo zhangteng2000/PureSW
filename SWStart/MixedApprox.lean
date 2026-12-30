@@ -1,6 +1,6 @@
 import SWStart.TwoVector
 
-/-! 两个指定向量上同时逼近算子和伴随。 -/
+/-! Simultaneous approximation of an operator and its adjoint on two prescribed vectors. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace

@@ -1,7 +1,7 @@
 import SWStart.Half
 
-/-! 若 C 是取伴随封闭的一族算子的交换子，则与 C 中所有投影交换
-    就蕴含与 C 中一切算子交换。 -/
+/-! If C is the commutant of an adjoint-closed family of operators, commuting with all projections in C
+    implies commuting with every operator in C. -/
 noncomputable section
 open Set Filter
 open scoped InnerProductSpace Topology ComplexStarModule

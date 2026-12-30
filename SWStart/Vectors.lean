@@ -3,7 +3,7 @@ import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib.Tactic.Linarith
 
-/-! 纯向量态的正交分解与两个不同纯态的同时逼近。 -/
+/-! Orthogonal decompositions of pure vector states and simultaneous approximation for two distinct pure states. -/
 noncomputable section
 open Set TopologicalSpace Metric
 open scoped InnerProductSpace ComplexOrder
@@ -60,7 +60,7 @@ theorem vector_state (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) {w : H} (hw : w ≠
   · rw [smul_apply,vectorFunctional_one,Complex.real_smul,
       ← Complex.ofReal_mul,inv_mul_cancel₀ hp.ne',Complex.ofReal_one]
 
-/-- 纯向量态沿正交约化分解的非零分量，归一化后仍是原态。 -/
+/-- Each nonzero reducing component of a pure vector state gives the same state after normalization. -/
 theorem pure_vector_split (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) {f : A →L[ℂ] ℂ}
     (hf : f ∈ pureStates A) {w z : H} (hw : w ≠ 0)
     (he : vectorFunctional π w + vectorFunctional π z = f) :
@@ -86,7 +86,7 @@ theorem pure_vector_split (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) {f : A →L[�
     one_smul,one_smul,he]
 
 
-/-- 两个不同纯向量态的向量可由同一个表示的对角轨道同时逼近。 -/
+/-- Use a diagonal orbit to approximate vectors for two distinct pure vector states simultaneously. -/
 theorem vector_in_diagonal_closure (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (v u : H)
     (hf : vectorFunctional π v ∈ pureStates A) (hg : vectorFunctional π u ∈ pureStates A)
     (hne : vectorFunctional π v ≠ vectorFunctional π u) :
@@ -141,8 +141,8 @@ theorem vector_in_diagonal_closure (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (v u 
   rw [norm_neg,he] at hu
   exact hne (hv.symm.trans hu)
 
-/-- 使第一个态上的均方误差与第二个态上的均方范数同时任意小。
-    这里 c 无须自伴，也无需有统一范数界。 -/
+/-- Make both the mean-square error for the first state and the mean-square norm for the second arbitrarily small.
+    The element c need not be self-adjoint or satisfy a uniform norm bound. -/
 theorem pure_selector {f g : A →L[ℂ] ℂ} (hf : f ∈ pureStates A)
     (hg : g ∈ pureStates A) (hne : f ≠ g) (ε : ℝ) (hε : 0 < ε) :
     ∃ c : A, Real.sqrt ‖f (star (1-c) * (1-c))‖ < ε ∧

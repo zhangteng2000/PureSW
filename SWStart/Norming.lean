@@ -2,7 +2,7 @@ import SWStart.Pairs
 import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
 import Mathlib.Analysis.CStarAlgebra.Unitary.Span
 
-/-! 用稠密右作用将 C 上的纯性提升到 A。 -/
+/-! Lift purity from C to A using a dense family of right actions. -/
 noncomputable section
 open Set Filter Metric TopologicalSpace
 open scoped Topology ComplexOrder
@@ -93,7 +93,7 @@ theorem unitary_in_ambient {B : StarSubalgebra ℂ A} (u : unitary B) :
   ⟨congrArg (fun t : B => (t : A)) u.property.1,
    congrArg (fun t : B => (t : A)) u.property.2⟩
 
-/-- 在 F 的均方半范数下，B 的每个酉元都可由 C 内的酉元逼近。 -/
+/-- Approximate each unitary of B by unitaries in C in the mean-square seminorm of F. -/
 theorem unitary_approx (B C : StarSubalgebra ℂ A) {D : Set (unitary B)}
     (hd : DenseRightFamily B D) (hinc : ∀ r ∈ D, r.val.val ∈ C)
     {F G : A →L[ℂ] ℂ} (hf : F ∈ states A) (hg : G ∈ states A)
@@ -129,7 +129,7 @@ theorem unitary_approx (B C : StarSubalgebra ℂ A) {D : Set (unitary B)}
   change 2 * ‖F y‖ < ε
   linarith
 
-/-- 延拓态的任意凸分解先在 C 上平凡，再用均方逼近传到 B，最后传到 A。 -/
+/-- A convex decomposition is trivial on C, then on B by mean-square approximation, and finally on A. -/
 theorem pure_of_right_family (B C : StarSubalgebra ℂ A) [IsClosed (B : Set A)] [IsClosed (C : Set A)]
     {D : Set (unitary B)} (hd : DenseRightFamily B D) (hinc : ∀ r ∈ D, r.val.val ∈ C)
     (hcover : ∀ a : A, ∃ c : C, a - (c : A) ∈ B)

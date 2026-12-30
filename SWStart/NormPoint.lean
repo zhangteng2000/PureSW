@@ -1,7 +1,7 @@
 import SWStart.Remaining
 import SWStart.Diameter
 
-/-! 第 3 节的具体向量泛函与范数连续性。 -/
+/-! Concrete vector functionals and norm continuity in Section 3. -/
 noncomputable section
 open Set TopologicalSpace Metric Filter
 open scoped InnerProductSpace Topology
@@ -56,7 +56,7 @@ theorem coefficient_cont (π : Rep A H) :
 def vectorSet (B : StarSubalgebra ℂ A) (σ : Rep A H) : Set (A →L[ℂ] ℂ) :=
   {f | ∃ π : Rep A H, ExtendsOn B σ π ∧ ∃ x : H, f = vectorFunctional π x}
 
-/-- 所有向量泛函在范数下可分时，有一个对所有向量同时适用的连续点。 -/
+/-- Norm separability of the set of vector functionals gives a common point of continuity for all vectors. -/
 def NormPoint (B : StarSubalgebra ℂ A) (σ : Rep A H) : Prop :=
   ∃ z : Xset B σ, ∀ x, ContinuousAt (fun w => vectorFunctional (extRep B σ w) x) z
 

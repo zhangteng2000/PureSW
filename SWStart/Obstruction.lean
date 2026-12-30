@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) (σ : Rep A H)
 
-/-- 在限制表示的双交换子里只要求一个角上的向量态为迹。 -/
+/-- We require the vector state to be tracial only on a corner of the bicommutant of the restricted representation. -/
 def TracialCorner (x : H) : Prop :=
   ∃ p ∈ commutantAlgebra (commutantAlgebra (B.map σ)), star p = p ∧ p*p = p ∧ p x = x ∧
     ∀ a ∈ commutantAlgebra (commutantAlgebra (B.map σ)), ∀ b ∈ commutantAlgebra
@@ -101,7 +101,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 universe u
 variable (B : StarSubalgebra ℂ A) (σ : Rep A H)
 
-/-- 任意非零有迹角都与真限制矛盾。这里向量态在放大空间上实现。 -/
+/-- Any nonzero tracial corner contradicts proper restriction. The vector state is realized on the amplified space. -/
 theorem exclude_trace_corner (hin : FactorInputs B σ)
     (x : Copies H) (hx : ‖x‖ = 1) : ¬ TracialCorner B (copiesRep σ) x := by
   let _ : IsClosed (B : Set A) := hin.1
@@ -109,7 +109,7 @@ theorem exclude_trace_corner (hin : FactorInputs B σ)
   exact fun h => exclude_right B σ hin (forced_small B σ hin) x hx
     (right_of_left B _ h)
 
-/-- 反例不仅要在双交换子与交换子中排除有迹角，还必须满足所有精度的估计。 -/
+/-- A counterexample must exclude tracial corners in both the bicommutant and the commutant and satisfy the estimates at every tolerance. -/
 theorem obstruction_conditions [IsClosed (B : Set A)] (hin : FactorInputs B σ) :
     SmallFiber B σ ∧ AllFactors B σ ∧ AllLinked B σ ∧
     (¬ HasTraceVector B (copiesRep σ)) ∧
@@ -131,7 +131,7 @@ theorem obstruction_conditions [IsClosed (B : Set A)] (hin : FactorInputs B σ) 
     z,hz,fun x hx ε hε => ?_⟩
   exact controlled_vector B _ hin.2.2.1 (copies_shift_model σ) hx (hz x) hε
 
-/-- 给无迹分支的局部判据。只需放大后的双交换子有一个有迹角。 -/
+/-- A local criterion for the case without a trace vector. A tracial corner of the amplified bicommutant suffices. -/
 theorem retraction_with_corner (hin : FactorInputs B σ)
     (h : ∃ x : Copies H, ‖x‖ = 1 ∧ TracialCorner B (copiesRep σ) x) : HasRetraction B σ := by
   obtain ⟨x,hx,hc⟩ := h
@@ -143,7 +143,7 @@ theorem core_after_large (hr : NoTraceStep.{u}) : SeparableCase.{u} :=
 theorem local_after_large (hr : NoTraceStep.{u}) : LocalStatement.{u} :=
   local_after_trace hr large_flat_step
 
-/-- NoTraceStep 与主定理等价。正向使用 main_after_large，反向用可分情形排除真包含。 -/
+/-- NoTraceStep is equivalent to the main theorem. The forward direction uses main_after_large, and the converse rules out proper inclusion by the separable case. -/
 theorem no_trace_iff_main : NoTraceStep.{u} ↔ MainStatement.{u} := by
   refine ⟨main_after_large,?_⟩
   intro h A _ C K _ _ _ τ hin _ _ _ _ _

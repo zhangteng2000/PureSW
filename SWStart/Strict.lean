@@ -1,7 +1,7 @@
 import SWStart.CentralRestriction
 
-/-! 由真包含得到一个具体表示，其中两个双交换子也为真包含。
-    在此表示上，只要给出极大对角分解，较小双交换子就没有非平凡中心投影。 -/
+/-! A proper inclusion yields a concrete representation in which the corresponding bicommutants also form a proper inclusion.
+    A maximal diagonal decomposition for this representation ensures that the smaller bicommutant has no nontrivial central projections. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

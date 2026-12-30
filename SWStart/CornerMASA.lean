@@ -9,7 +9,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (R : StarSubalgebra ℂ (H →L[ℂ] H))
 
-/-- 一个向量态的中心化子含极大交换星子代数。只使用具体算子代数的乘法。 -/
+/-- The centralizer of a vector state contains a maximal abelian ∗-subalgebra. We use only multiplication in the concrete operator algebra. -/
 def HasCentralizedMASA : Prop :=
   ∃ x : H, ‖x‖ = 1 ∧ ∃ D : StarSubalgebra ℂ (H →L[ℂ] H),
     D ≤ R ∧ (∀ d ∈ D, ∀ e ∈ D, Commute d e) ∧

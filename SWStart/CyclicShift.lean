@@ -225,7 +225,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 
 variable (B : StarSubalgebra ℂ A) (σ : Rep A H)
 
-/-- 在一个限制循环向量上，中心化投影与一个等距算子满足生成条件。 -/
+/-- For a cyclic vector of the restriction, projections centralizing its vector state and an isometry satisfy the generation condition. -/
 def CyclicShift [IsClosed (B : Set A)] : Prop :=
   ∃ x : H, ‖x‖ = 1 ∧ (∀ y, y ∈ orbitSpace (σ.comp B.subtype) x) ∧
     ∃ S, ShiftGeneration B σ S ∧ ∀ p ∈ S, star p = p ∧ p*p = p ∧
@@ -244,7 +244,7 @@ theorem exclude_cyclic_shift [IsClosed (B : Set A)] (hin : FactorInputs B σ) :
     (copies_factor B hf) hs hS
   exact retract_rigidity B _ hin.2.2.1 F hF hb hd (proper_copies B σ hin.2.2.2.2.2.1)
 
-/-- 由现有证明直接排除的三类情形，均不依赖 NoTraceStep。 -/
+/-- The three cases ruled out directly by the preceding proofs are independent of NoTraceStep. -/
 theorem remaining_obstruction [IsClosed (B : Set A)] (hin : FactorInputs B σ) :
     (∀ x : Copies H, ‖x‖ = 1 → ¬ TracialCorner B (copiesRep σ) x) ∧
     (¬ CyclicShift B (copiesRep σ)) ∧

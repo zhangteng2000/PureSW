@@ -1,6 +1,6 @@
 import SWStart.Shift
 
-/-! 两个互补等距元中第二个为纯移位时，把第一坐标移到恒等算子附近。 -/
+/-! For two complementary isometries with the second a pure shift, move the first coordinate close to the identity. -/
 noncomputable section
 open Set Filter
 open scoped Topology InnerProductSpace

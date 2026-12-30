@@ -1,7 +1,7 @@
 import SWStart.Diagonals
 
-/-! 引理 2.4 的有限分块酉共轭步骤。
-    对每个目标分块，用等距元拼成 B 的交换子里的一个酉元。 -/
+/-! Unitary conjugation for finite block decompositions in Lemma 2.4.
+    For each target decomposition, assemble a unitary in the commutant of B from isometries. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
@@ -85,7 +85,7 @@ theorem orbit_partition (ht : ExtendsOn B ρ τ) (hi : InfiniteMultiplicity τ)
     rintro _ ⟨i,rfl⟩
     exact (range_projection_commutes hu (fun _ => τ) i a).symm
 
-/-- 只需带对角唯一性的表示稠密，不要求给定表示本身放大。 -/
+/-- Density of representations with diagonal uniqueness suffices. The given representation need not itself be an amplification. -/
 def Lockable (π : Rep A H) : Prop :=
   ∃ D : ℕ → Set (H →L[ℂ] H), Monotone D ∧
     (∀ n, FullPartition B ρ (D n)) ∧ UniqueOnDiagonal B ρ π D

@@ -1,7 +1,7 @@
 import SWStart.Probe
 import Mathlib.Data.Nat.Pairing
 
-/-! 逐点紧性将可数纯性判据变为对一个给定元素的有限误差界。 -/
+/-! Compactness for pointwise convergence turns a countable purity criterion into a finite error bound for one prescribed element. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped ComplexOrder

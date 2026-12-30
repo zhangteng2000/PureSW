@@ -1,6 +1,6 @@
 import SWStart.FullSupport
 
-/-! 在因子交换子中选取可数族，使固定非零投影在这些算子作用后能检测所有非零向量。 -/
+/-! Choose a countable family in the commutant of a factor so that a fixed nonzero projection detects every nonzero vector after some member acts on it. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

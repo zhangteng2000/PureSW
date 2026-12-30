@@ -3,8 +3,8 @@ import SWStart.Strong
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 
-/-! §2 表示扩张空间的紧化。对每个 a 用半径 ‖a‖ + 1 的弱算子球。
-    紧化只取实际表示的逐点弱算子闭包。 -/
+/-! Compactify the space of extending representations in §2 using weak operator balls of radius ‖a‖ + 1.
+    Take the pointwise weak operator closure of the actual representations. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped InnerProductSpace Topology

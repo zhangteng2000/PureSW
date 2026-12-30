@@ -1,7 +1,7 @@
 import SWStart.Strict
 import Mathlib.Order.Zorn
 
-/-! 用 Zorn 引理选极大的交换投影族。在可分空间上只需检查可数个投影。 -/
+/-! Use Zorn's lemma to choose a maximal commuting family of projections. On a separable space it suffices to check countably many projections. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

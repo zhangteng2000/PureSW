@@ -1,6 +1,6 @@
 import SWStart.Copies
 
-/-! 偶数和奇数坐标给出互补等距元，奇数坐标嵌入的伴随幂强趋于零。 -/
+/-! Even and odd coordinates give complementary isometries. Powers of the adjoint of the odd-coordinate embedding converge strongly to zero. -/
 noncomputable section
 open Set Filter TopologicalSpace
 open scoped Topology InnerProductSpace

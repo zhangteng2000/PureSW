@@ -127,7 +127,7 @@ variable {A H : Type*} [CStarAlgebra A] [NormedAddCommGroup H]
 variable {X Y p q : H →L[ℂ] H} {s t : ℝ} {x y : H}
 variable {R : StarSubalgebra ℂ (H →L[ℂ] H)}
 
-/-- 谱截断只需上下半空间上的二次型估计及算子范数估计。 -/
+/-- Spectral truncation needs only quadratic form estimates on the upper and lower spectral subspaces and an operator norm estimate. -/
 structure SliceAt (X : H →L[ℂ] H) (t : ℝ) (p : H →L[ℂ] H) : Prop where
   self : star p = p
   idem : p*p = p

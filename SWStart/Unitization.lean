@@ -1,7 +1,7 @@
 import SWStart.Reduction
 import SWStart.UnitExtension
 
-/-! 定理 1.2 的外单位化。下面的 A 一律不预设单位元。 -/
+/-! External unitization for Theorem 1.2. The algebra A need not have an identity. -/
 noncomputable section
 open TopologicalSpace Set Filter
 open scoped ComplexOrder Topology
@@ -155,21 +155,21 @@ theorem unitized_separates (B : NonUnitalStarSubalgebra ℂ A)
   refine from_ideal_and_one ((state_apply_one hΦ.1).trans (state_apply_one hΨ.1).symm) ?_
   exact h (onIdeal_pure_or_zero hΦ) (onIdeal_pure_or_zero hΨ) (fun x hx => he (x : U) hx)
 
-/-- 原稿定理 1.2 最后一段。使用共幺版本处理一般情形。 -/
+/-- The last paragraph of Theorem 1.2 reduces the general case to the common identity case. -/
 theorem main_of_unital (hu : UnitalCase.{u}) : MainStatement.{u} := by
   intro E _ B hB hsep hs
   apply unitized_eq_top B
   apply hu _ _ (unitized_closed B hB) (unitized_separates B hsep)
   exact hs.imp (unitized_separable B) (unitized_quotient_separable B)
 
-/-- 由可分情形 core 和分离性反射 href 推出主定理。 -/
+/-- Deduce Theorem 1.2 from the separable case core and the reflection of separation href. -/
 theorem main_of_core_and_reflection (core : SeparableCase.{u})
     (href : ∀ (E : Type u) [CStarAlgebra E] (B : StarSubalgebra ℂ E),
       IsClosed (B : Set E) → SeparatesOn (B : Set E) (pureStates E) →
         SeparableSpace (Q B) → ReflectsSeparation B) : MainStatement.{u} :=
   main_of_unital (unital_of_core_and_reflection core href)
 
-/-- B 可分的一支。这里完全不需要商空间的反射假设。 -/
+/-- The separable B case requires no reflection hypothesis on the quotient. -/
 theorem main_of_separable_B (core : SeparableCase.{u})
     (B : NonUnitalStarSubalgebra ℂ A) (hB : IsClosed (B : Set A))
     (hsep : SeparatesOn (B : Set A) (insert 0 (pureStates A)))

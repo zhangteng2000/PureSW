@@ -1,8 +1,8 @@
 import SWStart.Irreducible
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 
-/-! 原稿 eq:irreducible-restriction。
-先考察交换子中的酉元，用向量态与复极化，再使用酉元的线性张成。 -/
+/-! Equation eq:irreducible-restriction.
+Use vector states and complex polarization on unitaries in the commutant, then take their linear span. -/
 noncomputable section
 open Set
 open scoped InnerProductSpace
@@ -76,7 +76,7 @@ theorem commute_of_commute_unitaries {R : Type*} [CStarAlgebra R] (C : StarSubal
     show (c • (x : R)) * a = a * (c • (x : R))
     rw [smul_mul_assoc,mul_smul_comm,hx.eq]
 
-/-- 第 2 节。不可约表示限制到分离纯态的共幺子代数仍不可约。 -/
+/-- In §2, restriction to a unital subalgebra separating pure states preserves irreducibility. -/
 theorem irreducible_restriction (π : A →⋆ₐ[ℂ] (H →L[ℂ] H))
     (B : StarSubalgebra ℂ A) (hsep : SeparatesOn (B : Set A) (pureStates A))
     (hi : ScalarCommutant π univ) : ScalarCommutant π (B : Set A) := by

@@ -1,7 +1,7 @@
 import SWStart.CommonCenter
 
-/-! 两个不同态在 B 上重合时，选取一个带极性条件的循环表示。
-    若这个表示的对角限制有极大交换的投影分解，公共像的双交换子无非平凡中心投影。 -/
+/-! For two distinct states agreeing on B, choose a cyclic representation satisfying an extremality condition.
+    If its diagonal restriction admits a maximal abelian decomposition by projections, the bicommutant of the common image has no nontrivial central projections. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace

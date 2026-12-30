@@ -1,7 +1,7 @@
 import SWStart.Graph
 import SWStart.Irreducible
 
-/-! 命题 4.2 第三步。以可数稠密向量对代替稠密前对偶族。 -/
+/-! Step 3 of Proposition 4.2. Use countably many dense pairs of vectors as tests for normal functionals. -/
 noncomputable section
 open Set TopologicalSpace
 open scoped InnerProductSpace
@@ -19,7 +19,7 @@ theorem matrixTest_continuous (e x y : H) :
   exact (hc x y).sub ((hc e e).mul continuous_const)
 
 omit [CompleteSpace H] in
-/-- 对所有向量的系数检测归零意味着算子是标量。 -/
+/-- Vanishing of the matrix coefficient tests for all vectors forces the operator to be scalar. -/
 theorem scalar_of_dense_tests [SeparableSpace H] (e : H) (T : H →L[ℂ] H)
     (ht : ∀ i j, matrixTest e (denseSeq H i) (denseSeq H j) T = 0) :
     ∃ c : ℂ, T = c • 1 := by
@@ -34,7 +34,7 @@ theorem scalar_of_dense_tests [SeparableSpace H] (e : H) (T : H →L[ℂ] H)
   rw [smul_apply,one_apply_eq_self,inner_smul_right]
   exact sub_eq_zero.mp (h x y)
 
-/-- 命题 4.2 第二步使用的稠密性条件。 -/
+/-- The density condition in Step 2 of Proposition 4.2. -/
 def DenseTests (σ : X → A →⋆ₐ[ℂ] (H →L[ℂ] H)) (e : H) : Prop :=
   ∀ x y : H, ∀ ε : ℝ, 0 < ε → Dense (smallCommutant σ (matrixTest e x y) ε)
 

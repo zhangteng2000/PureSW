@@ -228,7 +228,7 @@ theorem exclude_supply (B : StarSubalgebra ℂ A) (τ : Rep A H) [SeparableSpace
   have hn := nonscalar_of_multiplicity B τ τ (fun _ _ => rfl) (model_shifts B τ hshift).1 he
   exact hn (scalar_transfer B τ z (irreducible_restriction (extRep B τ z) B hsep hz))
 
-/-- 排除了不交延拓族，因此在主定理的障碍情形中，向量泛函集合必范数可分。 -/
+/-- Excluding families of disjoint extensions forces norm separability of the vector functionals in any obstruction to the main theorem. -/
 theorem forced_small (B : StarSubalgebra ℂ A) (σ : Rep A H) (hin : FactorInputs B σ) :
     SmallFiber B σ := by
   by_contra h

@@ -1,7 +1,7 @@
 import SWStart.CutMultiplicity
 import SWStart.NormOrbit
 
-/-! 可数放大后的扩张空间有共同范数连续点时，原空间上的每个延拓均为因子表示。 -/
+/-! If the extension space after countable amplification has a common point of norm continuity, every extension on the original space is a factor representation. -/
 noncomputable section
 open Set TopologicalSpace
 namespace PureSW
